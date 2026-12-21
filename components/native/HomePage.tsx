@@ -75,7 +75,27 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         ) : null}
 
         {how ? (
-          <Section id={how.id} title={how.title} lead={how.body}>
+          <Section
+            id={how.id}
+            title={how.title}
+            lead={how.body}
+            aside={
+              <figure className="ss-table-figure">
+                <table className="ss-table">
+                  <caption>{tool?.table?.caption ?? "Estimated landed cost, line by line"}</caption>
+                  <tbody>
+                    {(tool?.table?.rows ?? []).map((row) => (
+                      <tr key={row.cells[0]}>
+                        <th scope="row">{row.cells[0]}</th>
+                        <td>{row.cells[row.cells.length - 1]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <figcaption className="ss-smallprint">The estimator's own rows, drawn from the table above.</figcaption>
+              </figure>
+            }
+          >
             {how.steps?.length ? (
               <ol className="step-list">
                 {how.steps.map((step, index) => (

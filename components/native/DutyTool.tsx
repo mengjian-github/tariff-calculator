@@ -174,6 +174,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
 
   return (
     <>
+      <div className="duty-frame" data-capability="duty-estimate" data-operation="estimate" data-state={state}>
       <ToolFrame
         id="tool"
         label={t.dutyFormLabel}
@@ -205,8 +206,9 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
         }
       >
         <Fields>
-          <Field label={t.dutyFieldOrigin}>
+          <Field label={t.dutyFieldOrigin} htmlFor="duty-origin">
             <input
+              id="duty-origin"
               type="text"
               name="origin"
               autoComplete="off"
@@ -221,8 +223,9 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
               ))}
             </datalist>
           </Field>
-          <Field label={t.dutyFieldCode}>
-            <input
+          <Field label={t.dutyFieldCode} htmlFor="duty-code">
+              <input
+                id="duty-code"
               type="text"
               name="code"
               inputMode="decimal"
@@ -301,6 +304,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
       </ToolFrame>
       <div className="ss-toast" data-state={toast ? "visible" : "hidden"} aria-hidden={!toast}>
         {toast}
+      </div>
       </div>
     </>
   );

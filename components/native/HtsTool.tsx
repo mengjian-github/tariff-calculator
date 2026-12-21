@@ -62,6 +62,7 @@ export function HtsTool({ t }: { t: UiStrings }) {
   const state = busy ? "working" : error ? "error" : result ? "success" : "idle";
 
   return (
+    <div className="hts-frame" data-capability="hts-lookup" data-operation="search" data-state={state}>
     <ToolFrame
       id="hts-tool"
       label={t.htsSearchLabel}
@@ -139,5 +140,6 @@ export function HtsTool({ t }: { t: UiStrings }) {
         {error ? <p className="ss-error">{error}</p> : null}
       </div>
     </ToolFrame>
+    </div>
   );
 }

@@ -1239,13 +1239,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1663,6 +1656,13 @@
     }
   ],
   "footerNote": "Estimates are informational and are not legal or customs advice. Rates come from versioned snapshots of the official USITC Harmonized Tariff Schedule; confirm duty with US Customs and Border Protection before entry. Tariff Calculator is independent of the USITC and CBP.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
   "analyticsTags": {
     "clarity": "zwjkkf3zxg",
     "gtm": "GTM-N59CXXG7",
