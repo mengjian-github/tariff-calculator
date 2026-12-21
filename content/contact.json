@@ -1,0 +1,77 @@
+{
+  "title": "Contact Tariff Calculator",
+  "description": "Report a wrong result, a rate or data problem, or ask about your plan. Tell us what you entered and what you expected.",
+  "h1": "Contact",
+  "heroText": "Write through the form on this page. It reaches the site's owner directly, and every message is read.",
+  "ctas": [
+    {
+      "label": "Read how estimates are built",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Each kind of message helps us most with a few specifics. Include what applies to yours.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Give the country of origin, HTS code, entry date, customs value, quantity, and freight and insurance you entered, plus the figure you expected. An import duty estimate has one input for each part of the total, so the numbers you typed are enough to check the whole chain."
+        },
+        {
+          "title": "A rate or data problem",
+          "body": "Tell us the HTS code and the effective date, and where you saw a different rate. Snapshots are versioned, so a code can be checked against the revision it was read from."
+        },
+        {
+          "title": "A billing or account question",
+          "body": "Name the plan and the email used at checkout. Billing terms live on the [pricing page](/pricing/) and cancellations on the [refund policy page](/refund/), which answer most account questions before you write."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you were trying to work out and where the tool fell short. Requests are read together when planning changes."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help",
+      "title": "What we cannot help with",
+      "body": "Tariff Calculator is an estimating tool, not a customs brokerage.",
+      "items": [
+        {
+          "title": "Binding rulings and entries",
+          "body": "We cannot classify your goods for you, file an entry, or advise on whether an antidumping duty or exclusion applies to your specific shipment. For a binding answer, consult a licensed customs broker or U.S. Customs and Border Protection; the [terms of use](/terms/) set out what the estimates here are and are not."
+        }
+      ]
+    },
+    {
+      "id": "response-time",
+      "title": "When to expect an answer",
+      "body": "Messages usually get a reply within a few business days. If your message is about a data problem, the code and date you include decide how fast it can be checked, and the [HTS lookup](/hts/) page lets you confirm the code's effective dates yourself first."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://tariff-calculator.net/contact/#article",
+        "headline": "Contact",
+        "author": {
+          "@id": "https://tariff-calculator.net/#org"
+        },
+        "publisher": {
+          "@id": "https://tariff-calculator.net/#org"
+        },
+        "url": "https://tariff-calculator.net/contact/"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://tariff-calculator.net/#org",
+        "name": "Tariff Calculator",
+        "url": "https://tariff-calculator.net/"
+      }
+    ]
+  }
+}

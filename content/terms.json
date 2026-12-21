@@ -1,0 +1,62 @@
+{
+  "title": "Terms of Use — Tariff Calculator",
+  "description": "Estimates are not legal advice. How the site uses USITC tariff snapshots, accounts, and billing.",
+  "h1": "Terms of Use",
+  "heroText": "The short version: estimates here are informational, built from official tariff snapshots, and never a substitute for a customs broker's judgment.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "estimates",
+      "title": "What an estimate is and is not",
+      "body": "Every result is an estimate for planning, not a binding duty determination, legal advice, or a quote for what U.S. Customs and Border Protection will assess.",
+      "items": [
+        {
+          "title": "What the estimate covers",
+          "body": "A result covers the import duty rates the HTS snapshot records for your code on the entry date you choose: the base MFN rate, Section 301 where it applies to the country of origin you enter, and antidumping duty or exclusion notes where the snapshot carries them, plus the merchandise processing fee. It excludes goods-specific taxes the snapshot does not record."
+        },
+        {
+          "title": "Editable rates and assumptions",
+          "body": "Where a rate is unknown, the tool shows the gap rather than assuming zero, and you can enter a rate manually. The assumptions you set are yours to justify; the tool reports them honestly in the result."
+        }
+      ]
+    },
+    {
+      "id": "data-sources",
+      "title": "Where the rates come from",
+      "body": "Rate data comes from snapshots of the official Harmonized Tariff Schedule published by the United States International Trade Commission (USITC). Each snapshot is versioned with its effective dates, revision and notes, so an estimate can be traced to the version it used. Rates change; always confirm the duty due with U.S. Customs and Border Protection before entry. The [HTS lookup](/hts/) page shows each code with its effective dates and source links."
+    },
+    {
+      "id": "accounts-billing",
+      "title": "Accounts and billing",
+      "body": "The free tool needs no account. Paid plans are billed as described on the [pricing page](/pricing/), cancellations and refunds follow the [refund and cancellation policy](/refund/), and the [privacy policy](/privacy/) covers the data a paid account stores."
+    },
+    {
+      "id": "liability",
+      "title": "No warranty",
+      "body": "The site is provided as is. To the fullest extent the law allows, the owner is not liable for losses from decisions made on an estimate, including underpaid or overpaid duty, missed entry deadlines, or shipping choices. If a rate on the site is wrong, tell us through the [contact page](/contact/) and it will be checked against the snapshot it came from."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://tariff-calculator.net/terms/#article",
+        "headline": "Terms of Use",
+        "author": {
+          "@id": "https://tariff-calculator.net/#org"
+        },
+        "publisher": {
+          "@id": "https://tariff-calculator.net/#org"
+        },
+        "url": "https://tariff-calculator.net/terms/"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://tariff-calculator.net/#org",
+        "name": "Tariff Calculator",
+        "url": "https://tariff-calculator.net/"
+      }
+    ]
+  }
+}

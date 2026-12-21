@@ -1,0 +1,48 @@
+{
+  "title": "Refund & Cancellation Policy — Tariff Calculator",
+  "description": "How to cancel a plan, what happens to the period you paid for, and when a charge is refunded.",
+  "h1": "Refund and Cancellation Policy",
+  "heroText": "You can cancel a plan at any time, and a charge made in error is refunded.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancellation",
+      "title": "Cancelling a plan",
+      "body": "Cancel from your account settings at any time. You keep full access until the end of the period you have already paid for, and nothing is charged after that. If you cancel during the introductory price period, the discount simply ends with the subscription.",
+      "items": [
+        {
+          "title": "Switching instead of cancelling",
+          "body": "Moving between monthly and yearly billing, or between Pro and Business, takes effect at your next renewal; the [pricing page](/pricing/) describes how. Switching does not cancel anything."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "title": "When a charge is refunded",
+      "body": "Write through the [contact page](/contact/) within 14 days of a charge if it was made in error, if you were billed after cancelling, or if a plan does not work as the pricing page describes it. Approved refunds go back to the original payment method. Renewal charges for a plan you simply stopped using are not refunded beyond that, which is why cancelling is available at any time. Billing terms are set out in the [terms of use](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://tariff-calculator.net/refund/#article",
+        "headline": "Refund and Cancellation Policy",
+        "author": {
+          "@id": "https://tariff-calculator.net/#org"
+        },
+        "publisher": {
+          "@id": "https://tariff-calculator.net/#org"
+        },
+        "url": "https://tariff-calculator.net/refund/"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://tariff-calculator.net/#org",
+        "name": "Tariff Calculator",
+        "url": "https://tariff-calculator.net/"
+      }
+    ]
+  }
+}

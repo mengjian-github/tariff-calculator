@@ -1,0 +1,24 @@
+{
+  "available": [
+    "/images/entities/input-entry-date.svg",
+    "/images/entities/input-hts-code.svg",
+    "/images/entities/input-customs-value.svg",
+    "/images/entities/input-freight-insurance.svg",
+    "/images/entities/input-quantity.svg",
+    "/images/entities/hts-6110-20-1000.svg",
+    "/images/entities/hts-8471-30-0100.svg",
+    "/images/entities/hts-9401-61-4010.svg",
+    "/images/entities/rec-lenzo.svg",
+    "/images/entities/rec-gaia-dynamics.svg",
+    "/images/entities/rec-duty-simulator.svg",
+    "/images/entities/rec-simplyduty.svg",
+    "/images/entities/rec-zonos.svg",
+    "/images/entities/rec-avalara-cross-border.svg",
+    "/images/entities/rec-descartes-denied-party-screening.svg",
+    "/images/entities/rec-e2open.svg",
+    "/images/entities/rec-sap-global-trade-services.svg",
+    "/images/entities/rec-oracle-global-trade-management.svg",
+    "/images/entities/plan-limits.svg"
+  ],
+  "missing": []
+}

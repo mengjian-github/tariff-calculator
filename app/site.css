@@ -1,0 +1,218 @@
+/* The site's own page styles: the palette, type, radius and motion the
+   design direction settled, on top of the layout kit's geometry.
+   Imported by every page component (native routes do not load app/globals.css). */
+@import "../../app/frame-theme.css";
+
+:root {
+  /* Customs navy is the brand: a field on the first screen, the button that
+     starts the job, the result's band. Amber is the one accent, for offers. */
+  --brand: #1d4e89;
+  --brand-deep: #143761;
+  --brand-tint: #e8eef5;
+  --brand-ink: #0f2440;
+  --ground: #f5f6f8;
+  --surface: #ffffff;
+  --surface-alt: #eef1f5;
+  --ink: #171d26;
+  --ink-muted: #4d5765;
+  --ink-faint: #6b7482;
+  --line: #d3d9e0;
+  --accent: #b8641a;
+  --accent-deep: #9a5315;
+  --accent-tint: #fdf1e2;
+  --ok: #1f6b4a;
+  --radius: 10px;
+  --radius-inner: 4px;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+body {
+  color: var(--ink);
+  background: var(--ground);
+}
+
+a { color: var(--brand); }
+a:hover { color: var(--brand-deep); }
+
+code, kbd, samp, .tt {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+/* ---------- header ---------- */
+.ss-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.ss-nav { gap: 30px; }
+.ss-nav a { font-size: 15px; font-weight: 500; color: var(--ink); }
+.ss-nav a:hover { color: var(--brand); }
+.ss-nav a[aria-current="page"] { color: var(--brand); }
+.ss-drawer { background: var(--surface); border-top: 1px solid var(--line); }
+.ss-drawer a { min-height: 48px; font-size: 16px; color: var(--ink); }
+
+/* ---------- sections: one seam rhythm, a tone step instead of rules ---------- */
+.ss-section { padding-block: 56px; }
+.ss-section + .ss-section { padding-top: 0; }
+.ss-section-band { padding-block: 64px; background: var(--surface-alt); }
+.ss-body { max-width: 72ch; line-height: 1.65; }
+.ss-body p + p { margin-top: 1em; }
+.ss-title { text-wrap: balance; }
+
+/* ---------- footer ---------- */
+.ss-footer { background: var(--surface-alt); border-top: 1px solid var(--line); }
+.ss-footer-small { color: var(--ink-muted); }
+
+/* ---------- the tool ---------- */
+.tool-surface { background: var(--surface); }
+.tool-intro { max-width: 64ch; color: var(--ink-muted); font-size: 16px; }
+.tool-hint { color: var(--ink-faint); font-size: 14px; margin: 6px 0 0; }
+.tool-error { color: var(--brand-deep); font-size: 14px; margin: 8px 0 0; }
+
+.tool-field .tt-input,
+.tool-field .tt-select,
+.tool-field input,
+.tool-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-inner);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.tool-field input:focus-visible,
+.tool-field select:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+.tool-field input::placeholder { color: var(--ink-faint); }
+
+.tool-more { margin-top: 8px; }
+.tool-more > summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+  padding: 8px 0;
+  min-height: 40px;
+}
+.tool-more[open] > summary { color: var(--brand-deep); }
+.tool-more-fields { display: grid; gap: 14px; margin-top: 10px; }
+.tool-check { display: flex; gap: 8px; align-items: center; font-size: 14px; min-height: 40px; }
+.tool-check input { width: 18px; height: 18px; accent-color: var(--brand); }
+
+.tool-snapshot {
+  display: flex; flex-wrap: wrap; gap: 6px 14px;
+  font-size: 13px; color: var(--ink-muted);
+  margin-top: 10px; line-height: 1.5;
+}
+.tool-snapshot time { font-variant-numeric: tabular-nums; }
+.tool-snapshot a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* The result: the one moment the page spends colour on. */
+.tool-result {
+  background: var(--brand-ink);
+  color: #eef3f9;
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-top: 18px;
+}
+.tool-result h3 {
+  font-size: 14px; font-weight: 600; letter-spacing: 0.02em;
+  color: #b9cbe0; margin: 0 0 4px;
+}
+.tool-result-total {
+  font-size: 40px; font-weight: 700; line-height: 1.1;
+  font-variant-numeric: tabular-nums; margin: 0;
+}
+.tool-result-total small { font-size: 16px; font-weight: 500; color: #b9cbe0; margin-left: 8px; }
+.tool-result-note { font-size: 13px; color: #b9cbe0; margin: 6px 0 0; }
+.tool-breakdown { margin: 18px 0 0; border-top: 1px solid #2c4463; }
+.tool-breakdown div {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 9px 0; border-bottom: 1px solid #2c4463;
+  font-size: 14px;
+}
+.tool-breakdown dt { color: #cfdcec; }
+.tool-breakdown dd { margin: 0; font-variant-numeric: tabular-nums; color: #ffffff; }
+.tool-breakdown dd.rate { color: #b9cbe0; font-size: 13px; margin-left: 8px; }
+.tool-breakdown .unknown { color: #f2c98a; }
+.tool-assumptions { margin: 14px 0 0; font-size: 13px; color: #b9cbe0; line-height: 1.6; }
+
+@media (max-width: 560px) {
+  .tool-result { padding: 18px 16px; }
+  .tool-result-total { font-size: 32px; }
+}
+
+/* ---------- the search tool's table (HTS lookup) ---------- */
+.hts-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.hts-table caption { text-align: left; font-size: 14px; color: var(--ink-muted); padding-bottom: 8px; }
+.hts-table th, .hts-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.hts-table th { font-size: 13px; font-weight: 600; color: var(--ink-muted); background: var(--surface-alt); }
+.hts-table td.code { font-family: var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hts-table td.rate { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hts-table tbody tr:hover { background: var(--brand-tint); }
+.hts-table a { text-decoration: underline; text-underline-offset: 2px; }
+
+.hts-count { font-size: 14px; color: var(--ink-muted); margin: 0 0 10px; }
+.hts-count strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* ---------- contact ---------- */
+.contact-form { display: grid; gap: 16px; max-width: 560px; }
+.contact-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.contact-form input,
+.contact-form textarea {
+  width: 100%; padding: 10px 12px; min-height: 44px;
+  border: 1px solid var(--line); border-radius: var(--radius-inner);
+  background: var(--surface); color: var(--ink); font: inherit;
+}
+.contact-form textarea { min-height: 140px; resize: vertical; }
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+.contact-form button { justify-self: start; }
+.contact-status { font-size: 14px; margin: 0; min-height: 1.4em; color: var(--ink-muted); }
+.contact-status[data-state="error"] { color: var(--brand-deep); font-weight: 600; }
+.contact-status[data-state="ok"] { color: var(--ok); font-weight: 600; }
+
+/* ---------- pricing ---------- */
+.pricing-lead { max-width: 64ch; }
+.plan-toggle { display: flex; gap: 8px; align-items: center; margin: 18px 0 4px; flex-wrap: wrap; }
+.plan-toggle button {
+  min-height: 44px; padding: 0 18px; font: inherit; font-size: 15px; font-weight: 600;
+  border: 1px solid var(--line); border-radius: var(--radius-inner);
+  background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.plan-toggle button[aria-pressed="true"] {
+  background: var(--brand); border-color: var(--brand); color: #ffffff;
+}
+.plan-toggle button:hover { border-color: var(--brand); color: var(--brand); }
+.plan-toggle button[aria-pressed="true"]:hover { color: #ffffff; background: var(--brand-deep); }
+.plan-toggle .save { font-size: 13px; color: var(--ink-muted); }
+
+.plan-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 6px 0 2px; }
+.plan-price .now { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.plan-price .was { font-size: 16px; color: var(--ink-muted); text-decoration: line-through; }
+.plan-price .per { font-size: 14px; color: var(--ink-muted); }
+.plan-billed { font-size: 13px; color: var(--ink-muted); margin: 0 0 4px; }
+.plan-perks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
+.plan-perks li { display: flex; gap: 8px; }
+.plan-perks li::before { content: "✓"; color: var(--ok); font-weight: 700; }
+.plan-cta { margin-top: 16px; }
+.plan-badge {
+  display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
+  background: var(--accent-tint); color: var(--accent-deep);
+  border-radius: 999px; padding: 3px 10px; margin-bottom: 8px;
+}
+
+/* ---------- legal pages ---------- */
+.legal-body { max-width: 70ch; }
+.legal-body h2 { font-size: 21px; margin: 40px 0 10px; }
+.legal-body h2:first-child { margin-top: 0; }
+.legal-body p { line-height: 1.7; margin: 0 0 12px; }
+.legal-body ul { margin: 0 0 14px; padding-left: 1.3em; }
+.legal-body li { margin-bottom: 8px; line-height: 1.65; }
+.legal-updated { font-size: 13px; color: var(--ink-muted); margin: 0 0 24px; }
+.legal-card { background: var(--surface); border-radius: var(--radius); padding: 22px 24px; max-width: 70ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

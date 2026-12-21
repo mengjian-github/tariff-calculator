@@ -1,0 +1,72 @@
+{
+  "title": "Privacy Policy — Tariff Calculator",
+  "description": "What Tariff Calculator processes, what never leaves your browser, and who handles payments.",
+  "h1": "Privacy",
+  "heroText": "This page says what data the site processes and what it never touches.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "calculator-inputs",
+      "title": "Your calculations stay in your browser",
+      "body": "The calculator runs locally. The origin country, HTS code, customs value and freight you enter are processed on your device and are never uploaded, stored on our servers, or used for tracking.",
+      "items": [
+        {
+          "title": "No accounts for the free tool",
+          "body": "The free tool works without a sign-up, so there is nothing to associate an estimate with."
+        },
+        {
+          "title": "Saved calculations on a plan",
+          "body": "Paid plans store your saved calculations so you can return to them. They are stored for your account only and are deleted when you delete them or close the account."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (success or error) so reliability can be measured; it never stores your input, your output, or the text you paste."
+    },
+    {
+      "id": "data-we-process",
+      "title": "What the site does process",
+      "body": "Two things, each for one purpose.",
+      "items": [
+        {
+          "title": "Contact messages",
+          "body": "Messages sent through the contact form are kept so they can be answered, and deleted once resolved."
+        },
+        {
+          "title": "Account and payment data",
+          "body": "If you buy a plan, Stripe processes the payment and holds the billing details; the site itself stores only your email and plan state. Card numbers never touch this site."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your choices",
+      "body": "Write through the [contact page](/contact/) to ask what is held about you, correct it, or have it deleted. Deletion requests are carried out within 30 days. Questions about how the site works are covered further in the [terms of use](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://tariff-calculator.net/privacy/#article",
+        "headline": "Privacy Policy",
+        "author": {
+          "@id": "https://tariff-calculator.net/#org"
+        },
+        "publisher": {
+          "@id": "https://tariff-calculator.net/#org"
+        },
+        "url": "https://tariff-calculator.net/privacy/"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://tariff-calculator.net/#org",
+        "name": "Tariff Calculator",
+        "url": "https://tariff-calculator.net/"
+      }
+    ]
+  }
+}

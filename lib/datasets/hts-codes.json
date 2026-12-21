@@ -1,0 +1,147 @@
+{
+ "collection": "hts-codes",
+ "observedAt": "2026-12-21T16:42:44.902Z",
+ "recordCount": 10,
+ "records": [
+  {
+   "name": "Lenzo",
+   "fields": {
+    "best-for": "All-round export compliance for small teams",
+    "free-plan": "No, 14-day trial",
+    "starting-price-as-of-december-2026": "$99 per month",
+    "standout-feature": "Screening plus classification plus licensing",
+    "entry-plan": "Essentials $99 per month",
+    "mid-plan": "Advanced $349 per month",
+    "top-listed-plan": "Complete $899 per month",
+    "billing-notes": "Annual billing; monthly billing costs more"
+   },
+   "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups"
+  },
+  {
+   "name": "Gaia Dynamics",
+   "fields": {
+    "best-for": "AI classification and tariff checks",
+    "free-plan": "Yes, 30 credits a year",
+    "starting-price-as-of-december-2026": "$99 per month",
+    "standout-feature": "Tariff audits on past entries",
+    "entry-plan": "Free $0",
+    "mid-plan": "Starter $99 per month",
+    "top-listed-plan": "Advanced $1399 per month",
+    "billing-notes": "Billed yearly; Enterprise custom quote"
+   },
+   "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups"
+  },
+  {
+   "name": "Duty Simulator",
+   "fields": {
+    "best-for": "US import HTS codes and duty maths",
+    "free-plan": "No, free trial",
+    "starting-price-as-of-december-2026": "$49 per month",
+    "standout-feature": "AI HTS classification for US imports",
+    "entry-plan": "Starter $49 per month",
+    "mid-plan": "Professional $149 per month",
+    "top-listed-plan": "Business $299 per month",
+    "billing-notes": "Monthly; Enterprise custom quote"
+   },
+   "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups"
+  },
+  {
+   "name": "SimplyDuty",
+   "fields": {
+    "best-for": "Pay-per-use duty and HS lookups",
+    "free-plan": "Yes, 5 calculations a day",
+    "starting-price-as-of-december-2026": "£0.10 per API call",
+    "standout-feature": "Duty and HS APIs for hundreds of destinations",
+    "entry-plan": "Pay per use £0.10 per call",
+    "mid-plan": "Start-up £49.99 per month",
+    "top-listed-plan": "Enterprise £499.99 per month",
+    "billing-notes": "Monthly; Basic £9.99 per month"
+   },
+   "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups"
+  },
+  {
+   "name": "Zonos",
+   "fields": {
+    "best-for": "Guaranteed landed cost at checkout",
+    "free-plan": "No, 14-day trial on Shopify app",
+    "starting-price-as-of-december-2026": "$2 per order plus 10% of duties and taxes",
+    "standout-feature": "Landed cost guarantee",
+    "entry-plan": "Landed Cost $2 per order plus 10%",
+    "mid-plan": "Classify Standard $500 per month",
+    "top-listed-plan": "Classify Advanced $1000 per month",
+    "billing-notes": "Per order plus monthly; setup fees apply"
+   },
+   "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups"
+  },
+  {
+   "name": "Avalara Cross-Border",
+   "fields": {
+    "best-for": "Tax plus cross-border duty content",
+    "free-plan": "No, demo on request",
+    "starting-price-as-of-december-2026": "$79 per state per month",
+    "standout-feature": "Tax and landed cost in one vendor",
+    "entry-plan": "Core Compliance plus SST $69 per state per month",
+    "mid-plan": "Core Compliance Select $79 per state per month",
+    "top-listed-plan": "Cross-Border modules Custom quote",
+    "billing-notes": "Per state; 3-state minimum on Select"
+   },
+   "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups"
+  },
+  {
+   "name": "Descartes Denied Party Screening",
+   "fields": {
+    "best-for": "Restricted-party screening only",
+    "free-plan": "No",
+    "starting-price-as-of-december-2026": "$3000 per user per year",
+    "standout-feature": "Screening across lists on six continents",
+    "entry-plan": "Basic $3000 per user per year",
+    "mid-plan": "Basic $3000 per user per year",
+    "top-listed-plan": "Enterprise Custom quote",
+    "billing-notes": "Annual per user"
+   },
+   "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups"
+  },
+  {
+   "name": "e2open",
+   "fields": {
+    "best-for": "Large shippers on a trade network",
+    "free-plan": "Free carrier tier",
+    "starting-price-as-of-december-2026": "$549 per year",
+    "standout-feature": "Carrier network of 500000 plus enterprises",
+    "entry-plan": "Web Connect+ $549 per year",
+    "mid-plan": "eConnect $4500 per year",
+    "top-listed-plan": "eConnect+ $18000 per year",
+    "billing-notes": "Annual by load volume"
+   },
+   "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups"
+  },
+  {
+   "name": "SAP Global Trade Services",
+   "fields": {
+    "best-for": "SAP shops that need trade compliance inside ERP",
+    "free-plan": "No",
+    "starting-price-as-of-december-2026": "Custom quote",
+    "standout-feature": "Compliance inside SAP S/4HANA",
+    "entry-plan": "Custom quote",
+    "mid-plan": "Custom quote",
+    "top-listed-plan": "Custom quote",
+    "billing-notes": "Price on request; per user"
+   },
+   "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups"
+  },
+  {
+   "name": "Oracle Global Trade Management",
+   "fields": {
+    "best-for": "Oracle shops that need trade inside SCM",
+    "free-plan": "No",
+    "starting-price-as-of-december-2026": "Custom quote",
+    "standout-feature": "Trade checks inside Oracle Cloud SCM",
+    "entry-plan": "Custom quote",
+    "mid-plan": "Custom quote",
+    "top-listed-plan": "Custom quote",
+    "billing-notes": "Reported $12000 a month minimum"
+   },
+   "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups"
+  }
+ ]
+}

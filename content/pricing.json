@@ -1,0 +1,166 @@
+{
+  "title": "Pricing — Tariff Calculator",
+  "description": "Pro and Business plans for saved calculations, CSV exports and batch estimates. The duty and landed cost tool on the home page is free.",
+  "h1": "Tariff Calculator pricing",
+  "heroText": "Tariff Calculator is [free to use without an account](/). The plans below are for people who quote landed costs regularly and want their work saved, exported and run in batches.",
+  "ctas": [
+    {
+      "label": "Start Pro",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Business",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "business",
+      "provider": "stripe"
+    },
+    {
+      "label": "Choose Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-yearly",
+      "provider": "stripe"
+    },
+    {
+      "label": "Choose Business yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "business-yearly",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose a plan",
+      "body": "Every paid plan adds saved calculations, CSV exports and batch estimates on top of the free tool. Pick monthly to start, or yearly to pay less per month.",
+      "items": [
+        {
+          "title": "Pro",
+          "body": "For importers who quote a handful of shipments at a time. **$14.50 /mo** ~~$29~~ for the first 3 months, then $29/mo. Billed monthly, cancel anytime."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "The same Pro features on annual billing: **$24 /mo**, billed $290 yearly. Save about 17% against monthly billing."
+        },
+        {
+          "title": "Business",
+          "body": "For brokers and larger catalogs that run bigger batches. **$69 /mo**, billed monthly, cancel anytime."
+        },
+        {
+          "title": "Business yearly",
+          "body": "The same Business features on annual billing: **$57.50 /mo**, billed $690 yearly. Save about 17% against monthly billing."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "The plans differ in three limits; everything else is the same.",
+      "table": {
+        "caption": "Plan limits",
+        "columns": [
+          "Limit",
+          "Pro",
+          "Business"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Saved calculations",
+              "100",
+              "500"
+            ],
+            "status": "working",
+            "recordKey": "plan-limits",
+            "observedAt": "2026-12-21"
+          },
+          {
+            "cells": [
+              "CSV exports per month",
+              "50",
+              "200"
+            ],
+            "status": "working",
+            "recordKey": "plan-limits",
+            "observedAt": "2026-12-21"
+          },
+          {
+            "cells": [
+              "Rows per batch estimate",
+              "10",
+              "50"
+            ],
+            "status": "working",
+            "recordKey": "plan-limits",
+            "observedAt": "2026-12-21"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Trust",
+      "body": "Payments are processed by Stripe."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the calculator itself free?",
+      "answer": "Yes. Duty and landed cost estimates on the home page run without an account and with no sign-up. Plans add saved calculations, CSV exports and batch estimates, and start paying only when you need those."
+    },
+    {
+      "question": "How does the first-3-months price work?",
+      "answer": "The introductory price applies to the first three billing cycles of a monthly Pro subscription. After the third cycle the subscription renews at the regular monthly price. No code is needed; the discounted total shows at checkout before you pay."
+    },
+    {
+      "question": "Can I switch between monthly and yearly billing?",
+      "answer": "Yes, any time from your account. The switch takes effect at your next renewal and the new billing period is charged at the price shown for it on this page at that time. Upgrading between Pro and Business works the same way."
+    },
+    {
+      "question": "What happens when I cancel?",
+      "answer": "Cancel from your account at any time. You keep full access until the end of the period you have already paid for, and nothing is charged after that."
+    },
+    {
+      "question": "When is a charge refunded?",
+      "answer": "If a charge was made in error, or a plan does not work as this page describes it, write to us through the [contact page](/contact/) within 14 days of the charge. Refunds go back to the original payment method, as the [refund and cancellation policy](/refund/) details."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://tariff-calculator.net/pricing/#webpage",
+        "name": "Pricing — Tariff Calculator",
+        "url": "https://tariff-calculator.net/pricing/",
+        "isPartOf": {
+          "@id": "https://tariff-calculator.net/#website"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://tariff-calculator.net/#org",
+        "name": "Tariff Calculator",
+        "url": "https://tariff-calculator.net/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://tariff-calculator.net/#website",
+        "name": "Tariff Calculator",
+        "url": "https://tariff-calculator.net/",
+        "publisher": {
+          "@id": "https://tariff-calculator.net/#org"
+        }
+      }
+    ]
+  }
+}

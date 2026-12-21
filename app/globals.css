@@ -1,0 +1,106 @@
+/* Tariff Calculator's own stylesheet: the design's palette, type and motion on top of the kit. */
+@import "../app/frame-theme.css";
+
+:root {
+  --brand: #1d4e89; /* customs navy: the brand colour, used as a field on the first screen */
+  --brand-deep: #143761;
+  --brand-tint: #e8eef5; /* the tool's ground: a real field behind the controls */
+  --brand-ink: #0f2440;
+  --ground: #f5f6f8;
+  --surface: #ffffff;
+  --surface-alt: #eef1f5;
+  --ink: #171d26;
+  --ink-muted: #4d5765;
+  --ink-faint: #6b7482;
+  --line: #d3d9e0;
+  --accent: #b8641a; /* amber seal: the one accent, for offers and highlights */
+  --accent-deep: #9a5315;
+  --accent-tint: #fdf1e2;
+  --radius: 10px;
+  --radius-inner: 4px;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+body {
+  color: var(--ink);
+  background: var(--ground);
+}
+
+a {
+  color: var(--brand);
+}
+a:hover {
+  color: var(--brand-deep);
+}
+
+code,
+kbd,
+samp,
+.tt {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+/* The header: one short row of links, quiet chrome. */
+.ss-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.ss-nav {
+  gap: 30px;
+}
+
+.ss-nav a {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* The phone menu drawer. */
+.ss-drawer {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+
+.ss-drawer a {
+  min-height: 48px;
+  font-size: 16px;
+}
+
+/* Sections: one seam rhythm, a tone step instead of rules. */
+.ss-section {
+  padding-block: 56px;
+}
+
+.ss-section + .ss-section {
+  padding-top: 0;
+}
+
+.ss-section-band {
+  padding-block: 64px;
+  background: var(--surface-alt);
+}
+
+/* Prose at a readable measure; the copy column. */
+.ss-body {
+  max-width: 72ch;
+  line-height: 1.65;
+}
+
+.ss-body p + p {
+  margin-top: 1em;
+}
+
+.ss-title {
+  text-wrap: balance;
+}
+
+/* The footer: its small print sits on the ground. */
+.ss-footer {
+  background: var(--surface-alt);
+  border-top: 1px solid var(--line);
+}
+
+.ss-footer-small {
+  color: var(--ink-muted);
+}
