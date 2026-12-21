@@ -293,6 +293,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
           </div>
         )}
         <PrimaryAction
+          data-jtbd-action="estimate"
           hint={ready ? undefined : t.dutyMissing}
           onClick={estimate}
           disabled={busy}

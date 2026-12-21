@@ -134,7 +134,7 @@ export function HtsTool({ t }: { t: UiStrings }) {
             }}
             aria-describedby="hts-hint"
           />
-          <PrimaryAction disabled={busy || !query.trim()} hint={!query.trim() ? t.htsNotReady : undefined} onClick={() => void run()} aria-busy={busy}>{busy ? t.htsSearching : t.htsSearch}</PrimaryAction>
+          <PrimaryAction data-jtbd-action="search" disabled={busy || !query.trim()} hint={!query.trim() ? t.htsNotReady : undefined} onClick={() => void run()} aria-busy={busy}>{busy ? t.htsSearching : t.htsSearch}</PrimaryAction>
         </div>
         <p className="ss-field-hint" id="hts-hint">{t.htsHint}</p>
         {error ? <p className="ss-error">{error}</p> : null}
