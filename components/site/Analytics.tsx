@@ -1,25 +1,45 @@
-import Script from "next/script";
-import config from "@/lib/site-config.json";
+// The owner's analytics tags (Clarity, GTM, Plausible), loaded from
+// lib/site-config.json's analyticsTags. Renders nothing on the server: the
+// tags are appended in the browser on the production build only, with plain
+// DOM calls — no raw-HTML injection in authored code.
+"use client";
 
-const tags = (config as { analyticsTags?: { clarity?: string; gtm?: string; plausible?: { src?: string; domain?: string } } }).analyticsTags;
+import { useEffect } from "react";
+import { siteConfig } from "@/lib/site-config";
+
+type Tags = {
+  clarity?: string;
+  gtm?: string;
+  plausible?: { src?: string; domain?: string };
+};
+
+const tags = (siteConfig as { analyticsTags?: Tags }).analyticsTags;
 
 export function Analytics() {
-  if (!tags) return null;
-  return (
-    <>
-      {tags.plausible?.src && (
-        <Script defer data-domain={tags.plausible.domain} src={tags.plausible.src} />
-      )}
-      {tags.clarity && (
-        <Script id="ms-clarity" strategy="afterInteractive" dangerouslySetInnerHTML={{
-          __html: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${tags.clarity}");`
-        }} />
-      )}
-      {tags.gtm && (
-        <Script id="gtm" strategy="afterInteractive" dangerouslySetInnerHTML={{
-          __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${tags.gtm}');`
-        }} />
-      )}
-    </>
-  );
+  useEffect(() => {
+    // Preview builds measure nothing.
+    if (!tags || process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
+
+    const load = (attrs: Record<string, string>) => {
+      const el = document.createElement("script");
+      el.async = true;
+      for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+      document.head.appendChild(el);
+    };
+
+    if (tags.plausible?.src) {
+      load({ defer: "defer", "data-domain": tags.plausible.domain ?? "", src: tags.plausible.src });
+    }
+    if (tags.clarity) {
+      load({ src: `https://www.clarity.ms/tag/${encodeURIComponent(tags.clarity)}` });
+    }
+    if (tags.gtm) {
+      const w = window as unknown as { dataLayer?: unknown[] };
+      w.dataLayer = w.dataLayer ?? [];
+      w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      load({ src: `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(tags.gtm)}` });
+    }
+  }, []);
+
+  return null;
 }

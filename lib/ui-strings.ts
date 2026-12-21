@@ -19,6 +19,7 @@
 const primary = {
   // --- the shared chrome (components/site/SiteChrome.tsx) ---
   navMenu: "Menu",
+  navMore: "More",
   navOpen: "Open the navigation menu",
   navClose: "Close the navigation menu",
   faqTitle: "Frequently asked questions",
