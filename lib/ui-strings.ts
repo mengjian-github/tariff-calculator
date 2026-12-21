@@ -21,9 +21,42 @@ const primary = {
   navMenu: "Menu",
   navOpen: "Open the navigation menu",
   navClose: "Close the navigation menu",
+  faqTitle: "Frequently asked questions",
   footerNote:
     "Estimates are informational, built from official tariff snapshots. Confirm the duty due with U.S. Customs and Border Protection before entry.",
 
+  // --- HTS lookup (HtsPage) ---
+  htsSearch: "Search the schedule",
+  htsEndLine: "Search the full HTS snapshot again — numbers or plain words.",
+  htsFieldLabel: "Description or HTS code",
+  htsPlaceholder: "e.g. bicycles or 8712.00.2600",
+  htsNotReady: "Type a description or code first",
+  htsHint: "Searches the snapshot on this page; nothing is uploaded.",
+  htsColumns: "HTS code|Description|General|Special|Other|Unit",
+  htsResultOne: "1 matching line",
+  htsResultMany: "matching lines",
+  htsResultTruncated: "Showing the first 40 matches — narrow the query for the rest.",
+  htsSnapshot: "Snapshot taken",
+  htsErrorEmpty: "Type a description or a code to search.",
+
+  // --- contact page (ContactForm, ContactPage) ---
+  contactStored: "Message stored. We will reply to the address you gave.",
+  contactFailed: "The message could not be stored. Please try again.",
+  contactFormTitle: "Send a message",
+  contactEmailLabel: "Your email",
+  contactEmailPlaceholder: "you@company.com",
+  contactMessageLabel: "Message",
+  contactMessagePlaceholder: "How can we help?",
+  contactSend: "Send message",
+
+  // --- pricing page (PricingTiers, PricingPage) ---
+  pricingPlansTitle: "Plans",
+  pricingPerMonth: "/mo",
+  pricingStartMonthly: "Start",
+  pricingChooseYearly: "Choose",
+  pricingPeriodLabel: "Billing period",
+  pricingMonthly: "Monthly",
+  pricingYearly: "Yearly",
   // --- the duty calculator (HomePage) ---
   dutyTitle: "Calculate import duty and landed cost",
   dutyIntro:

@@ -9,7 +9,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { runCapability } from "@/lib/capabilities";
-import { data as htsData } from "@/lib/datasets/hts-codes";
+import { data as htsData } from "@/lib/datasets/hts-rates";
 import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
 import { Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
 
@@ -36,8 +36,8 @@ function findRecord(code: string): HtsRecord | undefined {
   const want = digits(code);
   if (!want) return undefined;
   return (
-    htsData.records.find((r) => digits(r.fields.code ?? "") === want) ??
-    htsData.records.find((r) => digits(r.fields.code ?? "").startsWith(want))
+    htsData.records.find((r) => digits(r.code) === want) ??
+    htsData.records.find((r) => digits(r.code).startsWith(want))
   );
 }
 
@@ -92,7 +92,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
 
       const record = findRecord(code);
       const snapshot = htsData.observedAt;
-      const rateCell = record?.fields.general ?? "";
+      const rateCell = record?.general ?? "";
       const autoRate = adValorem(rateCell);
       // More options override the snapshot; empty fields mean "read it for me".
       const ratePct = manualPct(dutyRate) ?? autoRate;
@@ -130,8 +130,8 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
       ];
       const noteParts = [
         formatMessage(t.dutyAssumptionOrigin, { value: origin.trim() }),
-        formatMessage(t.dutyAssumptionCode, { value: record?.fields.code ?? code.trim() }),
-        record?.fields.description ? record.fields.description : "",
+        formatMessage(t.dutyAssumptionCode, { value: record?.code ?? code.trim() }),
+        record?.description ? record.description : "",
         formatMessage(t.dutyAssumptionRate, {
           value: rateCell
             ? ratePct === autoRate
@@ -149,16 +149,17 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
         resultRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }, 60);
     } catch (err) {
+      const msg = err instanceof Error ? err.message : "";
       const fix =
         err instanceof FixError
           ? err.fix
-          : err instanceof Error && /duty rate|rate/i.test(err.message)
+          : /duty rate|rate/i.test(msg)
             ? t.dutyErrorFixRate
-            : /freight|insurance/i.test(err.message ?? "")
+            : /freight|insurance/i.test(msg)
               ? t.dutyErrorFixFreight
-              : /hts|code/i.test(err.message ?? "")
+              : /hts|code/i.test(msg)
                 ? t.dutyErrorFixCode
-                : /value|customs/i.test(err.message ?? "")
+                : /value|customs/i.test(msg)
                   ? t.dutyErrorFixValue
                   : t.dutyErrorGeneric;
       setError({ message: err instanceof Error ? err.message : t.dutyErrorGeneric, fix });
@@ -177,11 +178,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
         id="tool"
         label={t.dutyFormLabel}
         state={state}
-        error={
-          error
-            ? { title: t.dutyErrorTitle, message: error.message, fix: error.fix, retryLabel: t.dutyErrorRetry }
-            : undefined
-        }
+        error={error ? "duty_invalid_input" : undefined}
         result={
           result ? (
             <div ref={resultRef} data-testid="duty-result" data-tool-output="duty-estimate">
@@ -235,7 +232,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
               onChange={(e) => setCode(e.target.value)}
             />
           </Field>
-          <Field label={t.dutyFieldValue} hint={t.dutyHint}>
+          <Field label={t.dutyFieldValue}>
             <input
               type="text"
               name="value"
@@ -245,6 +242,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
               value={value}
               onChange={(e) => setValue(e.target.value)}
             />
+            <span className="ss-field-hint">{t.dutyHint}</span>
           </Field>
           <Field label={t.dutyFieldDate}>
             <input type="date" name="date" value={date} onChange={(e) => setDate(e.target.value)} />
@@ -280,23 +278,23 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
           </Fields>
         </details>
 
+        {error && (
+          <p className="tt-error" role="alert">
+            <strong>{t.dutyErrorTitle}</strong> {error.message} {error.fix}
+          </p>
+        )}
+        {phase === "working" && (
+          <div className="ss-progress" role="progressbar" aria-label={t.dutyWorking} aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+            <div className="ss-progress-track"><div className="ss-progress-fill" style={{ width: `${progress}%` }} /></div>
+            <span className="ss-progress-label">{t.dutyWorking}</span>
+          </div>
+        )}
         <PrimaryAction
-          hint={ready ? t.dutyHint : t.dutyMissing}
-          btn={{
-            type: "button",
-            onClick: estimate,
-            disabled: busy,
-            "aria-busy": busy || undefined,
-            "aria-disabled": !ready || undefined,
-          }}
-          progress={
-            phase === "working" ? (
-              <div className="ss-progress" role="progressbar" aria-label={t.dutyWorking} aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
-                <div className="ss-progress-track"><div className="ss-progress-fill" style={{ width: `${progress}%` }} /></div>
-                <span className="ss-progress-label">{t.dutyWorking}</span>
-              </div>
-            ) : null
-          }
+          hint={ready ? undefined : t.dutyMissing}
+          onClick={estimate}
+          disabled={busy}
+          aria-busy={busy || undefined}
+          aria-disabled={!ready || undefined}
         >
           {busy ? t.dutyCalculating : t.dutyCalculate}
         </PrimaryAction>

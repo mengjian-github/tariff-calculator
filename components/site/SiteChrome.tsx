@@ -26,6 +26,7 @@ import { AccountArea } from "@/components/AccountArea";
 import { Brand, Footer, Header } from "@/components/Layout";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
+import { Analytics } from "@/components/site/Analytics";
 
 /** The page's own words for the chrome, resolved from the page's language. */
 export function chromeStrings(language?: string): UiStrings {
@@ -51,6 +52,8 @@ export function SiteHeader({ t }: { t?: UiStrings } = {}) {
   const row = nav.slice(0, 4);
   const group = nav.slice(4);
   return (
+    <>
+    <Analytics />
     <Header
       brand={
         <Brand
@@ -67,6 +70,7 @@ export function SiteHeader({ t }: { t?: UiStrings } = {}) {
       actions={<AccountArea />}
       menuLabel={strings.navMenu}
     />
+    </>
   );
 }
 

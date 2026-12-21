@@ -1,7 +1,7 @@
 /* The site's own page styles: the palette, type, radius and motion the
    design direction settled, on top of the layout kit's geometry.
    Imported by every page component (native routes do not load app/globals.css). */
-@import "../../app/frame-theme.css";
+@import "./frame-theme.css";
 
 :root {
   /* Customs navy is the brand: a field on the first screen, the button that

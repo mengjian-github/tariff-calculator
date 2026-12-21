@@ -4,6 +4,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { HeroTool, Section, Faq, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { DutyTool } from "./DutyTool";
+import type { NativeRouteProps } from "./registry";
 import "@/app/site.css";
 
 /**
@@ -21,7 +22,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader config={config} />
+      <SiteHeader t={t} />
       <main id="main" className="page-home">
         <HeroTool id="tool" title={content.h1} intro={content.heroText} className="home-hero">
           <DutyTool t={t} />
@@ -105,14 +106,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
         {content.faq?.length ? (
           <Section id="faq" title={t.faqTitle}>
-            <Faq>
-              {content.faq.map((entry, index) => (
-                <details key={index} className="ss-faq-entry">
-                  <summary>{entry.question}</summary>
-                  <p>{inline(entry.answer)}</p>
-                </details>
-              ))}
-            </Faq>
+            <Faq
+              items={content.faq.map((entry, index) => ({
+                key: String(index),
+                question: entry.question,
+                answer: inline(entry.answer),
+              }))}
+            />
           </Section>
         ) : null}
 
@@ -123,7 +123,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </a>
         </div>
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter t={t} />
     </>
   );
 }

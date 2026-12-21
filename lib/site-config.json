@@ -6,826 +6,343 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Tariff Calculator — US Import Duty & Landed Cost Estimate",
-    "description": "Free US import duty calculator: enter your HTS code, entry date and costs to see each duty rate, fee and per-unit landed cost itemized.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "56255dafe6b2be24e0fb0127c7a8bb70024eac618339b6b1192de02bcdd92e8e",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:1eac4b8cd6ffcc306b849867f277260b2420a64e58a57ff0f1729b24913b1cd5",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/hts/",
-    "contentKey": "hts",
-    "title": "HTS Lookup — Search the US Tariff Schedule",
-    "description": "Look up any US HTS code in seconds: search the official tariff schedule, see the current duty rate for each match, and open the source entry.",
-    "index": true,
-    "canonical": "/hts/",
-    "navLabel": "HTS Lookup",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/hts/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6600e37bd82fa3fa81da80e52e9c27c02b5dd41e4fef308c194e93f5fd6927fa",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:de117e72549ec48ccdff26325d2dd13eacd9bff417dfbc284c269a84f57ac52b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Tariff Calculator",
-    "description": "Report a wrong result, a rate or data problem, or ask about your plan. Tell us what you entered and what you expected.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "739299ad777819d2dc6456113d2517c4e559b139d9f2e8e06a2f9d0a1551839c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:1565f6424857c664c9773aac8f4bf54a6fc81253a04e1832fb0f592d5f3f060e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — Tariff Calculator",
-    "description": "What Tariff Calculator processes, what never leaves your browser, and who handles payments.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "697567973de1732fc216e4c89aa62a30e81b0386feeb35f2f4bf8d210ebf6d5f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:26fd85d598c845ea5a37f637d9c0b5e509122b6b50e51dea8b63dab36d566a03",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use — Tariff Calculator",
-    "description": "Estimates are not legal advice. How the site uses USITC tariff snapshots, accounts, and billing.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b6d459f4e150e25d43e0694d5f33a6205e470f8d98e3df9466224407b4171a9d",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:54153e888d1eb7176673fadc83b7c51edde6ee7e88afcd9ed5dd38d19d2da87e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing — Tariff Calculator",
-    "description": "Pro and Business plans for saved calculations, CSV exports and batch estimates. The duty and landed cost tool on the home page is free.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing — Tariff Calculator",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "470467f2b40fa4006d863a102544b60c808f17cbe2ff6f0b9621f6beb07a2ad9",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:c95c69718d43c2713d1443b74b4488a8a8f94523dd8fae46026e7209bc3ea665",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy — Tariff Calculator",
-    "description": "The site sets no analytics or advertising cookies. What your browser keeps locally, and what Stripe sets at checkout.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy — Tariff Calculator",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "7960e53f6abf9b1bccfde31380aac1719de008e44b997db183fd93620852feb7",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:3b31cf6b39fa36dd94526d79f96d70258149e10ed77234fb46a06bca681b5136",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund & Cancellation Policy — Tariff Calculator",
-    "description": "How to cancel a plan, what happens to the period you paid for, and when a charge is refunded.",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "Refund & Cancellation Policy — Tariff Calculator",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "1929a1d3158710dcba720a15b4631835e2b0e61f66ca19e728eb08a74d4fbd74",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:b2aa531e3c276ef74fd9ebf82107f99f70a05c1a54bf63a838960de2af62f57e",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-21"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Tariff Calculator — US Import Duty & Landed Cost Estimate",
+      "description": "Free US import duty calculator: enter your HTS code, entry date and costs to see each duty rate, fee and per-unit landed cost itemized.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "56255dafe6b2be24e0fb0127c7a8bb70024eac618339b6b1192de02bcdd92e8e",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:1eac4b8cd6ffcc306b849867f277260b2420a64e58a57ff0f1729b24913b1cd5",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/hts/",
+      "contentKey": "hts",
+      "title": "HTS Lookup — Search the US Tariff Schedule",
+      "description": "Look up any US HTS code in seconds: search the official tariff schedule, see the current duty rate for each match, and open the source entry.",
+      "index": true,
+      "canonical": "/hts/",
+      "navLabel": "HTS Lookup",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/hts/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6600e37bd82fa3fa81da80e52e9c27c02b5dd41e4fef308c194e93f5fd6927fa",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:de117e72549ec48ccdff26325d2dd13eacd9bff417dfbc284c269a84f57ac52b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Tariff Calculator",
+      "description": "Report a wrong result, a rate or data problem, or ask about your plan. Tell us what you entered and what you expected.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "739299ad777819d2dc6456113d2517c4e559b139d9f2e8e06a2f9d0a1551839c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:1565f6424857c664c9773aac8f4bf54a6fc81253a04e1832fb0f592d5f3f060e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Tariff Calculator",
+      "description": "What Tariff Calculator processes, what never leaves your browser, and who handles payments.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "697567973de1732fc216e4c89aa62a30e81b0386feeb35f2f4bf8d210ebf6d5f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:26fd85d598c845ea5a37f637d9c0b5e509122b6b50e51dea8b63dab36d566a03",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use — Tariff Calculator",
+      "description": "Estimates are not legal advice. How the site uses USITC tariff snapshots, accounts, and billing.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b6d459f4e150e25d43e0694d5f33a6205e470f8d98e3df9466224407b4171a9d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:54153e888d1eb7176673fadc83b7c51edde6ee7e88afcd9ed5dd38d19d2da87e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing — Tariff Calculator",
+      "description": "Pro and Business plans for saved calculations, CSV exports and batch estimates. The duty and landed cost tool on the home page is free.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing — Tariff Calculator",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "470467f2b40fa4006d863a102544b60c808f17cbe2ff6f0b9621f6beb07a2ad9",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:c95c69718d43c2713d1443b74b4488a8a8f94523dd8fae46026e7209bc3ea665",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy — Tariff Calculator",
+      "description": "The site sets no analytics or advertising cookies. What your browser keeps locally, and what Stripe sets at checkout.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy — Tariff Calculator",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7960e53f6abf9b1bccfde31380aac1719de008e44b997db183fd93620852feb7",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3b31cf6b39fa36dd94526d79f96d70258149e10ed77234fb46a06bca681b5136",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund & Cancellation Policy — Tariff Calculator",
+      "description": "How to cancel a plan, what happens to the period you paid for, and when a charge is refunded.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refund & Cancellation Policy — Tariff Calculator",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1929a1d3158710dcba720a15b4631835e2b0e61f66ca19e728eb08a74d4fbd74",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:b2aa531e3c276ef74fd9ebf82107f99f70a05c1a54bf63a838960de2af62f57e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-21"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "HTS Lookup",
-    "href": "/hts/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "HTS Lookup",
+      "href": "/hts/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#e7ebef",
-  "surface": "#ffffff",
-  "text": "#1c2634",
-  "accent": "#b3241c",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "tool",
-    "short-answer",
-    "how-it-works",
-    "input-map",
-    "limitations",
-    "closing"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.35,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1180,
-  "colors": {
     "background": "#e7ebef",
     "surface": "#ffffff",
     "text": "#1c2634",
     "accent": "#b3241c",
-    "secondary": "#1f2d3d",
-    "gradient": {
-      "angle": 165,
-      "from": "#e1d3d6",
-      "to": "#d7afb0"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "short-answer",
+      "how-it-works",
+      "input-map",
+      "limitations",
+      "closing"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1180,
+    "colors": {
+      "background": "#e7ebef",
+      "surface": "#ffffff",
+      "text": "#1c2634",
+      "accent": "#b3241c",
+      "secondary": "#1f2d3d",
+      "gradient": {
+        "angle": 165,
+        "from": "#e1d3d6",
+        "to": "#d7afb0"
+      },
+      "font": "'Hanken Grotesk', sans-serif",
+      "headingFont": "'Archivo', 'Hanken Grotesk', sans-serif"
     },
-    "font": "'Hanken Grotesk', sans-serif",
-    "headingFont": "'Archivo', 'Hanken Grotesk', sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "",
-    "cards": "",
-    "table": "",
-    "tool": "",
-    "input": "",
-    "primary": "",
-    "secondary": "",
-    "toast": "",
-    "actions": "",
-    "faq": ""
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.25
+    "variantDefaults": {
+      "hero": "",
+      "cards": "",
+      "table": "",
+      "tool": "",
+      "input": "",
+      "primary": "",
+      "secondary": "",
+      "toast": "",
+      "actions": "",
+      "faq": ""
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 0.8,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Every rate shows its source.",
-    "lede": "Enter your HTS code, entry date and costs to see each duty layer, fee and per-unit landed cost itemized."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav",
-        "variant": "entry-header"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.25
       },
-      {
-        "type": "stack",
-        "variant": "tool-first-screen",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "compact-tool-title",
-            "source": "tool",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "entry-workbench",
-            "source": "tool",
-            "capability": "duty-estimate",
-            "motion": "展开时层级行自上而下 60ms 逐行入场，顶行数字原地刷新"
-          },
-          {
-            "type": "toast",
-            "variant": "workbench-status-line",
-            "source": "tool"
-          },
-          {
-            "type": "prose",
-            "variant": "short-answer",
-            "source": "tool"
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "variant": "evidence-spread",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "how-it-works",
-                "emphasis": "lead"
-              },
-              {
-                "type": "steps",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "aside",
-            "span": 5,
-            "sticky": true,
-            "children": [
-              {
-                "type": "media",
-                "variant": "layers-figure"
-              },
-              {
-                "type": "table",
-                "variant": "input-map",
-                "source": "tool",
-                "mobilePresentation": "cards"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "group",
-        "children": [
-          {
-            "type": "prose",
-            "source": "limitations",
-            "emphasis": "lead"
-          },
-          {
-            "type": "cards",
-            "variant": "honest-limits",
-            "source": "limitations"
-          }
-        ]
-      },
-      {
-        "type": "actions",
-        "variant": "closing-verb",
-        "label": "Estimate my landed cost"
-      },
-      {
-        "type": "footer",
-        "variant": "ledger-footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/hts/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "entry-header"
-        },
-        {
-          "type": "stack",
-          "variant": "tool-first-screen",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "compact-tool-title",
-              "source": "tool",
-              "emphasis": "lead"
-            },
-            {
-              "type": "tool",
-              "variant": "lookup-console",
-              "source": "tool",
-              "capability": "hts-lookup",
-              "motion": "结果行就绪后 60ms 逐行入场"
-            },
-            {
-              "type": "toast",
-              "variant": "workbench-status-line",
-              "source": "tool"
-            },
-            {
-              "type": "prose",
-              "variant": "short-answer",
-              "source": "tool"
-            }
-          ]
-        },
-        {
-          "type": "table",
-          "variant": "sample-results-strip",
-          "source": "tool",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "tool",
-          "variant": "preset-workbench",
-          "source": "tool",
-          "label": "The same workbench, preset with your picked code",
-          "capability": "duty-estimate",
-          "motion": "选定查码结果后码值与入境日期带入，顶行数字原地刷新"
-        },
-        {
-          "type": "group",
-          "children": [
-            {
-              "type": "prose",
-              "source": "chapters",
-              "emphasis": "lead"
-            },
-            {
-              "type": "cards",
-              "variant": "digit-guide",
-              "source": "chapters"
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "variant": "closing-verb",
-          "label": "Search the tariff schedule"
-        },
-        {
-          "type": "footer",
-          "variant": "ledger-footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Every rate shows its source.",
+      "lede": "Enter your HTS code, entry date and costs to see each duty layer, fee and per-unit landed cost itemized."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "entry-header"
-        },
-        {
-          "type": "hero",
-          "variant": "pricing-head",
-          "source": "plans",
-          "emphasis": "lead"
-        },
-        {
-          "type": "group",
-          "children": [
-            {
-              "type": "cards",
-              "variant": "plan-grid",
-              "source": "plans"
-            }
-          ]
-        },
-        {
-          "type": "table",
-          "variant": "plan-compare",
-          "source": "compare",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "variant": "trust-line",
-          "source": "trust"
-        },
-        {
-          "type": "footer",
-          "variant": "ledger-footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "entry-header"
-        },
-        {
-          "type": "hero",
-          "variant": "document-head",
-          "source": "what-to-write"
-        },
-        {
-          "type": "row",
-          "variant": "contact-spread",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "form",
-                  "variant": "contact-sheet",
-                  "capability": "contact-message",
-                  "children": [
-                    {
-                      "type": "select",
-                      "label": "What is this about",
-                      "name": "topic",
-                      "required": true
-                    },
-                    {
-                      "type": "input",
-                      "label": "Your email",
-                      "name": "email",
-                      "required": true,
-                      "inputType": "email"
-                    },
-                    {
-                      "type": "textarea",
-                      "label": "Your message",
-                      "name": "message",
-                      "required": true
-                    }
-                  ]
-                },
-                {
-                  "type": "prose",
-                  "source": "response-time"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-to-write",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "cards",
-                  "variant": "what-to-include",
-                  "source": "what-to-write"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "children": [
-            {
-              "type": "prose",
-              "source": "what-we-cannot-help",
-              "emphasis": "lead"
-            },
-            {
-              "type": "cards",
-              "variant": "boundary-rows",
-              "source": "what-we-cannot-help"
-            }
-          ]
-        },
-        {
-          "type": "footer",
-          "variant": "ledger-footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "entry-header"
-        },
-        {
-          "type": "hero",
-          "variant": "document-head",
-          "source": "calculator-inputs"
-        },
-        {
-          "type": "group",
-          "children": [
-            {
-              "type": "prose",
-              "source": "calculator-inputs",
-              "emphasis": "lead"
-            },
-            {
-              "type": "cards",
-              "variant": "plain-rows",
-              "source": "calculator-inputs"
-            }
-          ]
-        },
-        {
-          "type": "group",
-          "children": [
-            {
-              "type": "prose",
-              "source": "data-we-process",
-              "emphasis": "lead"
-            },
-            {
-              "type": "cards",
-              "variant": "plain-rows",
-              "source": "data-we-process"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "your-rights"
-        },
-        {
-          "type": "footer",
-          "variant": "ledger-footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "entry-header"
-        },
-        {
-          "type": "hero",
-          "variant": "document-head",
-          "source": "estimates"
-        },
-        {
-          "type": "group",
-          "children": [
-            {
-              "type": "prose",
-              "source": "estimates",
-              "emphasis": "lead"
-            },
-            {
-              "type": "cards",
-              "variant": "plain-rows",
-              "source": "estimates"
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "data-sources"
-        },
-        {
-          "type": "prose",
-          "source": "accounts-billing"
-        },
-        {
-          "type": "prose",
-          "source": "liability"
-        },
-        {
-          "type": "footer",
-          "variant": "ledger-footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "entry-header"
-        },
-        {
-          "type": "hero",
-          "variant": "document-head",
-          "source": "local-storage"
-        },
-        {
-          "type": "prose",
-          "source": "local-storage"
-        },
-        {
-          "type": "cards",
-          "variant": "plain-rows",
-          "source": "local-storage"
-        },
-        {
-          "type": "prose",
-          "source": "checkout-cookies"
-        },
-        {
-          "type": "footer",
-          "variant": "ledger-footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "entry-header"
-        },
-        {
-          "type": "hero",
-          "variant": "document-head",
-          "source": "cancellation"
-        },
-        {
-          "type": "prose",
-          "source": "cancellation"
-        },
-        {
-          "type": "cards",
-          "variant": "plain-rows",
-          "source": "cancellation"
-        },
-        {
-          "type": "prose",
-          "source": "refunds"
-        },
-        {
-          "type": "footer",
-          "variant": "ledger-footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -926,721 +443,1232 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/hts/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "entry-header"
+          },
+          {
+            "type": "stack",
+            "variant": "tool-first-screen",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "compact-tool-title",
+                "source": "tool",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "lookup-console",
+                "source": "tool",
+                "capability": "hts-lookup",
+                "motion": "结果行就绪后 60ms 逐行入场"
+              },
+              {
+                "type": "toast",
+                "variant": "workbench-status-line",
+                "source": "tool"
+              },
+              {
+                "type": "prose",
+                "variant": "short-answer",
+                "source": "tool"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "variant": "sample-results-strip",
+            "source": "tool",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "tool",
+            "variant": "preset-workbench",
+            "source": "tool",
+            "label": "The same workbench, preset with your picked code",
+            "capability": "duty-estimate",
+            "motion": "选定查码结果后码值与入境日期带入，顶行数字原地刷新"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "chapters",
+                "emphasis": "lead"
+              },
+              {
+                "type": "cards",
+                "variant": "digit-guide",
+                "source": "chapters"
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "closing-verb",
+            "label": "Search the tariff schedule"
+          },
+          {
+            "type": "footer",
+            "variant": "ledger-footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "entry-header"
+          },
+          {
+            "type": "hero",
+            "variant": "pricing-head",
+            "source": "plans",
+            "emphasis": "lead"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "plan-grid",
+                "source": "plans"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "variant": "plan-compare",
+            "source": "compare",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "variant": "trust-line",
+            "source": "trust"
+          },
+          {
+            "type": "footer",
+            "variant": "ledger-footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "entry-header"
+          },
+          {
+            "type": "hero",
+            "variant": "document-head",
+            "source": "what-to-write"
+          },
+          {
+            "type": "row",
+            "variant": "contact-spread",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "form",
+                    "variant": "contact-sheet",
+                    "capability": "contact-message",
+                    "children": [
+                      {
+                        "type": "select",
+                        "label": "What is this about",
+                        "name": "topic",
+                        "required": true
+                      },
+                      {
+                        "type": "input",
+                        "label": "Your email",
+                        "name": "email",
+                        "required": true,
+                        "inputType": "email"
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "Your message",
+                        "name": "message",
+                        "required": true
+                      }
+                    ]
+                  },
+                  {
+                    "type": "prose",
+                    "source": "response-time"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-to-write",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "what-to-include",
+                    "source": "what-to-write"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-we-cannot-help",
+                "emphasis": "lead"
+              },
+              {
+                "type": "cards",
+                "variant": "boundary-rows",
+                "source": "what-we-cannot-help"
+              }
+            ]
+          },
+          {
+            "type": "footer",
+            "variant": "ledger-footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "entry-header"
+          },
+          {
+            "type": "hero",
+            "variant": "document-head",
+            "source": "calculator-inputs"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "calculator-inputs",
+                "emphasis": "lead"
+              },
+              {
+                "type": "cards",
+                "variant": "plain-rows",
+                "source": "calculator-inputs"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "data-we-process",
+                "emphasis": "lead"
+              },
+              {
+                "type": "cards",
+                "variant": "plain-rows",
+                "source": "data-we-process"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "your-rights"
+          },
+          {
+            "type": "footer",
+            "variant": "ledger-footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "entry-header"
+          },
+          {
+            "type": "hero",
+            "variant": "document-head",
+            "source": "estimates"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "estimates",
+                "emphasis": "lead"
+              },
+              {
+                "type": "cards",
+                "variant": "plain-rows",
+                "source": "estimates"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "data-sources"
+          },
+          {
+            "type": "prose",
+            "source": "accounts-billing"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "footer",
+            "variant": "ledger-footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "entry-header"
+          },
+          {
+            "type": "hero",
+            "variant": "document-head",
+            "source": "local-storage"
+          },
+          {
+            "type": "prose",
+            "source": "local-storage"
+          },
+          {
+            "type": "cards",
+            "variant": "plain-rows",
+            "source": "local-storage"
+          },
+          {
+            "type": "prose",
+            "source": "checkout-cookies"
+          },
+          {
+            "type": "footer",
+            "variant": "ledger-footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "entry-header"
+          },
+          {
+            "type": "hero",
+            "variant": "document-head",
+            "source": "cancellation"
+          },
+          {
+            "type": "prose",
+            "source": "cancellation"
+          },
+          {
+            "type": "cards",
+            "variant": "plain-rows",
+            "source": "cancellation"
+          },
+          {
+            "type": "prose",
+            "source": "refunds"
+          },
+          {
+            "type": "footer",
+            "variant": "ledger-footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "entry-header"
+          },
+          {
+            "type": "stack",
+            "variant": "tool-first-screen",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "compact-tool-title",
+                "source": "tool",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "entry-workbench",
+                "source": "tool",
+                "capability": "duty-estimate",
+                "motion": "展开时层级行自上而下 60ms 逐行入场，顶行数字原地刷新"
+              },
+              {
+                "type": "toast",
+                "variant": "workbench-status-line",
+                "source": "tool"
+              },
+              {
+                "type": "prose",
+                "variant": "short-answer",
+                "source": "tool"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "evidence-spread",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-it-works",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "layers-figure"
+                  },
+                  {
+                    "type": "table",
+                    "variant": "input-map",
+                    "source": "tool",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "limitations",
+                "emphasis": "lead"
+              },
+              {
+                "type": "cards",
+                "variant": "honest-limits",
+                "source": "limitations"
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "closing-verb",
+            "label": "Estimate my landed cost"
+          },
+          {
+            "type": "footer",
+            "variant": "ledger-footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [
-  {
-    "id": "duty-estimate",
-    "title": "Duty and landed cost estimate",
-    "summary": "从版本化 USITC HTS 快照取税率，逐层计算关税、规费并把运费保险单列，给出每单位落地成本；结果全部在浏览器本地完成",
-    "operation": "formula",
-    "params": {
-      "expression": "(customs_value * duty_rate * (1 + surcharge_rate) + customs_value * mpf_rate + customs_value * hmf_rate + freight_value + insurance_value) / quantity",
-      "precision": 2,
-      "unit": "USD"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Everything is computed in the visitor's browser; inputs never leave the device and nothing is stored server-side.",
-    "inputs": [
-      {
-        "id": "customs_value",
-        "kind": "number",
-        "label": "Customs value (USD)",
-        "required": true
+    {
+      "id": "duty-estimate",
+      "title": "Duty and landed cost estimate",
+      "summary": "从版本化 USITC HTS 快照取税率，逐层计算关税、规费并把运费保险单列，给出每单位落地成本；结果全部在浏览器本地完成",
+      "operation": "formula",
+      "params": {
+        "expression": "(customs_value * duty_rate * (1 + surcharge_rate) + customs_value * mpf_rate + customs_value * hmf_rate + freight_value + insurance_value) / quantity",
+        "precision": 2,
+        "unit": "USD"
       },
-      {
-        "id": "duty_rate",
-        "kind": "select",
-        "label": "Base duty rate for your code",
-        "required": true,
-        "options": [
-          {
-            "value": "0",
-            "label": "Free"
-          },
-          {
-            "value": "0.032",
-            "label": "3.2% ad valorem"
-          },
-          {
-            "value": "0.16",
-            "label": "16% ad valorem"
-          },
-          {
-            "value": "0.32",
-            "label": "32% ad valorem"
-          }
-        ]
-      },
-      {
-        "id": "surcharge_rate",
-        "kind": "select",
-        "label": "Country-of-origin measure",
-        "required": true,
-        "options": [
-          {
-            "value": "0",
-            "label": "None recorded for this origin"
-          },
-          {
-            "value": "0.075",
-            "label": "Section 301 +7.5%"
-          },
-          {
-            "value": "0.25",
-            "label": "Section 301 +25%"
-          }
-        ]
-      },
-      {
-        "id": "mpf_rate",
-        "kind": "select",
-        "label": "Merchandise processing fee",
-        "required": true,
-        "options": [
-          {
-            "value": "0.003464",
-            "label": "0.3464% of customs value"
-          },
-          {
-            "value": "0",
-            "label": "Not applicable (informal entry)"
-          }
-        ]
-      },
-      {
-        "id": "hmf_rate",
-        "kind": "select",
-        "label": "Harbor maintenance fee",
-        "required": true,
-        "options": [
-          {
-            "value": "0",
-            "label": "Not vessel cargo"
-          },
-          {
-            "value": "0.00125",
-            "label": "0.125% (vessel cargo)"
-          }
-        ]
-      },
-      {
-        "id": "freight_value",
-        "kind": "number",
-        "label": "Freight (USD)",
-        "required": true
-      },
-      {
-        "id": "insurance_value",
-        "kind": "number",
-        "label": "Insurance (USD)",
-        "required": true
-      },
-      {
-        "id": "quantity",
-        "kind": "number",
-        "label": "Quantity (units)",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "value",
-        "label": "Landed cost per unit (USD)"
-      },
-      {
-        "kind": "table",
-        "label": "Itemized duty layers with snapshot version, effective dates and source links"
-      }
-    ],
-    "states": {
-      "idle": "Enter your shipment details to see the estimate",
-      "working": "Applying the snapshot rates to your entry",
-      "success": "Itemized estimate ready — every line shows its rate, effective date and source",
-      "error": "Check the highlighted inputs",
-      "empty": "The result area stays empty until your own inputs produce a figure"
-    },
-    "validation": [
-      {
-        "id": "customs-value-positive",
-        "rule": "customs_value 0",
-        "message": "Enter a customs value greater than zero."
-      },
-      {
-        "id": "quantity-min",
-        "rule": "quantity = 1",
-        "message": "Quantity must be at least 1."
-      },
-      {
-        "id": "no-negative-costs",
-        "rule": "freight_value = 0 && insurance_value = 0",
-        "message": "Freight and insurance cannot be negative."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 4096,
-      "notes": "Rates are read from the versioned USITC HTS snapshot shipped with the site; every result line carries the snapshot version, its effective dates and a source link. Unknown special rates are flagged inc"
-    },
-    "telemetry": [
-      "task-start",
-      "task-complete",
-      "supplier-compare"
-    ]
-  },
-  {
-    "id": "hts-lookup",
-    "title": "HTS code lookup",
-    "summary": "在随站发布的官方 HTS 快照内按描述或码搜索，返回每个匹配码的当前税率、生效日期与官方入口链接",
-    "operation": "dataset-query",
-    "params": {
-      "source": "hts-codes-directory",
-      "pageSize": 25,
-      "searchColumns": [
-        "0",
-        "1"
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Everything is computed in the visitor's browser; inputs never leave the device and nothing is stored server-side.",
+      "inputs": [
+        {
+          "id": "customs_value",
+          "kind": "number",
+          "label": "Customs value (USD)",
+          "required": true
+        },
+        {
+          "id": "duty_rate",
+          "kind": "select",
+          "label": "Base duty rate for your code",
+          "required": true,
+          "options": [
+            {
+              "value": "0",
+              "label": "Free"
+            },
+            {
+              "value": "0.032",
+              "label": "3.2% ad valorem"
+            },
+            {
+              "value": "0.16",
+              "label": "16% ad valorem"
+            },
+            {
+              "value": "0.32",
+              "label": "32% ad valorem"
+            }
+          ]
+        },
+        {
+          "id": "surcharge_rate",
+          "kind": "select",
+          "label": "Country-of-origin measure",
+          "required": true,
+          "options": [
+            {
+              "value": "0",
+              "label": "None recorded for this origin"
+            },
+            {
+              "value": "0.075",
+              "label": "Section 301 +7.5%"
+            },
+            {
+              "value": "0.25",
+              "label": "Section 301 +25%"
+            }
+          ]
+        },
+        {
+          "id": "mpf_rate",
+          "kind": "select",
+          "label": "Merchandise processing fee",
+          "required": true,
+          "options": [
+            {
+              "value": "0.003464",
+              "label": "0.3464% of customs value"
+            },
+            {
+              "value": "0",
+              "label": "Not applicable (informal entry)"
+            }
+          ]
+        },
+        {
+          "id": "hmf_rate",
+          "kind": "select",
+          "label": "Harbor maintenance fee",
+          "required": true,
+          "options": [
+            {
+              "value": "0",
+              "label": "Not vessel cargo"
+            },
+            {
+              "value": "0.00125",
+              "label": "0.125% (vessel cargo)"
+            }
+          ]
+        },
+        {
+          "id": "freight_value",
+          "kind": "number",
+          "label": "Freight (USD)",
+          "required": true
+        },
+        {
+          "id": "insurance_value",
+          "kind": "number",
+          "label": "Insurance (USD)",
+          "required": true
+        },
+        {
+          "id": "quantity",
+          "kind": "number",
+          "label": "Quantity (units)",
+          "required": true
+        }
       ],
-      "statusFilter": true
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Searches run locally against the shipped snapshot; nothing is uploaded or logged.",
-    "inputs": [
-      {
-        "id": "query",
-        "kind": "text",
-        "label": "Product description or HTS code",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "table",
-        "label": "Matching codes with the current rate, effective dates and official entry link"
-      }
-    ],
-    "states": {
-      "idle": "Type a description or a code, from two digits to ten",
-      "working": "Searching the tariff schedule snapshot",
-      "success": "Matches found — pick one to send it into the estimate",
-      "error": "No match found — try a shorter description or fewer digits",
-      "empty": "Type at least two characters to search the schedule"
-    },
-    "validation": [
-      {
-        "id": "query-length",
-        "rule": "query.trim().length = 2",
-        "message": "Type at least two characters to search."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 1024,
-      "notes": "Search runs against the versioned snapshot bundled with the site, entirely in the browser; every result line carries its revision and effective dates."
-    },
-    "telemetry": [
-      "hts-search"
-    ]
-  },
-  {
-    "id": "contact-message",
-    "title": "Contact the site",
-    "summary": "把访客的留言主题、邮箱与正文编成一条结构化消息交给站内的联系表单发送",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim",
-        "collapse-whitespace"
+      "outputs": [
+        {
+          "kind": "value",
+          "label": "Landed cost per unit (USD)"
+        },
+        {
+          "kind": "table",
+          "label": "Itemized duty layers with snapshot version, effective dates and source links"
+        }
       ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Contact messages are stored only to be answered and are deleted once resolved; nothing else about the visitor is collected.",
-    "inputs": [
-      {
-        "id": "topic",
-        "kind": "select",
-        "label": "What is this about",
-        "required": true,
-        "options": [
-          {
-            "value": "1",
-            "label": "A wrong result or rate"
-          },
-          {
-            "value": "2",
-            "label": "A data problem"
-          },
-          {
-            "value": "3",
-            "label": "A billing question"
-          },
-          {
-            "value": "4",
-            "label": "Something else"
-          }
-        ]
+      "states": {
+        "idle": "Enter your shipment details to see the estimate",
+        "working": "Applying the snapshot rates to your entry",
+        "success": "Itemized estimate ready — every line shows its rate, effective date and source",
+        "error": "Check the highlighted inputs",
+        "empty": "The result area stays empty until your own inputs produce a figure"
       },
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Your email",
-        "required": true
+      "validation": [
+        {
+          "id": "customs-value-positive",
+          "rule": "customs_value 0",
+          "message": "Enter a customs value greater than zero."
+        },
+        {
+          "id": "quantity-min",
+          "rule": "quantity = 1",
+          "message": "Quantity must be at least 1."
+        },
+        {
+          "id": "no-negative-costs",
+          "rule": "freight_value = 0 && insurance_value = 0",
+          "message": "Freight and insurance cannot be negative."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 4096,
+        "notes": "Rates are read from the versioned USITC HTS snapshot shipped with the site; every result line carries the snapshot version, its effective dates and a source link. Unknown special rates are flagged inc"
       },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Your message",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Your message, ready to send"
-      }
-    ],
-    "states": {
-      "idle": "Tell us what you entered and what you expected",
-      "working": "Sending your message",
-      "success": "Message sent — we usually reply within a few business days",
-      "error": "The message could not be sent — check your email address and try again",
-      "empty": "Add your email and a few lines about the problem"
+      "telemetry": [
+        "task-start",
+        "task-complete",
+        "supplier-compare"
+      ]
     },
-    "validation": [
-      {
-        "id": "email-format",
-        "rule": "email contains '@'",
-        "message": "Enter a valid email address so we can reply."
+    {
+      "id": "hts-lookup",
+      "title": "HTS code lookup",
+      "summary": "在随站发布的官方 HTS 快照内按描述或码搜索，返回每个匹配码的当前税率、生效日期与官方入口链接",
+      "operation": "dataset-query",
+      "params": {
+        "source": "hts-codes-directory",
+        "pageSize": 25,
+        "searchColumns": [
+          "0",
+          "1"
+        ],
+        "statusFilter": true
       },
-      {
-        "id": "message-min",
-        "rule": "message.trim().length = 10",
-        "message": "A few lines about what happened help us check it faster."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 20480,
-      "notes": "The composed message is submitted through the site's own contact form endpoint; messages are kept only so they can be answered."
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Searches run locally against the shipped snapshot; nothing is uploaded or logged.",
+      "inputs": [
+        {
+          "id": "query",
+          "kind": "text",
+          "label": "Product description or HTS code",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "table",
+          "label": "Matching codes with the current rate, effective dates and official entry link"
+        }
+      ],
+      "states": {
+        "idle": "Type a description or a code, from two digits to ten",
+        "working": "Searching the tariff schedule snapshot",
+        "success": "Matches found — pick one to send it into the estimate",
+        "error": "No match found — try a shorter description or fewer digits",
+        "empty": "Type at least two characters to search the schedule"
+      },
+      "validation": [
+        {
+          "id": "query-length",
+          "rule": "query.trim().length = 2",
+          "message": "Type at least two characters to search."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 1024,
+        "notes": "Search runs against the versioned snapshot bundled with the site, entirely in the browser; every result line carries its revision and effective dates."
+      },
+      "telemetry": [
+        "hts-search"
+      ]
     },
-    "telemetry": [
-      "contact-message-run"
-    ]
-  }
-],
+    {
+      "id": "contact-message",
+      "title": "Contact the site",
+      "summary": "把访客的留言主题、邮箱与正文编成一条结构化消息交给站内的联系表单发送",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Contact messages are stored only to be answered and are deleted once resolved; nothing else about the visitor is collected.",
+      "inputs": [
+        {
+          "id": "topic",
+          "kind": "select",
+          "label": "What is this about",
+          "required": true,
+          "options": [
+            {
+              "value": "1",
+              "label": "A wrong result or rate"
+            },
+            {
+              "value": "2",
+              "label": "A data problem"
+            },
+            {
+              "value": "3",
+              "label": "A billing question"
+            },
+            {
+              "value": "4",
+              "label": "Something else"
+            }
+          ]
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Your message, ready to send"
+        }
+      ],
+      "states": {
+        "idle": "Tell us what you entered and what you expected",
+        "working": "Sending your message",
+        "success": "Message sent — we usually reply within a few business days",
+        "error": "The message could not be sent — check your email address and try again",
+        "empty": "Add your email and a few lines about the problem"
+      },
+      "validation": [
+        {
+          "id": "email-format",
+          "rule": "email contains '@'",
+          "message": "Enter a valid email address so we can reply."
+        },
+        {
+          "id": "message-min",
+          "rule": "message.trim().length = 10",
+          "message": "A few lines about what happened help us check it faster."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20480,
+        "notes": "The composed message is submitted through the site's own contact form endpoint; messages are kept only so they can be answered."
+      },
+      "telemetry": [
+        "contact-message-run"
+      ]
+    }
+  ],
   "toolSpecs": [],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["formula","dataset-query"],"requiresAuth":true,"requiresBilling":false},
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "formula",
+      "dataset-query"
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "227f02b24968625dcbe55f9283016c925394cf858809bf1a272696b030506ea9",
   "assetPlan": [
-  {
-    "path": "/images/entities/input-entry-date.svg",
-    "subject": "Entry date",
-    "purpose": "",
-    "alt": "Entry date",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "input-entry-date",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/input-hts-code.svg",
-    "subject": "US HTS code",
-    "purpose": "",
-    "alt": "US HTS code",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "input-hts-code",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/input-customs-value.svg",
-    "subject": "Customs value",
-    "purpose": "",
-    "alt": "Customs value",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "input-customs-value",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/input-freight-insurance.svg",
-    "subject": "Freight and insurance",
-    "purpose": "",
-    "alt": "Freight and insurance",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "input-freight-insurance",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/input-quantity.svg",
-    "subject": "Quantity",
-    "purpose": "",
-    "alt": "Quantity",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "input-quantity",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/hts-6110-20-1000.svg",
-    "subject": "6110.20.1000",
-    "purpose": "",
-    "alt": "6110.20.1000",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "hts-6110.20.1000",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/hts-8471-30-0100.svg",
-    "subject": "8471.30.0100",
-    "purpose": "",
-    "alt": "8471.30.0100",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "hts-8471.30.0100",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/hts-9401-61-4010.svg",
-    "subject": "9401.61.4010",
-    "purpose": "",
-    "alt": "9401.61.4010",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "hts-9401.61.4010",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rec-lenzo.svg",
-    "subject": "Lenzo",
-    "purpose": "",
-    "alt": "Lenzo",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rec_lenzo",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rec-gaia-dynamics.svg",
-    "subject": "Gaia Dynamics",
-    "purpose": "",
-    "alt": "Gaia Dynamics",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rec_gaia-dynamics",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rec-duty-simulator.svg",
-    "subject": "Duty Simulator",
-    "purpose": "",
-    "alt": "Duty Simulator",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rec_duty-simulator",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rec-simplyduty.svg",
-    "subject": "SimplyDuty",
-    "purpose": "",
-    "alt": "SimplyDuty",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rec_simplyduty",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rec-zonos.svg",
-    "subject": "Zonos",
-    "purpose": "",
-    "alt": "Zonos",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rec_zonos",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rec-avalara-cross-border.svg",
-    "subject": "Avalara Cross-Border",
-    "purpose": "",
-    "alt": "Avalara Cross-Border",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rec_avalara-cross-border",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rec-descartes-denied-party-screening.svg",
-    "subject": "Descartes Denied Party Screening",
-    "purpose": "",
-    "alt": "Descartes Denied Party Screening",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rec_descartes-denied-party-screening",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rec-e2open.svg",
-    "subject": "e2open",
-    "purpose": "",
-    "alt": "e2open",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rec_e2open",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rec-sap-global-trade-services.svg",
-    "subject": "SAP Global Trade Services",
-    "purpose": "",
-    "alt": "SAP Global Trade Services",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rec_sap-global-trade-services",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/rec-oracle-global-trade-management.svg",
-    "subject": "Oracle Global Trade Management",
-    "purpose": "",
-    "alt": "Oracle Global Trade Management",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "rec_oracle-global-trade-management",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-limits.svg",
-    "subject": "Saved calculations",
-    "purpose": "",
-    "alt": "Saved calculations",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-limits",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/input-entry-date.svg",
+      "subject": "Entry date",
+      "purpose": "",
+      "alt": "Entry date",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "input-entry-date",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/input-hts-code.svg",
+      "subject": "US HTS code",
+      "purpose": "",
+      "alt": "US HTS code",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "input-hts-code",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/input-customs-value.svg",
+      "subject": "Customs value",
+      "purpose": "",
+      "alt": "Customs value",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "input-customs-value",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/input-freight-insurance.svg",
+      "subject": "Freight and insurance",
+      "purpose": "",
+      "alt": "Freight and insurance",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "input-freight-insurance",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/input-quantity.svg",
+      "subject": "Quantity",
+      "purpose": "",
+      "alt": "Quantity",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "input-quantity",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/hts-6110-20-1000.svg",
+      "subject": "6110.20.1000",
+      "purpose": "",
+      "alt": "6110.20.1000",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "hts-6110.20.1000",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/hts-8471-30-0100.svg",
+      "subject": "8471.30.0100",
+      "purpose": "",
+      "alt": "8471.30.0100",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "hts-8471.30.0100",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/hts-9401-61-4010.svg",
+      "subject": "9401.61.4010",
+      "purpose": "",
+      "alt": "9401.61.4010",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "hts-9401.61.4010",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rec-lenzo.svg",
+      "subject": "Lenzo",
+      "purpose": "",
+      "alt": "Lenzo",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rec_lenzo",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rec-gaia-dynamics.svg",
+      "subject": "Gaia Dynamics",
+      "purpose": "",
+      "alt": "Gaia Dynamics",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rec_gaia-dynamics",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rec-duty-simulator.svg",
+      "subject": "Duty Simulator",
+      "purpose": "",
+      "alt": "Duty Simulator",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rec_duty-simulator",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rec-simplyduty.svg",
+      "subject": "SimplyDuty",
+      "purpose": "",
+      "alt": "SimplyDuty",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rec_simplyduty",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rec-zonos.svg",
+      "subject": "Zonos",
+      "purpose": "",
+      "alt": "Zonos",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rec_zonos",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rec-avalara-cross-border.svg",
+      "subject": "Avalara Cross-Border",
+      "purpose": "",
+      "alt": "Avalara Cross-Border",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rec_avalara-cross-border",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rec-descartes-denied-party-screening.svg",
+      "subject": "Descartes Denied Party Screening",
+      "purpose": "",
+      "alt": "Descartes Denied Party Screening",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rec_descartes-denied-party-screening",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rec-e2open.svg",
+      "subject": "e2open",
+      "purpose": "",
+      "alt": "e2open",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rec_e2open",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rec-sap-global-trade-services.svg",
+      "subject": "SAP Global Trade Services",
+      "purpose": "",
+      "alt": "SAP Global Trade Services",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rec_sap-global-trade-services",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/rec-oracle-global-trade-management.svg",
+      "subject": "Oracle Global Trade Management",
+      "purpose": "",
+      "alt": "Oracle Global Trade Management",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "rec_oracle-global-trade-management",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-limits.svg",
+      "subject": "Saved calculations",
+      "purpose": "",
+      "alt": "Saved calculations",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-limits",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#E7EBEF;--surface:#FFFFFF;--surface-alt:#F2F5F8;--text:#1C2634;--text-quiet:#4A5866;--line:#1F2D3D;--accent:#B3241C;--on-accent:#FFFFFF;--accent-soft:#F6E8E6;--radius-tool:14px;--radius-control:9px;--radius-field:10px}html{background:var(--background);color:var(--text);font-family:'Hanken Grotesk',sans-serif}h1,h2,h3{font-family:'Archivo','Hanken Grotesk',sans-serif;font-weight:600;letter-spacing:-0.01em}.ss-tool{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius-tool)}.layer-row{background:var(--surface-alt);border-left:3px solid var(--line);border-radius:0 9px 9px 0}.layer-row[data-separate=\"true\"]{margin-block-start:1.25em;background:var(--accent-soft);border-left-color:var(--accent)}.layer-row[data-incomplete=\"true\"]{border-left-style:dashed;border-left-color:var(--accent)}.layer-amount{font-family:'Archivo',sans-serif;font-variant-numeric:tabular-nums;color:var(--accent)}.answer-figure{font-family:'Archivo',sans-serif;font-variant-numeric:tabular-nums;color:var(--accent)}.hts-code,input[data-mono],.code-cell{font-family:'IBM Plex Mono',monospace}table.ss-table{border-collapse:collapse}table.ss-table th{border-block-end:2px solid var(--line);text-align:start}table.ss-table td{font-variant-numeric:tabular-nums}table.ss-table tbody tr:nth-child(even){background:var(--surface-alt)}button.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-control);min-height:52px}button.ss-primary:hover{background:#96170F}button.ss-primary:active{background:#7C120B}button.ss-primary[aria-disabled=\"true\"]{background:var(--accent);opacity:.45;cursor:not-allowed}button.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--line);border-radius:var(--radius-control);min-height:44px}button.ss-secondary:hover{background:var(--surface-alt)}input,select,textarea{border:2px solid var(--line);border-radius:var(--radius-field);background:var(--surface);color:var(--text)}input:hover,select:hover,textarea:hover{border-color:#41566B}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}input:disabled,select:disabled,textarea:disabled{background:var(--surface-alt);color:var(--text-quiet)}.ss-drop{border:2px dashed var(--line);border-radius:var(--radius-field);background:var(--surface-alt)}.ss-drop[data-dragover=\"true\"]{border-style:solid;border-color:var(--accent);background:var(--accent-soft)}.footer-band{background:#1F2D3D;color:#E7EBEF}@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "duty-estimate",
-    "hts-lookup",
-    "contact-message"
+    "executableCapabilityIds": [
+      "duty-estimate",
+      "hts-lookup",
+      "contact-message"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Archivo:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tool",
-    "links": [
-      {
-        "label": "Duty & landed cost calculator",
-        "href": "/"
-      },
-      {
-        "label": "HTS Lookup",
-        "href": "/hts/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Trust",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      }
-    ]
-  },
-  {
-    "title": "Policies",
-    "links": [
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refund & Cancellation",
-        "href": "/refund/"
-      }
-    ]
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Duty & landed cost calculator",
+          "href": "/"
+        },
+        {
+          "label": "HTS Lookup",
+          "href": "/hts/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund & Cancellation",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Estimates are informational and are not legal or customs advice. Rates come from versioned snapshots of the official USITC Harmonized Tariff Schedule; confirm duty with US Customs and Border Protection before entry. Tariff Calculator is independent of the USITC and CBP.",
+  "analyticsTags": {
+    "clarity": "zwjkkf3zxg",
+    "gtm": "GTM-N59CXXG7",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "tariff-calculator.net"
+    }
   }
-],
-  "footerNote": "Estimates are informational and are not legal or customs advice. Rates come from versioned snapshots of the official USITC Harmonized Tariff Schedule; confirm duty with US Customs and Border Protection before entry. Tariff Calculator is independent of the USITC and CBP."
 }
