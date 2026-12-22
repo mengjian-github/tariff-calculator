@@ -247,3 +247,47 @@ code, kbd, samp, .tt {
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
+
+/* ---------- duty estimate (DutyTool): inputs, then the result right under
+   the button, one two-column A/B compare at desktop and a single column at
+   320px so no money wraps into the next cell. ---------- */
+.duty-frame { display: grid; gap: 16px; }
+.duty-form { display: grid; gap: 16px; }
+.duty-form-fields { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.duty-form-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+.duty-more { margin-top: 4px; }
+.duty-compare { display: block; }
+.duty-compare > summary {
+  cursor: pointer; min-height: 40px; padding: 8px 0;
+  font-size: 14px; font-weight: 600; color: var(--brand);
+}
+.duty-compare[open] > summary { color: var(--brand-deep); }
+.duty-result { display: grid; gap: 20px; }
+.duty-result-status { font-size: 14px; margin: 0; min-height: 1.4em; color: var(--ink-muted); }
+.duty-result-status[data-state="error"] { color: var(--brand-deep); font-weight: 600; }
+.duty-total-row {
+  display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline;
+  justify-content: space-between; margin: 0 0 4px;
+}
+.duty-total { font-size: 40px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; margin: 0; }
+.duty-amount { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.duty-line-items { margin: 14px 0 0; }
+.duty-line-items div {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 8px 0; font-size: 14px; border-bottom: 1px solid var(--line);
+}
+.duty-line-items dt { color: var(--ink-muted); }
+.duty-line-items dd { margin: 0; font-variant-numeric: tabular-nums; }
+.duty-compare-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.duty-compare-col { display: grid; gap: 10px; align-content: start; }
+.duty-col-title { margin: 0; font-size: 15px; font-weight: 600; }
+.duty-col-title span { display: block; font-size: 13px; font-weight: 400; color: var(--ink-muted); }
+.duty-export { display: grid; gap: 6px; justify-items: start; font-size: 13px; color: var(--ink-muted); }
+.duty-export button { font-size: 14px; }
+
+@media (max-width: 480px) {
+  .duty-form-fields { grid-template-columns: 1fr; }
+  .duty-compare-grid { grid-template-columns: 1fr; }
+  .duty-total { font-size: 32px; }
+  .duty-total-row { justify-content: flex-start; }
+}

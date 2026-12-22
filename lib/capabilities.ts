@@ -13,7 +13,7 @@ export const capabilityContracts: CapabilityContract[] = [
     "summary": "从版本化 USITC HTS 快照取税率，逐层计算关税、规费并把运费保险单列，给出每单位落地成本；结果全部在浏览器本地完成",
     "operation": "formula",
     "params": {
-      "expression": "(customs_value * duty_rate * (1 + surcharge_rate) + customs_value * mpf_rate + customs_value * hmf_rate + freight_value + insurance_value) / quantity",
+      "expression": "round((round(customs_value * 100) + round(customs_value * duty_rate * 100) + round(customs_value * surcharge_rate * 100) + round(customs_value * mpf_rate * 100) + round(customs_value * hmf_rate * 100) + round(freight_value * 100) + round(insurance_value * 100)) / quantity) / 100",
       "precision": 2,
       "unit": "USD"
     },
@@ -146,9 +146,14 @@ export const capabilityContracts: CapabilityContract[] = [
         "message": "Enter a customs value greater than zero."
       },
       {
-        "id": "quantity-min",
-        "rule": "quantity = 1",
-        "message": "Quantity must be at least 1."
+        "id": "customs-value-valid",
+        "rule": "customs_value valid",
+        "message": "Enter a valid number for the customs value."
+      },
+      {
+        "id": "quantity-positive-integer",
+        "rule": "quantity 0 && quantity integer",
+        "message": "Quantity must be a positive whole number."
       },
       {
         "id": "no-negative-costs",

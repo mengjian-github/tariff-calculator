@@ -25,6 +25,8 @@ const PRICES = {
   business_yearly: { amount: 69000, interval: "year", tier: "business" },
 };
 
+import { csvEntitlement, csvPaidThrough, csvRemaining, reserveCsvExport, ensureCsvUsageTable } from "./csv-usage.mjs";
+
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
     status,
@@ -381,6 +383,34 @@ async function siteEvents(request, env) {
   return json({ ok: true });
 }
 
+// ---------- CSV export ----------
+
+// Free launch: no sign-in and no checkout, so no visitor can hold a paid
+// identity yet. The gate still checks a real session, the real entitlement
+// and a real monthly allowance before it ever reserves a count, and answers
+// with what is missing so the page can say it plainly. The client generates
+// the CSV in the browser from its own quote rows and only after this
+// reservation succeeds — the estimate itself never leaves the device.
+async function exportCsvReserve(request, env) {
+  const session = await currentSession(request, env);
+  if (!session?.email) return json({ error: "sign_in_required" }, 401);
+  const email = session.email;
+  if (!env.DB) return json({ error: "unavailable" }, 503);
+  await ensureCsvUsageTable(env.DB).catch(() => {});
+  const tier = await env.DB
+    .prepare("SELECT tier FROM orders WHERE id = ? LIMIT 1")
+    .bind(email)
+    .first()
+    .then((row) => row?.tier ?? "free")
+    .catch(() => "free");
+  const paidThrough = await csvPaidThrough(env.DB, email);
+  const ent = csvEntitlement(tier, paidThrough);
+  if (!ent.entitled) return json({ error: ent.reason, tier }, ent.status);
+  const reserved = await reserveCsvExport(env.DB, tier, email);
+  if (!reserved.ok) return json({ error: reserved.reason, tier }, 403);
+  return json({ ok: true, tier, remaining: reserved.remaining, limit: csvLimitForPlan(tier) });
+}
+
 // ---------- router ----------
 
 export async function handleApi(request, env, ctx) {
@@ -414,6 +444,8 @@ export async function handleApi(request, env, ctx) {
         return await contactSubmit(request, env);
       case "POST /api/_site/events":
         return await siteEvents(request, env);
+      case "POST /api/export/csv":
+        return await exportCsvReserve(request, env);
       default:
         return json({ error: "not_found" }, 404);
     }
