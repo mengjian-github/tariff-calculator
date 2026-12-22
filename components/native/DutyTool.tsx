@@ -415,7 +415,13 @@ export function DutyTool({ t }: { t: UiStrings }) {
   const state = busy ? "working" : error ? "error" : quote ? "success" : "idle";
 
   return (
-    <div className="duty-frame" data-capability="duty-estimate" data-jtbd-action="estimate" data-state={state}>
+    <div
+      className="duty-frame"
+      data-capability="duty-estimate"
+      data-operation="estimate"
+      data-jtbd-action="estimate"
+      data-state={state}
+    >
       <ToolFrame
         id="duty-tool"
         label="Tariff Calculator"
