@@ -27,6 +27,13 @@ export default function HtsPage({ content, config }: NativeRouteProps) {
 
         <ContentSections sections={rest as PageContent["sections"]} />
 
+        <section className="ss-section ss-related" aria-label="Related pages">
+          <p>
+            Found the code? <a href="/hts-code-duty-rate/">Look up its duty rate</a> — the
+            calculator on that page shows the rate line with its snapshot version and source.
+          </p>
+        </section>
+
         {content.faq?.length ? (
           <section className="ss-section" id="faq">
             <h2>{t.faqTitle}</h2>
