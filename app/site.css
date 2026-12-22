@@ -152,6 +152,15 @@ code, kbd, samp, .tt {
   .tool-result-total { font-size: 32px; }
 }
 
+/* The layout kit turns tables into scrollable blocks below 48rem; a <caption>
+   then loses its table context and collapses to min-content, so lay it out as
+   a normal block there. */
+@media (max-width: 47.99rem) {
+  :where(main, .ss-section, .ss-container, .ss-tool) :where(table:not(.ss-scroll > table)) > caption {
+    display: block;
+    inline-size: 100%;
+  }
+}
 /* ---------- the search tool's table (HTS lookup) ---------- */
 .hts-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .hts-table caption { text-align: left; font-size: 14px; color: var(--ink-muted); padding-bottom: 8px; }
