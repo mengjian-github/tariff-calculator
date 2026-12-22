@@ -8,24 +8,10 @@ const OAUTH_STATE_COOKIE = "tc_oauth_state";
 const BUYER_COOKIE = "tc_buyer";
 const SESSION_TTL_DAYS = 30;
 
-// Plan limits, in the pricing contract's numbers. /api/pay/plan answers these
-// for any caller; free is the default, paid tiers arrive as orders.
-const TIERS = {
-  free: { saved_calculations: 0, csv_export: false, batch_rows: 1 },
-  pro: { saved_calculations: 100, csv_export: true, batch_rows: 10 },
-  business: { saved_calculations: 500, csv_export: true, batch_rows: 50 },
-};
-
-// What checkout charges, from the pricing contract: Pro $29/mo or $290/yr,
-// Business $69/mo or $690/yr.
-const PRICES = {
-  pro: { amount: 2900, interval: "month", tier: "pro" },
-  pro_yearly: { amount: 29000, interval: "year", tier: "pro" },
-  business: { amount: 6900, interval: "month", tier: "business" },
-  business_yearly: { amount: 69000, interval: "year", tier: "business" },
-};
-
 import { reserveCsvExport } from "./csv-usage.mjs";
+import { PRICES, TIERS, resolvePlan, checkoutFormFor, PAYMENT_MODES } from "../lib/pay-contract.mjs";
+import { verifyStripeSignature } from "../lib/stripe-signature.mjs";
+import { handleStripeEvent, relayProbeResponse, RELAY_PROBE_TYPE } from "../lib/pay-fulfillment.mjs";
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
@@ -171,19 +157,26 @@ async function payCheckout(request, env, url) {
   if (!session?.email) {
     return new Response(null, { status: 302, headers: { Location: "/?sign_in=required", "Cache-Control": "no-store" } });
   }
-  const body = new URLSearchParams({
-    mode: "subscription",
-    "line_items[0][quantity]": "1",
-    "line_items[0][price_data][currency]": "usd",
-    "line_items[0][price_data][unit_amount]": String(price.amount),
-    "line_items[0][price_data][recurring][interval]": price.interval,
-    "line_items[0][price_data][product_data][name]": `Tariff Calculator ${plan.replace("_", " ")}`,
-    "client_reference_id": session.email,
-    "metadata[plan]": plan,
-    "metadata[project]": env.SHIPSITE_PROJECT_ID ?? "",
-    success_url: `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${url.origin}/pricing/`,
+  // Resolve the plan from the approved contract (amount, tier, mode) and
+  // persist the durable order before redirecting to the provider.
+  const resolved = resolvePlan(plan);
+  if (!resolved) return json({ error: "unknown_plan" }, 400);
+  const orderId = "ord_" + randomHex(12);
+  const projectId = env.SHIPSITE_PROJECT_ID ?? "";
+  const payload = checkoutFormFor({
+    planId: plan,
+    resolved,
+    email: session.email,
+    origin: url.origin,
+    projectId,
+    orderId,
   });
+  await env.DB.prepare(
+    "INSERT INTO checkout_orders (order_id, session_id, plan, tier, email, amount_cents, currency, project_id, origin, status, created_at, updated_at) VALUES (?1, '', ?2, ?3, ?4, ?5, 'usd', ?6, ?7, 'pending', ?8, ?8) ON CONFLICT(order_id) DO NOTHING"
+  )
+    .bind(orderId, plan, resolved.tier, session.email, price.amount, projectId, url.origin, Date.now())
+    .run();
+  const body = new URLSearchParams(payload);
   const response = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
     headers: { Authorization: `Bearer ${paymentKeyFor(env)}`, "Content-Type": "application/x-www-form-urlencoded" },
