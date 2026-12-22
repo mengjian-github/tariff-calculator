@@ -18,14 +18,18 @@ const TIERS = {
 
 // What checkout charges, from the pricing contract: Pro $29/mo or $290/yr,
 // Business $69/mo or $690/yr.
-const PRICES = {
-  pro: { amount: 2900, interval: "month", tier: "pro" },
-  pro_yearly: { amount: 29000, interval: "year", tier: "pro" },
-  business: { amount: 6900, interval: "month", tier: "business" },
-  business_yearly: { amount: 69000, interval: "year", tier: "business" },
-};
+// Prices come from PLAN_CATALOG (backend/pay-fulfillment.mjs), the approved
+// pricing contract: Pro $14.50 for the first 3 months then $29/mo, $290/yr;
+// Business $69/mo, $690/yr.
+const PRICES = PLAN_CATALOG;
 
 import { reserveCsvExport } from "./csv-usage.mjs";
+import {
+  paymentModeOf,
+  projectIdOf,
+  payFulfillment,
+  PLAN_CATALOG,
+} from "./pay-fulfillment.mjs";
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
@@ -171,16 +175,26 @@ async function payCheckout(request, env, url) {
   if (!session?.email) {
     return new Response(null, { status: 302, headers: { Location: "/?sign_in=required", "Cache-Control": "no-store" } });
   }
+  // One-time packs charge in payment mode, recurring plans in subscription
+  // mode (the pricing contract's billing_mode). The project id and the order
+  // key ride in the session metadata so the webhook and the relay can match
+  // the event to this site's own saved checkout.
+  const orderKey = crypto.randomUUID();
+  const projectId = projectIdOf(env);
   const body = new URLSearchParams({
-    mode: "subscription",
+    mode: price.billing_mode,
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "usd",
     "line_items[0][price_data][unit_amount]": String(price.amount),
-    "line_items[0][price_data][recurring][interval]": price.interval,
+    ...(price.billing_mode === "subscription"
+      ? { "line_items[0][price_data][recurring][interval]": price.interval }
+      : {}),
     "line_items[0][price_data][product_data][name]": `Tariff Calculator ${plan.replace("_", " ")}`,
     "client_reference_id": session.email,
     "metadata[plan]": plan,
-    "metadata[project]": env.SHIPSITE_PROJECT_ID ?? "",
+    "metadata[shipsite_project_id]": projectId,
+    "metadata[shipsite_order_id]": orderKey,
+    "metadata[shipsite_tier_id]": price.tier,
     success_url: `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${url.origin}/pricing/`,
   });
@@ -204,24 +218,12 @@ async function payReturn(request, env, url) {
     });
     if (response.ok) {
       const checkout = await response.json();
-      if (checkout.payment_status === "paid" || checkout.status === "complete") {
-        const plan = checkout.metadata?.plan ?? checkout.client_reference_id;
-        const tier = PRICES[plan]?.tier;
-        if (tier) {
-          const limits = JSON.stringify(TIERS[tier]);
-          // orders.id is the buyer's email: the entitlement row lookup in
-          // /api/pay/plan joins on it.
-          await db(env)
-            .then((d) =>
-              d.prepare("INSERT INTO orders (id, stripe_event_id, tier, limits, created_at) VALUES (?, ?, ?, ?, ?) " +
-                "ON CONFLICT(id) DO UPDATE SET tier = excluded.tier, limits = excluded.limits")
-                .bind(checkout.client_reference_id ?? "", checkout.id, tier, limits, Date.now())
-                .run()
-            );
-          return json({ status: "complete", plan: tier });
-        }
-      }
-      return json({ status: checkout.status === "complete" ? "complete" : "incomplete", plan: checkout.metadata?.plan ?? null });
+      // The redirect is never a grant: it only reports the session's state.
+      // The signed webhook (and the relay) fulfill through payFulfillment.
+      return json({
+        status: checkout.status === "complete" ? "complete" : "incomplete",
+        plan: checkout.metadata?.plan ?? null,
+      });
     }
   }
   return json({ status: "unknown", plan: null });
@@ -238,33 +240,29 @@ async function verifyStripeSignature(request, rawBody, secret) {
   const header = request.headers.get("stripe-signature");
   if (!header || !secret) return false;
   const parts = Object.fromEntries(header.split(",").map((p) => p.split("=")));
+  if (!parts.t || !parts.v1) return false;
+  // Stripe's freshness window: an old capture of a signature is refused.
+  const stamp = Number(parts.t);
+  if (!Number.isFinite(stamp) || Math.abs(Math.floor(Date.now() / 1000) - stamp) > 300) return false;
   const expected = await crypto.subtle
     .importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"])
     .then((key) => crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${parts.t}.${rawBody}`)))
     .then((buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join(""));
-  return timingSafeEqual(expected, parts.v1 ?? "");
+  return timingSafeEqual(expected, parts.v1);
 }
 
 async function payWebhook(request, env) {
   const rawBody = await request.text();
   const signed = await verifyStripeSignature(request, rawBody, env.PAYMENT_WEBHOOK_SECRET);
   if (!signed) return json({ error: "invalid_signature" }, 400);
-  const event = JSON.parse(rawBody);
-  const object = event.data?.object ?? {};
-  if (event.type === "checkout.session.completed" || event.type === "invoice.paid") {
-    const plan = object.metadata?.plan ?? object.lines?.data?.[0]?.metadata?.plan;
-    const tier = PRICES[plan]?.tier;
-    if (tier) {
-      await db(env)
-        .then((d) =>
-          d.prepare("INSERT INTO orders (id, stripe_event_id, tier, limits, created_at) VALUES (?, ?, ?, ?, ?) " +
-            "ON CONFLICT(stripe_event_id) DO NOTHING")
-            .bind(object.client_reference_id ?? object.customer_email ?? crypto.randomUUID(), event.id, tier, JSON.stringify(TIERS[tier]), Date.now())
-            .run()
-        );
-    }
+  let event;
+  try {
+    event = JSON.parse(rawBody);
+  } catch {
+    return json({ error: "invalid_body" }, 400);
   }
-  return json({ received: true });
+  const result = await payFulfillment(event, env, { provider: "stripe" });
+  return json({ received: true, ...result }, result.status);
 }
 
 async function payPlan(request, env) {
@@ -350,6 +348,67 @@ async function contactSubmit(request, env) {
     .bind(id, path || null, JSON.stringify(payload), new Date().toISOString())
     .run();
   return json({ ok: true });
+}
+
+// ---------- payment relay ----------
+
+// The relay is a second delivery path for the same payment events. The
+// signature is over `timestamp.rawBody` with OWNER_RELAY_SECRET; without the
+// secret the route fails closed (403) and no event is touched.
+async function verifyRelaySignature(request, rawBody, secret) {
+  const header = request.headers.get("stripe-signature");
+  if (!header || !secret) return false;
+  const parts = Object.fromEntries(header.split(",").map((p) => p.split("=")));
+  if (!parts.t || !parts.v1) return false;
+  // Freshness: the signature must carry a timestamp near now (Stripe's own
+  // five-minute window), so a captured header cannot be replayed later.
+  const stamp = Number(parts.t);
+  if (!Number.isFinite(stamp) || Math.abs(Math.floor(Date.now() / 1000) - stamp) > 300) return false;
+  const expected = await crypto.subtle
+    .importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"])
+    .then((key) => crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${parts.t}.${rawBody}`)))
+    .then((buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join(""));
+  return timingSafeEqual(expected, parts.v1);
+}
+
+// Probe: a signed, side-effect-free handshake. Only the approved project and
+// host answer 204; either mismatch is 403. Probes never read or write
+// business data.
+async function relayProbe(request, env, rawBody) {
+  if (!(await verifyRelaySignature(request, rawBody, env.OWNER_RELAY_SECRET))) {
+    return json({ error: "invalid_signature" }, 403);
+  }
+  let payload;
+  try {
+    payload = JSON.parse(rawBody);
+  } catch {
+    return json({ error: "invalid_body" }, 403);
+  }
+  if (payload?.event !== "shipsite.relay.probe") return json({ error: "unknown_event" }, 403);
+  if (String(payload?.project ?? "") !== projectIdOf(env)) return json({ error: "project_mismatch" }, 403);
+  if (String(payload?.host ?? "") !== "tariff-calculator.net") return json({ error: "host_mismatch" }, 403);
+  const headers = {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "X-Shipsite-Relay-Host": "tariff-calculator.net",
+  };
+  return new Response(null, { status: 204, headers });
+}
+
+async function payRelay(request, env) {
+  const rawBody = await request.text();
+  if (!(await verifyRelaySignature(request, rawBody, env.OWNER_RELAY_SECRET))) {
+    return json({ error: "invalid_signature" }, 403);
+  }
+  let payload;
+  try {
+    payload = JSON.parse(rawBody);
+  } catch {
+    return json({ error: "invalid_body" }, 403);
+  }
+  if (payload?.event === "shipsite.relay.probe") return relayProbe(request, env, rawBody);
+  const result = await payFulfillment(payload, env, { provider: "stripe", via: "relay" });
+  return json({ received: true, ...result }, result.status);
 }
 
 // ---------- measurement ----------
@@ -442,6 +501,8 @@ export async function handleApi(request, env, ctx) {
         return await payReturn(request, env, url);
       case "POST /api/pay/webhook":
         return await payWebhook(request, env);
+      case "POST /api/pay/relay":
+        return await payRelay(request, env);
       case "GET /api/pay/status":
         return await payStatus(request, env);
       case "GET /api/pay/plan":
