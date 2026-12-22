@@ -1,0 +1,87 @@
+{
+  "contract": "shipsite.backend-manifest.v1",
+  "backendMode": "WORKER_REQUIRED",
+  "authEnabled": false,
+  "authMethods": [],
+  "payments": {
+    "plans": [
+      { "tier": "free", "period": "monthly", "priceUsd": 0 },
+      { "tier": "pro", "period": "monthly", "priceUsd": 29 },
+      { "tier": "pro", "period": "yearly", "priceUsd": 290 },
+      { "tier": "business", "period": "monthly", "priceUsd": 69 },
+      { "tier": "business", "period": "yearly", "priceUsd": 690 }
+    ]
+  },
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/auth/config",
+      "kind": "handler",
+      "samples": [
+        { "status": 200, "body": { "sign_in_ready": false } }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/status",
+      "kind": "handler",
+      "samples": [
+        { "status": 200 }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/plan",
+      "kind": "handler",
+      "samples": [
+        { "status": 200, "body": { "tier": "free", "status": "active" } }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/checkout",
+      "kind": "handler",
+      "samples": [
+        { "status": 503, "body": { "error": "payments_not_connected" } }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/return",
+      "kind": "handler",
+      "samples": [
+        { "status": 200, "body": { "status": "unknown" } }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/pay/webhook",
+      "kind": "handler",
+      "samples": [
+        { "status": 503, "body": { "error": "payments_not_connected" } }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/pay/relay",
+      "kind": "handler",
+      "samples": [
+        { "status": 503, "body": { "error": "relay_secret_missing" } }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/_site/contact",
+      "kind": "crud",
+      "table": "shipsite_contact_messages",
+      "action": "insert"
+    },
+    {
+      "method": "POST",
+      "path": "/api/_site/events",
+      "kind": "crud",
+      "table": "shipsite_events",
+      "action": "insert"
+    }
+  ]
+}

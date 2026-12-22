@@ -26,6 +26,7 @@ const PRICES = {
 };
 
 import { reserveCsvExport } from "./csv-usage.mjs";
+import { processProviderEvent, verifySignedRequest, priceCatalog, normalizeCheckoutPlan, modeFor } from "./pay-paths.mjs";
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
@@ -56,6 +57,7 @@ const paymentKeyFor = (env) =>
 
 const googleReady = (env) => Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 const paymentsReady = (env) => Boolean(paymentKeyFor(env));
+const newOrderId = () => `ord_${Date.now().toString(36)}_${crypto.randomUUID().replace(/-/g, "").slice(0, 12)}`;
 
 async function db(env) {
   if (!env.DB) throw new Error("db_not_bound");
@@ -164,130 +166,164 @@ async function authLogout(request, env) {
 
 async function payCheckout(request, env, url) {
   if (!paymentsReady(env)) return json({ error: "payments_not_connected" }, 503);
-  const plan = url.searchParams.get("plan");
-  const price = PRICES[plan];
-  if (!price) return json({ error: "unknown_plan" }, 400);
+  const stripeKey = paymentKeyFor(env);
+  if (!stripeKey) return json({ error: "payments_not_connected" }, 503);
+  const catalog = priceCatalog();
+  const planKey = url.searchParams.get("plan") || "";
+  const period = url.searchParams.get("period") === "yearly" ? "yearly" : "monthly";
+  const normalized = normalizeCheckoutPlan({ tierId: planKey, period, catalog });
+  if (!normalized.ok) return json({ error: "invalid_plan", reason: normalized.reason }, 400);
+  const price = normalized.price;
+  const orderId = newOrderId();
+  const project = env.SHIPSITE_PROJECT_ID ?? "";
+  const mode = modeFor(normalized.tier, normalized.period, catalog) || "subscription";
   const session = await currentSession(request, env);
-  if (!session?.email) {
-    return new Response(null, { status: 302, headers: { Location: "/?sign_in=required", "Cache-Control": "no-store" } });
-  }
+  const email = session?.email ?? (url.searchParams.get("email") || "").trim().toLowerCase();
+  const buyer = session?.email ?? email;
+  // Persist the durable order before the buyer is redirected. Never a redirect
+  // that can grant: the webhook or the relay fulfills it.
+  await env.DB.prepare(
+    `INSERT INTO orders (order_id, buyer, email, project_id, tier, period, mode, currency, amount_minor, provider, status, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'stripe', 'pending', ?)`
+  )
+    .bind(orderId, buyer, email, project, normalized.tier, normalized.period, mode, price.currency, price.cents, new Date().toISOString())
+    .run();
+  const recurring = mode === "subscription" ? (normalized.period === "yearly" ? "year" : "month") : undefined;
   const body = new URLSearchParams({
-    mode: "subscription",
+    mode,
     "line_items[0][quantity]": "1",
-    "line_items[0][price_data][currency]": "usd",
-    "line_items[0][price_data][unit_amount]": String(price.amount),
-    "line_items[0][price_data][recurring][interval]": price.interval,
-    "line_items[0][price_data][product_data][name]": `Tariff Calculator ${plan.replace("_", " ")}`,
-    "client_reference_id": session.email,
-    "metadata[plan]": plan,
-    "metadata[project]": env.SHIPSITE_PROJECT_ID ?? "",
-    success_url: `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
+    "line_items[0][price_data][currency]": price.currency,
+    "line_items[0][price_data][unit_amount]": String(price.cents),
+    ...(recurring ? { "line_items[0][price_data][recurring][interval]": recurring } : {}),
+    "line_items[0][price_data][product_data][name]": `Tariff Calculator ${normalized.tier} ${normalized.period}`,
+    "metadata[shipsite_project_id]": project,
+    "metadata[shipsite_tier_id]": normalized.tier,
+    "metadata[shipsite_period]": normalized.period,
+    "metadata[shipsite_order_id]": orderId,
+    ...(email ? { customer_email: email } : {}),
+    success_url: `${url.origin}/pricing/?session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${url.origin}/pricing/`,
   });
   const response = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
-    headers: { Authorization: `Bearer ${paymentKeyFor(env)}`, "Content-Type": "application/x-www-form-urlencoded" },
+    headers: { Authorization: `Bearer ${stripeKey}`, "Content-Type": "application/x-www-form-urlencoded" },
     body,
   });
   if (!response.ok) return json({ error: "checkout_failed" }, 502);
   const created = await response.json();
+  await env.DB.prepare("UPDATE orders SET provider_order_id = ? WHERE order_id = ?").bind(created.id, orderId).run();
   const headers = new Headers({ "Cache-Control": "no-store" });
   setCookie(headers, BUYER_COOKIE, created.id, 86400 * 7);
-  return json({ url: created.url }, 200, headers);
+  return json({ url: created.url, session_id: created.id, order_id: orderId }, 200, headers);
 }
 
 async function payReturn(request, env, url) {
-  const sessionId = url.searchParams.get("session_id");
-  if (sessionId && paymentsReady(env)) {
+  // The return redirect never grants. It only reports what the webhook or relay
+  // already did; a success URL alone proves nothing.
+  const sessionId = url.searchParams.get("session_id") || "";
+  if (!sessionId || !paymentsReady(env)) return json({ status: "unknown", plan: null, order_id: null });
+  const stripeKey = paymentKeyFor(env);
+  if (!stripeKey) return json({ status: "unknown", plan: null, order_id: null });
+  try {
     const response = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, {
-      headers: { Authorization: `Bearer ${paymentKeyFor(env)}` },
+      headers: { Authorization: `Bearer ${stripeKey}` },
     });
-    if (response.ok) {
-      const checkout = await response.json();
-      if (checkout.payment_status === "paid" || checkout.status === "complete") {
-        const plan = checkout.metadata?.plan ?? checkout.client_reference_id;
-        const tier = PRICES[plan]?.tier;
-        if (tier) {
-          const limits = JSON.stringify(TIERS[tier]);
-          // orders.id is the buyer's email: the entitlement row lookup in
-          // /api/pay/plan joins on it.
-          await db(env)
-            .then((d) =>
-              d.prepare("INSERT INTO orders (id, stripe_event_id, tier, limits, created_at) VALUES (?, ?, ?, ?, ?) " +
-                "ON CONFLICT(id) DO UPDATE SET tier = excluded.tier, limits = excluded.limits")
-                .bind(checkout.client_reference_id ?? "", checkout.id, tier, limits, Date.now())
-                .run()
-            );
-          return json({ status: "complete", plan: tier });
-        }
-      }
-      return json({ status: checkout.status === "complete" ? "complete" : "incomplete", plan: checkout.metadata?.plan ?? null });
-    }
+    if (!response.ok) return json({ status: "unknown", plan: null, order_id: sessionId });
+    const checkout = await response.json();
+    const orderId = checkout.metadata?.shipsite_order_id ?? sessionId;
+    const row = await env.DB.prepare("SELECT status, tier FROM orders WHERE provider_order_id = ? OR order_id = ?")
+      .bind(sessionId, orderId)
+      .first()
+      .catch(() => null);
+    const status = row?.status ?? (checkout.payment_status === "paid" ? "pending_fulfillment" : "pending");
+    return json({ status, plan: row?.tier ?? null, order_id: orderId, session_id: sessionId });
+  } catch {
+    return json({ status: "unknown", plan: null, order_id: sessionId });
   }
-  return json({ status: "unknown", plan: null });
-}
-
-const timingSafeEqual = (a, b) => {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-};
-
-async function verifyStripeSignature(request, rawBody, secret) {
-  const header = request.headers.get("stripe-signature");
-  if (!header || !secret) return false;
-  const parts = Object.fromEntries(header.split(",").map((p) => p.split("=")));
-  const expected = await crypto.subtle
-    .importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"])
-    .then((key) => crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${parts.t}.${rawBody}`)))
-    .then((buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join(""));
-  return timingSafeEqual(expected, parts.v1 ?? "");
 }
 
 async function payWebhook(request, env) {
+  if (!paymentsReady(env)) return json({ error: "payments_not_connected" }, 503);
+  const stripeKey = paymentKeyFor(env);
+  if (!stripeKey) return json({ error: "payments_not_connected" }, 503);
+  const secret = env.PAYMENT_WEBHOOK_SECRET || env.OWNER_RELAY_SECRET || "";
   const rawBody = await request.text();
-  const signed = await verifyStripeSignature(request, rawBody, env.PAYMENT_WEBHOOK_SECRET);
-  if (!signed) return json({ error: "invalid_signature" }, 400);
-  const event = JSON.parse(rawBody);
-  const object = event.data?.object ?? {};
-  if (event.type === "checkout.session.completed" || event.type === "invoice.paid") {
-    const plan = object.metadata?.plan ?? object.lines?.data?.[0]?.metadata?.plan;
-    const tier = PRICES[plan]?.tier;
-    if (tier) {
-      await db(env)
-        .then((d) =>
-          d.prepare("INSERT INTO orders (id, stripe_event_id, tier, limits, created_at) VALUES (?, ?, ?, ?, ?) " +
-            "ON CONFLICT(stripe_event_id) DO NOTHING")
-            .bind(object.client_reference_id ?? object.customer_email ?? crypto.randomUUID(), event.id, tier, JSON.stringify(TIERS[tier]), Date.now())
-            .run()
-        );
-    }
+  const verified = await verifySignedRequest({ secret, signatureHeader: request.headers.get("stripe-signature"), rawBody });
+  if (!verified) return json({ error: "invalid_signature" }, 400);
+  let event;
+  try {
+    event = JSON.parse(rawBody);
+  } catch {
+    return json({ error: "bad_payload" }, 400);
   }
-  return json({ received: true });
+  const mode = stripeKey && (stripeKey.startsWith("sk_live_") || stripeKey.startsWith("rk_live_")) ? "live" : "test";
+  const handled = await processProviderEvent({ db: env.DB, event, requestHost: new URL(request.url).hostname, mode });
+  if (handled.probe) return handled.response;
+  return json(handled.body, handled.status);
 }
 
-async function payPlan(request, env) {
-  let tier = "free";
-  const session = await currentSession(request, env);
-  if (session?.email && env.DB) {
-    const { results } = await env.DB.prepare("SELECT tier FROM orders WHERE id = ? LIMIT 1")
-      .bind(session.email)
-      .all()
-      .catch(() => ({ results: [] }));
-    if (results?.[0]?.tier) tier = results[0].tier;
+async function payRelay(request, env) {
+  // Only OWNER_RELAY_SECRET signs here; fail closed without it.
+  const secret = env.OWNER_RELAY_SECRET || "";
+  if (!secret) return json({ error: "relay_secret_missing" }, 503);
+  const rawBody = await request.text();
+  const verified = await verifySignedRequest({ secret, signatureHeader: request.headers.get("stripe-signature"), rawBody });
+  if (!verified) return json({ error: "invalid_signature" }, 400);
+  let event;
+  try {
+    event = JSON.parse(rawBody);
+  } catch {
+    return json({ error: "bad_payload" }, 400);
   }
-  return json({ tier, limits: TIERS[tier] });
+  const handled = await processProviderEvent({ db: env.DB, event, requestHost: new URL(request.url).hostname, mode: "live" });
+  if (handled.probe) return handled.response;
+  return json(handled.body, handled.status);
+}
+
+async function payPlan(request, env, url = new URL(request.url)) {
+  const sessionId = url.searchParams.get("session_id") || "";
+  const session = await currentSession(request, env);
+  const buyer = (session?.email ?? url.searchParams.get("buyer") ?? "").toLowerCase();
+  if (sessionId && env.DB) {
+    const row = await env.DB.prepare(
+      `SELECT e.tier, e.status, e.period FROM pay_entitlements e
+       WHERE e.order_id IN (SELECT order_id FROM orders WHERE provider_order_id = ? OR order_id = ?)
+       ORDER BY e.granted_at DESC LIMIT 1`
+    )
+      .bind(sessionId, sessionId)
+      .first()
+      .catch(() => null);
+    if (row) return json({ tier: row.tier, status: row.status, period: row.period, limits: TIERS[row.tier] ?? TIERS.free });
+  }
+  if (buyer && env.DB) {
+    const row = await env.DB.prepare(
+      "SELECT tier, status, period FROM pay_entitlements WHERE buyer = ? AND status = 'active' ORDER BY granted_at DESC LIMIT 1"
+    )
+      .bind(buyer)
+      .first()
+      .catch(() => null);
+    if (row) return json({ tier: row.tier, status: row.status, period: row.period, limits: TIERS[row.tier] ?? TIERS.free });
+  }
+  return json({ tier: "free", status: "active", limits: TIERS.free });
 }
 
 async function payStatus(request, env) {
   const key = paymentKeyFor(env);
   const mode = key && (key.startsWith("sk_live_") || key.startsWith("rk_live_")) ? "live" : key ? "test" : "setup";
-  const products = Object.fromEntries(Object.keys(PRICES).map((id) => [id, env[`${id.toUpperCase()}_PRICE_ID`] ?? null]));
+  const catalog = priceCatalog();
+  const products = {};
+  for (const [tierId, entry] of Object.entries(catalog)) {
+    for (const periodKey of Object.keys(entry)) {
+      if (periodKey === "recurring") continue;
+      const id = periodKey === "yearly" ? `${tierId}_yearly` : tierId;
+      products[id] = env[`${id.toUpperCase()}_PRICE_ID`] ?? null;
+    }
+  }
   return json({
     keysBound: Boolean(key),
     mode,
     ready: paymentsReady(env),
+    publicSalesAllowed: false,
     project: env.SHIPSITE_PROJECT_ID ?? null,
     products,
   });
@@ -442,10 +478,12 @@ export async function handleApi(request, env, ctx) {
         return await payReturn(request, env, url);
       case "POST /api/pay/webhook":
         return await payWebhook(request, env);
+      case "POST /api/pay/relay":
+        return await payRelay(request, env);
       case "GET /api/pay/status":
         return await payStatus(request, env);
       case "GET /api/pay/plan":
-        return await payPlan(request, env);
+        return await payPlan(request, env, url);
       case "GET /api/pay/portal":
         return await payPortal(request, env, url);
       case "POST /api/_site/contact":

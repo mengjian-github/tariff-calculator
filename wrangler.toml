@@ -83,5 +83,5 @@ PAYMENT_PROVIDER = "stripe"
 
 [[env.production.d1_databases]]
 binding = "DB"
-database_name = "tariff-calculator-db"
-database_id = "1064527b-13c4-462b-80a2-5589050bdfdb"
+database_name = "tariff-calculator-db-production"
+database_id = "936911cf-0fe3-4fb0-9b2b-3fa53e7cfff5"
