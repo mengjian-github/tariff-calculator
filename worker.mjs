@@ -42,6 +42,10 @@ const MEASUREMENT_SCRIPT_HOSTS = [
   "https://www.clarity.ms", "https://*.clarity.ms",
   "https://static.cloudflareinsights.com",
   "https://plausible.io",
+  // The site's own Plausible is hosted on this origin, not plausible.io; the
+  // owner's analyticsTags.plausible.src names it, so script-src and
+  // connect-src must both allow it or every pageview is refused (2026-12).
+  "https://plausible.shipsolo.io",
 ];
 const MEASUREMENT_CONNECT_HOSTS = [
   ...MEASUREMENT_SCRIPT_HOSTS,

@@ -24,7 +24,6 @@ import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "@/components/Layout";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
-import { Analytics } from "@/components/site/Analytics";
 
 /** The page's own words for the chrome, resolved from the page's language. */
 export function chromeStrings(language?: string): UiStrings {
