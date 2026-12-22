@@ -3,10 +3,11 @@
 // The HTS lookup: type a number or a word, search the 22k-line snapshot the
 // site ships, and get matching tariff lines with their rates in place.
 import "./tariff-tools.css";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import { runCapability } from "@/lib/capabilities";
 import { data as htsData } from "@/lib/datasets/hts-rates";
+import { track } from "@/lib/shipsite-events";
 import type { UiStrings } from "@/lib/ui-strings";
 import { PrimaryAction, ToolFrame } from "../Layout";
 
@@ -42,6 +43,11 @@ export function HtsTool({ t }: { t: UiStrings }) {
     ?? dataset.rows.find(row => /^\d{10}$/.test(row.cells[0].replace(/[. ]/g, "")) && row.cells[2]), [dataset]);
   const link = (code: string) => "/#hts=" + encodeURIComponent(code.replace(/[. ]/g, ""));
 
+  // Conversion step 1 (measurement): each real lookup attempt reports one
+  // usage event, deduped by the submitted query so a repeat press does not
+  // double-count, with completion keyed to the same attempt.
+  const lastAttemptRef = useRef<string | null>(null);
+
   async function run(): Promise<void> {
     if (busy) return;
     setResult(null);
@@ -51,6 +57,10 @@ export function HtsTool({ t }: { t: UiStrings }) {
       setError(t.htsErrorEmpty);
       return;
     }
+    const attempt = q;
+    const firstTry = lastAttemptRef.current !== attempt;
+    if (firstTry) lastAttemptRef.current = attempt;
+    if (firstTry) track("task_start", { tool: "hts-lookup" });
     setBusy(true);
     setError(null);
     try {
@@ -64,8 +74,10 @@ export function HtsTool({ t }: { t: UiStrings }) {
         throw new Error(t.htsEmpty);
       }
       setResult(tbl as unknown as LookupResult);
+      if (firstTry) track("task_complete", { tool: "hts-lookup" });
     } catch (err) {
       setError(err instanceof Error ? err.message : t.htsErrorGeneric);
+      if (firstTry) track("task_error", { tool: "hts-lookup" });
     } finally {
       setBusy(false);
     }
