@@ -77,9 +77,7 @@ function TierCard({ tier, t }: { tier: Tier; t: UiStrings }) {
             ? "500 saved calculations · 200 CSV exports /mo · 50 rows per batch"
             : "100 saved calculations · 50 CSV exports /mo · 10 rows per batch"}
         </li>
-        <li>Full HTS snapshot search and duty breakdowns</li>
       </ul>
-      <p className="tier-cta tier-cta-soon">Plans open soon — nothing to buy today</p>
     </article>
   );
 }
@@ -117,6 +115,12 @@ export function PricingTiers({ t }: { t: UiStrings }) {
           <TierCard key={tier.product} tier={tier} t={t} />
         ))}
       </div>
+      {/* The shared feature and the free-first status belong to every plan,
+          so each is stated once for the whole grid, not once per card. */}
+      <ul className="tier-points">
+        <li>Full HTS snapshot search and duty breakdowns</li>
+      </ul>
+      <p className="tier-cta tier-cta-soon">Plans open soon — nothing to buy today</p>
     </div>
   );
 }
