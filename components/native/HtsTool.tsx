@@ -2,6 +2,7 @@
 
 // The HTS lookup: type a number or a word, search the 22k-line snapshot the
 // site ships, and get matching tariff lines with their rates in place.
+import "./tariff-tools.css";
 import { useMemo, useState } from "react";
 
 import { runCapability } from "@/lib/capabilities";
@@ -14,27 +15,11 @@ type LookupRow = {
 };
 
 type LookupResult = {
+  total?: number;
   columns: string[];
   rows: LookupRow[];
   lastCheckedAt?: string;
 };
-
-// Normalize a query: strip dots/spaces from digit sequences for code matching.
-function normalizeQuery(q: string): string {
-  return q.trim().toLowerCase();
-}
-
-// Normalize an HTS code for comparison: remove dots and spaces.
-function normalizeCode(code: string): string {
-  return code.replace(/[.\s]/g, "");
-}
-
-// The real snapshot row for 8471.30.01.00, shown as the initial sample.
-function getSampleRow(): LookupRow {
-  const record = htsData.records.find((r) => normalizeCode(r.code) === "8471300100");
-  if (!record) return { cells: ["—", "—", "—", "—", "—", "—"] };
-  return { cells: [record.code, record.description, record.general, record.special, record.other, record.unit] };
-}
 
 export function HtsTool({ t }: { t: UiStrings }) {
   const [query, setQuery] = useState("");
@@ -53,37 +38,30 @@ export function HtsTool({ t }: { t: UiStrings }) {
     [t.htsColumns],
   );
 
-  // Show the real sample row initially so visitors see a real result.
-  const initialResult = useMemo<LookupResult>(
-    () => ({
-      columns: t.htsColumns.split("|"),
-      rows: [getSampleRow()],
-      lastCheckedAt: htsData.observedAt,
-    }),
-    [t.htsColumns],
-  );
+  const sample = useMemo(() => dataset.rows.find(row => row.cells[0].replace(/[. ]/g, "") === "8471300100")
+    ?? dataset.rows.find(row => /^\d{10}$/.test(row.cells[0].replace(/[. ]/g, "")) && row.cells[2]), [dataset]);
+  const link = (code: string) => "/#hts=" + encodeURIComponent(code.replace(/[. ]/g, ""));
 
   async function run(): Promise<void> {
-    const q = normalizeQuery(query);
+    if (busy) return;
+    setResult(null);
+    setError(null);
+    const q = query.trim();
     if (!q) {
-      setResult(null);
       setError(t.htsErrorEmpty);
       return;
     }
-
     setBusy(true);
     setError(null);
     try {
-      const out = await runCapability("hts-lookup", { query: q }, undefined, dataset);
+      if (q.length < 2) throw new Error(t.htsMissing);
+      const code = /^[\d. ]+$/.test(q) ? q.replace(/[. ]/g, "") : null;
+      if (code !== null && !/^\d{2,10}$/.test(code)) throw new Error(t.htsEmpty);
+      const source = code ? { ...dataset, rows: dataset.rows.filter(row => row.cells[0].replace(/[. ]/g, "").startsWith(code)) } : dataset;
+      const out = await runCapability("hts-lookup", { query: code ? "" : q }, undefined, source);
       const tbl = out.table;
-      if (!tbl) {
-        throw new Error(out.message || t.htsErrorGeneric);
-      }
-      const rows = (tbl as unknown as LookupResult).rows;
-      if (!rows || rows.length === 0) {
-        setResult(null);
-        setError(`No HTS codes match "${query}". Try a different number or word.`);
-        return;
+      if (!tbl || !tbl.rows.length) {
+        throw new Error(t.htsEmpty);
       }
       setResult(tbl as unknown as LookupResult);
     } catch (err) {
@@ -94,91 +72,100 @@ export function HtsTool({ t }: { t: UiStrings }) {
   }
 
   const state = busy ? "working" : error ? "error" : result ? "success" : "idle";
-  const displayResult = result ?? (state === "idle" ? initialResult : null);
 
   return (
-    <div className="hts-frame" data-capability="hts-lookup" data-operation="dataset-query" data-jtbd-action="search" data-state={state}>
-      <ToolFrame
-        id="hts-tool"
-        label={t.htsSearchLabel}
-        state={state}
-        error={error ? "hts_no_match" : undefined}
-        result={
-          displayResult ? (
-            <div data-testid="hts-result" data-tool-output="hts-lookup">
-              <p className="tt-result-lead">
-                {state === "idle"
-                  ? "Sample result — search to find more codes."
-                  : displayResult.rows.length === 1
-                    ? t.htsResultOne
-                    : `${displayResult.rows.length} ${t.htsResultMany}`}
-              </p>
-              <figure className="ss-table-figure">
-                <div className="ss-scroll">
-                  <table className="ss-table">
-                    <caption className="ss-sr">{t.htsResultLabel}</caption>
-                    <thead>
-                      <tr>
-                        {displayResult.columns.map((column, index) => (
-                          <th key={index} scope="col">{column}</th>
+    <div className="hts-frame" data-capability="hts-lookup" data-operation="dataset-query" data-state={state}>
+    <ToolFrame
+      id="hts-tool"
+      label={t.htsSearchLabel}
+      state={state}
+      error={error ? "hts_no_match" : undefined}
+      result={
+        result ? (
+          <div aria-live="polite" data-testid="hts-result" data-tool-output="hts-lookup">
+            <p className="tt-result-lead">
+              {(result.total ?? result.rows.length) === 1
+                ? t.htsResultOne
+                : `${(result.total ?? result.rows.length)} ${t.htsResultMany}`}
+            </p>
+            <p className="ss-field-hint">{t.htsReturn}</p>
+            <figure className="ss-table-figure" style={{ marginInline: 0, maxWidth: "100%", minWidth: 0 }}>
+              <div className="ss-scroll" style={{ maxWidth: "100%", overflowX: "auto" }} tabIndex={0} role="region" aria-label={t.htsResultLabel}>
+                <table className="ss-table">
+                  <caption className="ss-sr">{t.htsResultLabel}</caption>
+                  <thead>
+                    <tr>
+                      {result.columns.map((column, index) => (
+                        <th key={index} scope="col">{column}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {result.rows.map((row, index) => (
+                      <tr key={index}>
+                        {row.cells.map((cell, cellIndex) => (
+                          <td data-label={result.columns[cellIndex]} key={cellIndex} className={cellIndex === 0 ? "tt-code-cell" : undefined}>
+                            {cellIndex === 0 && cell ? (
+                              <a className="tt-pick" href={link(cell)}>{cell}</a>
+                            ) : cell || "—"}
+                          </td>
                         ))}
                       </tr>
-                    </thead>
-                    <tbody>
-                      {displayResult.rows.slice(0, 40).map((row, index) => (
-                        <tr key={index}>
-                          {row.cells.map((cell, cellIndex) => (
-                            <td key={cellIndex} className={cellIndex === 0 ? "tt-code-cell" : undefined}>
-                              {cell || "—"}
-                            </td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                {displayResult.rows.length > 40 ? (
-                  <figcaption className="ss-smallprint">{t.htsResultTruncated}</figcaption>
-                ) : null}
-                {displayResult.lastCheckedAt ? (
-                  <figcaption className="ss-smallprint">
-                    {t.htsSnapshot}{" "}
-                    <time dateTime={displayResult.lastCheckedAt}>{displayResult.lastCheckedAt}</time>.
-                  </figcaption>
-                ) : null}
-              </figure>
-            </div>
-          ) : null
-        }
-      >
-        <div className="hts-search">
-          <label className="ss-label" htmlFor="hts-query">{t.htsFieldLabel}</label>
-          <div className="hts-search-row">
-            <input
-              id="hts-query"
-              name="query"
-              type="search"
-              inputMode="search"
-              autoComplete="off"
-              placeholder={t.htsPlaceholder}
-              value={query}
-              onChange={(e) => { setQuery(e.target.value); setError(null); }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  void run();
-                }
-              }}
-              aria-describedby="hts-hint"
-            />
-            <PrimaryAction data-jtbd-action="search" disabled={busy} onClick={() => void run()} aria-busy={busy}>
-              {busy ? t.htsSearching : t.htsSearch}
-            </PrimaryAction>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {(result.total ?? result.rows.length) > result.rows.length ? (
+                <figcaption className="ss-smallprint">{t.htsResultTruncated}</figcaption>
+              ) : null}
+              {result.lastCheckedAt ? (
+                <figcaption className="ss-smallprint">
+                  {t.htsSnapshot}{" "}
+                  <time dateTime={result.lastCheckedAt}>{result.lastCheckedAt}</time>.{" "}
+                  <a href="https://hts.usitc.gov/" target="_blank" rel="noopener noreferrer">{t.htsSource}</a>
+                </figcaption>
+              ) : null}
+            </figure>
           </div>
-          <p className="ss-field-hint" id="hts-hint">{t.htsHint}</p>
-          {error ? <p className="ss-error">{error}</p> : null}
+        ) : null
+      }
+    >
+      <div className="hts-search">
+        <label className="ss-label" htmlFor="hts-query">{t.htsFieldLabel}</label>
+        <div className="hts-search-row">
+          <input
+            id="hts-query"
+            name="query"
+            type="search" disabled={busy}
+            inputMode="search"
+            autoComplete="off"
+            placeholder={t.htsPlaceholder}
+            value={query}
+            onChange={(e) => { setQuery(e.target.value); setResult(null); setError(null); }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                e.preventDefault();
+                void run();
+              }
+            }}
+            aria-describedby="hts-hint"
+          />
+          <PrimaryAction data-jtbd-action="search" disabled={busy} type="button" onClick={() => void run()} aria-busy={busy}>{busy ? t.htsSearching : t.htsSearch}</PrimaryAction>
         </div>
-      </ToolFrame>
+        <p className="ss-field-hint" id="hts-hint">{t.htsHint}</p>
+        {error ? <p className="ss-error" role="alert">{error}</p> : null}
+      </div>
+      {state === "idle" && !query.trim() && sample ? (
+        <aside className="tt-example" data-tool-output="hts-lookup" data-state="empty">
+          <p className="ss-field-hint">{t.htsExample}</p>
+          <ul><li>
+            <a href={link(sample.cells[0])} className="tt-pick">{sample.cells[0]}</a>
+            <span>{sample.cells[1]}</span>
+            <span>{dataset.columns[2]} · {sample.cells[2]}</span>
+          </li></ul>
+        </aside>
+      ) : null}
+    </ToolFrame>
     </div>
   );
 }

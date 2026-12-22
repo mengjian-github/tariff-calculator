@@ -25,7 +25,7 @@ const PRICES = {
   business_yearly: { amount: 69000, interval: "year", tier: "business" },
 };
 
-import { csvEntitlement, csvPaidThrough, csvRemaining, reserveCsvExport, ensureCsvUsageTable } from "./csv-usage.mjs";
+import { reserveCsvExport } from "./csv-usage.mjs";
 
 const json = (data, status = 200, headers = {}) =>
   new Response(JSON.stringify(data), {
@@ -384,33 +384,29 @@ async function siteEvents(request, env) {
 }
 
 // ---------- CSV export ----------
-
-// Free launch: no sign-in and no checkout, so no visitor can hold a paid
-// identity yet. The gate still checks a real session, the real entitlement
-// and a real monthly allowance before it ever reserves a count, and answers
-// with what is missing so the page can say it plainly. The client generates
-// the CSV in the browser from its own quote rows and only after this
-// reservation succeeds — the estimate itself never leaves the device.
 async function exportCsvReserve(request, env) {
-  const session = await currentSession(request, env);
-  if (!session?.email) return json({ error: "sign_in_required" }, 401);
-  const email = session.email;
-  if (!env.DB) return json({ error: "unavailable" }, 503);
-  await ensureCsvUsageTable(env.DB).catch(() => {});
-  const tier = await env.DB
-    .prepare("SELECT tier FROM orders WHERE id = ? LIMIT 1")
-    .bind(email)
-    .first()
-    .then((row) => row?.tier ?? "free")
-    .catch(() => "free");
-  const paidThrough = await csvPaidThrough(env.DB, email);
-  const ent = csvEntitlement(tier, paidThrough);
-  if (!ent.entitled) return json({ error: ent.reason, tier }, ent.status);
-  const reserved = await reserveCsvExport(env.DB, tier, email);
-  if (!reserved.ok) return json({ error: reserved.reason, tier }, 403);
-  return json({ ok: true, tier, remaining: reserved.remaining, limit: csvLimitForPlan(tier) });
+  const origin = request.headers.get("Origin");
+  if (origin && origin !== new URL(request.url).origin) return json({ ok: false, error: "origin" }, 403);
+  if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get("Content-Type") || "")) return json({ ok: false, error: "json_required" }, 415);
+  if (!env.DB) return json({ ok: false, error: "db_unavailable" }, 503);
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body.requestId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.requestId) || Object.keys(body).length !== 1) {
+    return json({ ok: false, error: "invalid_request" }, 400);
+  }
+  try {
+    const session = await currentSession(request, env);
+    if (!session?.email) return json({ ok: false, error: "sign_in_required" }, 401);
+    // Same entitlement as the authenticated plan endpoint. Neither a client
+    // plan string nor a payment creation timestamp determines this grant.
+    const plan = await (await payPlan(request, env)).json();
+    if (plan?.limits?.csv_export !== true) return json({ ok: false, error: "not_entitled" }, 403);
+    const reservation = await reserveCsvExport(env.DB, session.email, plan.tier, body.requestId);
+    if (reservation.ok !== true) return json(reservation, reservation.status);
+    return json(reservation, 200);
+  } catch {
+    return json({ ok: false, error: "db_unavailable" }, 503);
+  }
 }
-
 // ---------- router ----------
 
 export async function handleApi(request, env, ctx) {

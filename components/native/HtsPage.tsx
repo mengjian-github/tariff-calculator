@@ -14,15 +14,14 @@ import "@/app/site.css";
  */
 export default function HtsPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  const find = (id: string) => content.sections.find((s) => s.id === id);
-  const rest = content.sections.filter((s) => s.id !== "tool");
+  const rest = content.sections.filter((s) => s.id !== "tool" && s.id !== "hts-codes-directory");
   const primaryCta = content.ctas?.find((c) => c.primary);
 
   return (
     <>
       <SiteHeader t={t} />
       <main id="main" className="page-hts">
-        <HeroTool id="tool" title={content.h1} intro={content.heroText} className="home-hero">
+        <HeroTool id="tool" title={content.h1} intro={t.htsIntro} className="home-hero">
           <HtsTool t={t} />
         </HeroTool>
 
@@ -35,7 +34,8 @@ export default function HtsPage({ content, config }: NativeRouteProps) {
               items={content.faq.map((entry, index) => ({
                 key: String(index),
                 question: entry.question,
-                answer: inline(entry.answer),
+                answer: inline(entry.question === "How current is this lookup" ? t.htsDates
+                  : entry.question === "Where do I enter this code" ? t.htsReturn : entry.answer),
               }))}
             />
           </section>

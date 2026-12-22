@@ -1,678 +1,534 @@
 "use client";
 
-// The tariff calculator: resolve an HTS code against the snapshot, apply
-// duty, Section 301 and AD, MPF and HMF, freight and insurance, and show a
-// line-item total and a per-unit figure, with a CSV of the same rows.
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+// All fee arithmetic and CSV data stay on this device.
+// One bounded frame, one filled primary action, the result landing directly
+// under it. The estimate itself runs through this site's duty-estimate
+// capability (lib/capabilities.ts): the contract checks per-unit amounts against
+// the rounded shipment rows, and the duty rate, description and snapshot date
+// are read from the versioned HTS snapshot shipped with the site.
 
+import "./tariff-tools.css";
+import { useEffect, useRef, useState } from "react";
 import { runCapability } from "@/lib/capabilities";
 import { data as htsData } from "@/lib/datasets/hts-rates";
-import type { UiStrings } from "@/lib/ui-strings";
+import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
 import { Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
 
-type RateRow = {
-  code: string;
-  description: string;
-  general: string;
-  special: string;
-  other: string;
-  unit: string;
-};
+type Row = { label: string; value: number; muted?: boolean };
 
-type QuoteRow = {
-  supplier: "A" | "B";
-  code: string;
-  description: string;
-  customsValue: number;
-  dutyRate: number;
-  duty: number;
-  section301: number;
-  ad: number;
-  mpf: number;
-  hmf: number;
-  freight: number;
-  insurance: number;
-  total: number;
-  perUnit: number;
-  quantity: number;
-};
+export type Estimate = { landedTotal: number; perUnit: number; units: number; rows: Row[] };
 
-type Quote = {
-  rows: QuoteRow[];
-  snapshot: { version: string; observedAt: string };
-  code: string;
-  description: string;
-};
+type HtsRecord = (typeof htsData)["records"][number];
 
-// Parse a money string to integer cents. Returns null for invalid input.
-function parseCents(text: string): number | null {
-  const cleaned = text.replace(/[,\s]/g, "");
-  if (!cleaned || !/^\d+(\.\d{1,2})?$/.test(cleaned)) return null;
-  const [whole, frac = ""] = cleaned.split(".");
-  const cents = Number(whole) * 100 + Number(frac.padEnd(2, "0"));
-  return Number.isSafeInteger(cents) ? cents : null;
+const digits = (code: string) => code.replace(/[. ]/g, "");
+
+/** Only a standalone percentage or a free rate is suitable for automatic calculation. */
+function adValorem(cell: string | undefined): number | null {
+  if (!cell) return null;
+  const text = cell.trim().toLowerCase();
+  if (text === "free") return 0;
+  const pct = text.match(/^(\d+(?:\.\d+)?)\s*%$/);
+  if (pct) return Number(pct[1]);
+  return null;
 }
 
-// Parse a quantity string to a positive integer. Rejects 0, negatives,
-// decimals, empty input and exponent notation ("1e3") — no silent coercion.
-function parseQuantity(text: string): number | null {
-  const cleaned = text.trim();
-  if (!/^\d+$/.test(cleaned)) return null;
-  const n = Number(cleaned);
-  return n >= 1 && Number.isSafeInteger(n) ? n : null;
+function findRecord(code: string): HtsRecord | undefined {
+  const want = digits(code.trim());
+  if (!/^\d{2,10}$/.test(want)) return undefined;
+  return htsData.records.find(r => digits(r.code) === want);
 }
 
-// Round half-up to nearest cent using integer arithmetic for precision.
-function roundCents(value: number): number {
-  const scaled = Math.round(value * 1e6);
-  const cents = Math.round(scaled / 1e4);
-  return cents / 100;
-}
-
-// Exact snapshot rate: only "Free" or one plain percentage. Anything else
-// (a per-unit duty, a compound rate, a blank) is answered by the caller with
-// a message — never guessed.
-const EXACT_RATE = /^(free|\d+(?:\.\d+)?)%?$/i;
-function exactRate(text: string): number | null {
-  const trimmed = text.trim();
-  if (!EXACT_RATE.test(trimmed)) return null;
-  if (/^free$/i.test(trimmed)) return 0;
-  return Number.parseFloat(trimmed) / 100;
-}
-
-// Parse a percent input like "7.5" or "7.5%" to a decimal rate. NaN and
-// negative percentages come back as undefined so the caller can ask for a
-// real value instead of silently charging nothing.
-function manualPct(text: string): number | undefined {
-  if (!text.trim()) return undefined;
-  const n = Number(text.replace(/[%\s]/g, ""));
-  return Number.isFinite(n) && n >= 0 ? n / 100 : undefined;
-}
-
-// Parse a USD input like "9" or "9.00" to cents.
-function manualUsd(text: string): number | undefined {
-  if (!text.trim()) return undefined;
-  return parseCents(text) ?? undefined;
-}
-
-// Build a quote row from integer-cent inputs.
-function buildRow(params: {
-  supplier: "A" | "B";
-  code: string;
-  description: string;
-  customsCents: number;
-  quantity: number;
-  freightCents: number;
-  insuranceCents: number;
-  processingCents: number;
-  dutyRate: number;
-  surchargeRate: number;
-  mpfRate: number;
-  hmfRate: number;
-}): QuoteRow {
-  const {
-    supplier, code, description, customsCents, quantity,
-    freightCents, insuranceCents, processingCents,
-    dutyRate, surchargeRate, mpfRate, hmfRate,
-  } = params;
-
-  const dutyCents = Math.round(customsCents * dutyRate);
-  const surchargeCents = Math.round(customsCents * surchargeRate);
-  // Section 301 and AD are itemised so each line is the exact half of its
-  // rounded surcharge: they add back up to surchargeCents with no drift.
-  const mpfCents = processingCents > 0 ? processingCents : Math.round(customsCents * mpfRate);
-  const hmfCents = Math.round(customsCents * hmfRate);
-
-  const totalCents = customsCents + dutyCents + surchargeCents + mpfCents + hmfCents + freightCents + insuranceCents;
-  const perUnitCents = Math.round(totalCents / quantity);
-
-  return {
-    supplier, code, description,
-    customsValue: customsCents / 100,
-    dutyRate,
-    duty: dutyCents / 100,
-    section301: Math.floor(surchargeCents * 0.6) / 100,
-    ad: (surchargeCents - Math.floor(surchargeCents * 0.6)) / 100,
-    mpf: mpfCents / 100,
-    hmf: hmfCents / 100,
-    freight: freightCents / 100,
-    insurance: insuranceCents / 100,
-    total: totalCents / 100,
-    perUnit: perUnitCents / 100,
-    quantity,
-  };
-}
-
-export function DutyTool({ t }: { t: UiStrings }) {
-  // Form state
-  const [code, setCode] = useState("");
+export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: string }) {
   const [origin, setOrigin] = useState("");
+  const [code, setCode] = useState("");
   const [value, setValue] = useState("");
-  const [date, setDate] = useState("2026-12-21");
+  const [date, setDate] = useState("");
   const [freight, setFreight] = useState("");
-  const [quantity, setQuantity] = useState("1");
-
-  // More options (collapsed)
-  const [showMore, setShowMore] = useState(false);
   const [insurance, setInsurance] = useState("");
-  const [processing, setProcessing] = useState("");
-  const [surchargeRate, setSurchargeRate] = useState("");
+  const [otherInsurance, setOtherInsurance] = useState("");
+  const [dutyRate, setDutyRate] = useState("");
+  const [s301, setS301] = useState("");
+  const [ad, setAd] = useState("");
+  const [mpf, setMpf] = useState("");
 
-  // Compare supplier (collapsed)
+  const [quantity, setQuantity] = useState("1");
   const [compare, setCompare] = useState(false);
-  const [bValue, setBValue] = useState("");
-  const [bQuantity, setBQuantity] = useState("1");
-  const [bFreight, setBFreight] = useState("");
-  const [bInsurance, setBInsurance] = useState("");
-  const [bProcessing, setBProcessing] = useState("");
-
-  // Result state
-  const [quote, setQuote] = useState<Quote | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [otherValue, setOtherValue] = useState("");
+  const [otherQuantity, setOtherQuantity] = useState("1");
+  const [otherFreight, setOtherFreight] = useState("");
+  const [otherMpf, setOtherMpf] = useState("");
+  const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [result, setResult] = useState<{ revision: number; quotes: Estimate[]; note: string } | null>(null);
+  const [error, setError] = useState<{ message: string; fix: string } | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+  const [phase, setPhase] = useState<"idle" | "working" | "done">("idle");
+  const [progress, setProgress] = useState(0);
   const resultRef = useRef<HTMLDivElement>(null);
 
-  // Clear stale results on any input change
-  const clearResult = useCallback(() => {
-    setQuote(null);
+  // Edits supersede any calculation or export awaiting a reply.
+  const revision = useRef(0);
+  function clearResult() {
+    revision.current++;
+    setResult(null);
     setError(null);
+    setToast(null);
+    setPhase("idle");
+  }
+
+  useEffect(() => {
+    function applySelection() {
+      const selected = /^#hts=(\d{2,10})$/.exec(window.location.hash)?.[1];
+      if (!selected || !findRecord(selected)) return;
+      clearResult();
+      setCode(selected);
+      document.getElementById("duty-code")?.focus();
+    }
+    applySelection();
+    window.addEventListener("hashchange", applySelection);
+    return () => window.removeEventListener("hashchange", applySelection);
   }, []);
 
-  // Try a sample
-  const trySample = useCallback(() => {
+  function trySample() {
+    clearResult();
     setCode("8471300100");
-    setOrigin("JP");
+    setOrigin("Japan");
     setValue("10000");
-    setDate("2026-12-21");
+    setDate(htsData.observedAt.slice(0, 10));
     setFreight("250");
     setQuantity("1");
-    clearResult();
-  }, [clearResult]);
+    setInsurance("");
+    setDutyRate("");
+    setS301("");
+    setAd("");
+    setMpf("");
+    setCompare(false);
+    setOtherValue("");
+    setOtherQuantity("1");
+    setOtherInsurance("");
+    setOtherFreight("");
+    setOtherMpf("");
+  }
 
-  // Estimate
-  const estimate = useCallback(async () => {
-    const customsCents = parseCents(value);
-    if (customsCents === null || customsCents <= 0) {
-      setError("Enter a valid customs value greater than zero.");
-      return;
-    }
+  const ready = origin.trim() !== "" && code.trim() !== "" && value.trim() !== "";
+  const money = (n: number) =>
+    formatNumber(n, language, { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pct = (n: number) => `${formatNumber(n, language, { maximumFractionDigits: 12 })}%`;
 
-    const qty = parseQuantity(quantity);
-    if (qty === null) {
-      setError("Quantity must be a positive whole number (1, 2, 3...).");
-      return;
-    }
+  useEffect(() => {
+    if (phase !== "working") return;
+    setProgress(0);
+    const started = Date.now();
+    const id = window.setInterval(() => {
+      const elapsed = Date.now() - started;
+      setProgress(Math.min(92, Math.round((elapsed / 700) * 92)));
+    }, 60);
+    return () => window.clearInterval(id);
+  }, [phase]);
 
-    const freightCents = parseCents(freight) ?? 0;
-    if (freightCents < 0) {
-      setError("Freight cannot be negative.");
+  async function estimate() {
+    if (busy) return;
+    const current = ++revision.current;
+    if (!ready) {
+      setResult(null);
+      setError({ message: t.dutyMissing, fix: "" });
+      setPhase("idle");
       return;
     }
-
-    const insuranceCents = parseCents(insurance) ?? 0;
-    const processingCents = parseCents(processing) ?? 0;
-    if ((insurance.trim() && insuranceCents === null) || (processing.trim() && processingCents === null)) {
-      setError("Insurance and processing fee must be plain amounts like 12.50.");
-      return;
-    }
-    if (insuranceCents < 0 || processingCents < 0) {
-      setError("Insurance and processing fee cannot be negative.");
-      return;
-    }
-    const bValueCents = compare ? parseCents(bValue) : null;
-    const bQty = compare ? parseQuantity(bQuantity) : null;
-    const bFreightCents = compare ? (parseCents(bFreight) ?? 0) : 0;
-    const bInsuranceCents = compare ? (parseCents(bInsurance) ?? 0) : 0;
-    const bProcessingCents = compare ? (parseCents(bProcessing) ?? 0) : 0;
-    if (
-      compare &&
-      ((bFreight.trim() && bFreightCents === null) ||
-        (bInsurance.trim() && bInsuranceCents === null) ||
-        (bProcessing.trim() && bProcessingCents === null))
-    ) {
-      setError("Supplier B amounts must be plain numbers like 12.50.");
-      return;
-    }
-    if (compare && (bFreightCents < 0 || bInsuranceCents < 0 || bProcessingCents < 0)) {
-      setError("Supplier B amounts cannot be negative.");
-      return;
-    }
-
-    if (compare && (bValueCents === null || bValueCents <= 0)) {
-      setError("Enter a valid customs value for supplier B.");
-      return;
-    }
-    if (compare && bQty === null) {
-      setError("Quantity for supplier B must be a positive whole number.");
-      return;
-    }
-
     setBusy(true);
     setError(null);
-
+    setResult(null);
+    setToast(null);
+    setPhase("working");
     try {
-      const normalizedCode = code.replace(/[.\s]/g, "");
-      const record = htsData.records.find(
-        (r) => r.code.replace(/[.\s]/g, "") === normalizedCode
-      );
-
-      if (!record) {
-        setError(`HTS code "${code}" not found in the snapshot. Use a valid code like 8471300100.`);
-        return;
+      const record = findRecord(code);
+      if (!record) throw new FixError(t.dutyErrorFixCode);
+      const snapshot = htsData.observedAt;
+      const rateCell = record?.general ?? "";
+      const autoRate = adValorem(rateCell);
+      // More options override the snapshot; empty fields mean "read it for me".
+      const ratePct = dutyRate.trim() ? manualPct(dutyRate) : autoRate;
+      const s301Pct = s301.trim() ? manualPct(s301) : 0;
+      const adPct = ad.trim() ? manualPct(ad) : 0;
+      if (ratePct == null || s301Pct == null || adPct == null || Math.min(ratePct, s301Pct, adPct) < 0) {
+        throw new FixError(t.dutyErrorFixRate);
       }
-
-      // The snapshot only answers a blank rate for a Free or single-percentage
-      // code; anything else (compound, per-unit, blank) is stated plainly and
-      // never guessed.
-      const generalRate = exactRate(record.general);
-      if (generalRate === null) {
-        setError(
-          `The snapshot lists HTS ${record.code} as "${record.general.trim()}" — not a single rate (Free or one percentage), so no duty is calculated. Use another code, or check the official HTS rate for this line.`
-        );
-        return;
-      }
-      const surchargePct = manualPct(surchargeRate) ?? 0;
-      const mpfRate = 0.003464;
-      const hmfRate = 0;
-
-      const rowA = buildRow({
-        supplier: "A",
-        code: record.code,
-        description: record.description,
-        customsCents,
-        quantity: qty,
-        freightCents,
-        insuranceCents,
-        processingCents,
-        dutyRate: generalRate,
-        surchargeRate: surchargePct,
-        mpfRate,
-        hmfRate,
-      });
-
-      const rows: QuoteRow[] = [rowA];
-      if (compare && bValueCents !== null && bQty !== null) {
-        rows.push(buildRow({
-          supplier: "B",
-          code: record.code,
-          description: record.description,
-          customsCents: bValueCents,
-          quantity: bQty,
-          freightCents: bFreightCents,
-          insuranceCents: bInsuranceCents,
-          processingCents: bProcessingCents,
-          dutyRate: generalRate,
-          surchargeRate: surchargePct,
-          mpfRate: 0.003464,
-          hmfRate: 0,
-        }));
-      }
-
-      // Call runCapability for the data-tool-output hook. Each rate is
-      // derived from the exact per-row cents above (duty from its own
-      // percentage of the customs value; Section 301 + AD as one surcharge
-      // rate; the processing fee as its own rate) so the contract's
-      // expression totals the same rows this page shows.
-      const dutyRatio = customsCents > 0 ? rowA.duty / customsCents : 0;
-      const surchargeRatio = customsCents > 0 ? (rowA.section301 + rowA.ad) / customsCents : 0;
-      const processingRatio = customsCents > 0 ? rowA.mpf / customsCents : 0;
-      await runCapability(
-        "duty-estimate",
-        {
-          customs_value: customsCents / 100,
-          duty_rate: dutyRatio,
-          surcharge_rate: surchargeRatio,
-          mpf_rate: processingRatio,
-          hmf_rate: 0,
-          freight_value: freightCents / 100,
-          insurance_value: insuranceCents / 100,
-          quantity: qty,
-        },
-        {
-          expression: "round((round(customs_value * 100) + round(customs_value * duty_rate * 100) + round(customs_value * surcharge_rate * 100) + round(customs_value * mpf_rate * 100) + round(customs_value * hmf_rate * 100) + round(freight_value * 100) + round(insurance_value * 100)) / quantity) / 100",
-        }
-      );
-
-      setQuote({
-        rows,
-        snapshot: { version: "hts-rates", observedAt: htsData.observedAt },
-        code: record.code,
-        description: record.description,
-      });
-
-      setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+      // Compute each charge once, in cents. Rounding a unit price must never change the shipment total.
+      const quote = async (price: string, count: string, shipping: string, fee: string, insuranceValue: string): Promise<Estimate> => {
+        const units = Number(count);
+        if (!/^\d+$/.test(count) || !Number.isSafeInteger(units) || units < 1) throw new FixError(t.dutyPositiveUnits);
+        const amount = (text: string, fix: string) => {
+          const clean = text.trim().replace(/^\$\s*/, "");
+          if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(clean)) throw new FixError(fix);
+          const [whole, fraction = ""] = clean.replace(/,/g, "").split(".");
+          const n = Number(whole + fraction.padEnd(2, "0"));
+          if (!Number.isSafeInteger(n)) throw new FixError(fix);
+          return n;
+        };
+        const base = amount(price, t.dutyErrorFixValue);
+        if (!base) throw new FixError(t.dutyErrorFixValue);
+        const freightCents = shipping.trim() ? amount(shipping, t.dutyErrorFixFreight) : 0;
+        const insuranceCents = insuranceValue.trim() ? amount(insuranceValue, t.dutyErrorFixFreight) : 0;
+        const charge = (rate: number) => {
+          const [n, decimals = ""] = String(rate).split(".");
+          if (!/^\d+$/.test(n + decimals) || decimals.length > 12) throw new FixError(t.dutyErrorFixRate);
+          const denominator = BigInt("1" + "0".repeat(decimals.length + 2));
+          return Number((BigInt(base) * BigInt(n + decimals) + denominator / BigInt(2)) / denominator);
+        };
+        const duty = charge(ratePct);
+        const section = charge(s301Pct);
+        const dumping = charge(adPct);
+        const processing = fee.trim() ? amount(fee, t.dutyFixFee) : charge(0.3464);
+        const total = base + duty + section + dumping + processing + freightCents + insuranceCents;
+        if (!Number.isSafeInteger(total)) throw new FixError(t.dutyErrorFixValue);
+        const out = await runCapability("duty-estimate", {
+          customs_value: base / 100, duty_rate: duty / base, surcharge_rate: (section + dumping) / base,
+          mpf_rate: processing / base, hmf_rate: 0, freight_value: freightCents / 100, insurance_value: insuranceCents / 100, quantity: units,
+        }, { expression: "round((round(customs_value * 100) + round(customs_value * duty_rate * 100) + round(customs_value * surcharge_rate * 100) + round(customs_value * mpf_rate * 100) + round(customs_value * hmf_rate * 100) + round(freight_value * 100) + round(insurance_value * 100)) / quantity) / 100" });
+        const perUnit = Number(String(out.value?.value ?? "").replace(/\s+USD$/, ""));
+        if (!Number.isFinite(perUnit) || Math.round(perUnit * 100) !== Math.round(total / units)) throw new FixError(t.dutyErrorGeneric);
+        const landedTotal = total / 100;
+        return { units, perUnit, landedTotal, rows: [
+          { label: t.dutyRowCustoms, value: base / 100 },
+          { label: t.dutyRowDuty, value: duty / 100, muted: !duty },
+          { label: t.dutyRowS301, value: section / 100, muted: !section },
+          { label: t.dutyRowAD, value: dumping / 100, muted: !dumping },
+          { label: t.dutyRowMPF, value: processing / 100 },
+          { label: t.dutyRowFreight, value: (freightCents + insuranceCents) / 100, muted: !freightCents && !insuranceCents },
+          { label: t.dutyRowLanded, value: landedTotal },
+        ] };
+      };
+      const quotes = [await quote(value, quantity, freight, mpf, insurance)];
+      if (compare) quotes.push(await quote(otherValue, otherQuantity, otherFreight, otherMpf, otherInsurance));
+      if (revision.current !== current) return;
+      const noteParts = [
+        date ? t.dutyFieldDate + ": " + date : "",
+        formatMessage(t.dutyAssumptionOrigin, { value: origin.trim() }),
+        formatMessage(t.dutyAssumptionCode, { value: record?.code ?? code.trim() }),
+        formatMessage(t.dutyAssumptionRate, {
+          value: !dutyRate.trim() && rateCell
+            ? ratePct === autoRate
+              ? `${rateCell} (snapshot)`
+              : pct(ratePct)
+            : pct(ratePct),
+        }),
+        formatMessage(t.dutyAssumptionS301, { value: pct(s301Pct) }),
+        formatMessage(t.dutyAssumptionAD, { value: pct(adPct) }),
+        formatMessage(t.dutyAssumptionSnapshot, { value: snapshot }),
+      ].filter(Boolean);
+      setResult({ revision: current, quotes, note: noteParts.join(" · ") });
+      setPhase("done");
+      setProgress(100);
+      setToast(t.dutyToastSaved);
+      window.setTimeout(() => {
+        if (revision.current === current) resultRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
+      }, 60);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "An unexpected error occurred.");
+      if (revision.current !== current) return;
+      const msg = err instanceof Error ? err.message : "";
+      const fix =
+        err instanceof FixError
+          ? err.fix
+          : /duty rate|rate/i.test(msg)
+            ? t.dutyErrorFixRate
+            : /freight|insurance/i.test(msg)
+              ? t.dutyErrorFixFreight
+              : /hts|code/i.test(msg)
+                ? t.dutyErrorFixCode
+                : /value|customs/i.test(msg)
+                  ? t.dutyErrorFixValue
+                  : t.dutyErrorGeneric;
+      setError({ message: err instanceof FixError ? "" : err instanceof Error ? err.message : t.dutyErrorGeneric, fix });
+      setPhase("idle");
+      setProgress(0);
     } finally {
       setBusy(false);
     }
-  }, [code, value, freight, quantity, insurance, processing, surchargeRate, compare, bValue, bQuantity, bFreight, bInsurance, bProcessing]);
+  }
 
-  // CSV export
-  const exportCsv = useCallback(async () => {
-    if (!quote) return;
-
-    // Server-side gate first: entitlement and the month's atomic allowance
-    // reservation. A refusal or a network failure keeps the estimate, the
-    // edits and the last result exactly as they are, and the visitor can
-    // press the same button again without re-running the estimate.
-    try {
-      const resp = await fetch("/api/export/csv", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ rows: quote.rows.length }),
-      });
-      if (!resp.ok) {
-        const body = await resp.json().catch(() => ({}));
-        const error =
-          body.error === "sign_in_required"
-            ? "CSV export needs a signed-in paid plan — the estimate itself stays free and this result is kept."
-            : body.error === "not_entitled" || body.error === "expired"
-            ? "This month's CSV allowance comes with a paid plan. The estimate above is unchanged; upgrade to export."
-            : body.error === "exceeded"
-            ? `This month's CSV allowance is used up (${body.limit} exports). The estimate above is unchanged.`
-            : body.error === "db_unavailable"
-            ? "The export counter is unavailable right now. Nothing was spent — try the download again in a moment."
-            : "The export was refused. The estimate above is unchanged — try again.";
-        setError(error);
-        return;
-      }
-    } catch {
-      setError("Could not reach the export service. Check your connection — the estimate above is kept, try again.");
-      return;
-    }
-
-    // The CSV is generated here in the browser from this quote's own rows,
-    // so the estimate never leaves the visitor's device. The server only
-    // counts the export against the paid plan's monthly allowance.
-    const headers = ["Supplier", "Quantity", "Customs Value", "Base Duty", "Section 301", "AD", "Processing Fee", "Freight", "Insurance", "Total", "Per Unit"];
-    const lines = [headers.join(",")];
-    for (const row of quote.rows) {
-      lines.push([
-        row.supplier,
-        row.quantity,
-        row.customsValue.toFixed(2),
-        row.duty.toFixed(2),
-        row.section301.toFixed(2),
-        row.ad.toFixed(2),
-        row.mpf.toFixed(2),
-        row.freight.toFixed(2),
-        row.insurance.toFixed(2),
-        row.total.toFixed(2),
-        row.perUnit.toFixed(2),
-      ].join(","));
-    }
-
-    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `duty-estimate-${quote.code}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }, [quote]);
-
-  const state = busy ? "working" : error ? "error" : quote ? "success" : "idle";
+  const state = busy ? "working" : error ? "error" : result ? "success" : "idle";
 
   return (
-    <div
-      className="duty-frame"
-      data-capability="duty-estimate"
-      data-operation="estimate"
-      data-jtbd-action="estimate"
-      data-state={state}
-    >
+    <>
+      <div className="duty-frame" data-capability="duty-estimate" data-operation="estimate" data-state={state}
+        onChangeCapture={clearResult}>
       <ToolFrame
         id="duty-tool"
-        label="Tariff Calculator"
+        label={t.dutyFormLabel}
         state={state}
-        error={error ? "duty_error" : undefined}
+        error={error ? "duty_invalid_input" : undefined}
         result={
-          quote ? (
+          result ? (
             <div ref={resultRef} data-testid="duty-result" data-tool-output="duty-estimate">
-              <p className="tt-result-lead">
-                {quote.description}
-              </p>
-
-              {/* A/B comparison grid */}
-              <div className="duty-compare-grid">
-                {quote.rows.map((row) => (
-                  <div key={row.supplier} className="duty-compare-col">
-                    <h3 className="duty-col-title">Supplier {row.supplier}</h3>
-                    <table className="ss-table duty-line-items">
+              <p className="tt-result-lead">{t.dutyResultLead}</p>
+              <div className="tt-quotes" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,22rem),1fr))", gap: "1.5rem" }}>
+                {result.quotes.map((q, i) => (
+                  <section key={i} style={{ minWidth: 0, overflowWrap: "anywhere" }}>
+                    {result.quotes.length > 1 && <h3>{i ? t.dutySupplierB : t.dutySupplierA}</h3>}
+                    <p className="tt-result-total" data-testid={i ? "duty-total-b" : "duty-total"} style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "baseline" }}>
+                      <span className="tt-result-total-label">{t.dutyLandedTotal}</span>
+                      <strong className="tt-result-total-value" style={{ fontSize: "clamp(1.125rem, 5cqi, 1.5rem)" }}>{money(q.landedTotal)}</strong>
+                    </p>
+                    <table className="ss-data" style={{ tableLayout: "auto", width: "100%", fontSize: "clamp(0.875rem, 4cqi, 1rem)" }}>
+                      <caption>{t.dutyRowsLabel}</caption>
                       <tbody>
-                        <tr><th scope="row">Customs value</th><td className="duty-amount">{row.customsValue.toFixed(2)}</td></tr>
-                        <tr><th scope="row">Base duty ({(row.dutyRate * 100).toFixed(1)}%)</th><td className="duty-amount">{row.duty.toFixed(2)}</td></tr>
-                        <tr><th scope="row">Section 301</th><td className="duty-amount">{row.section301.toFixed(2)}</td></tr>
-                        <tr><th scope="row">AD</th><td className="duty-amount">{row.ad.toFixed(2)}</td></tr>
-                        <tr><th scope="row">Processing fee</th><td className="duty-amount">{row.mpf.toFixed(2)}</td></tr>
-                        <tr><th scope="row">HMF</th><td className="duty-amount">{row.hmf.toFixed(2)}</td></tr>
-                        <tr><th scope="row">Freight</th><td className="duty-amount">{row.freight.toFixed(2)}</td></tr>
-                        <tr><th scope="row">Insurance</th><td className="duty-amount">{row.insurance.toFixed(2)}</td></tr>
-                        <tr className="duty-total-row"><th scope="row">Total</th><td className="duty-amount duty-total">{row.total.toFixed(2)}</td></tr>
-                        <tr><th scope="row">Per unit (×{row.quantity})</th><td className="duty-amount">{row.perUnit.toFixed(2)}</td></tr>
+                        {q.rows.map((row) => (
+                          <tr key={row.label} className={row.label === t.dutyRowLanded ? "tt-row-total" : undefined}>
+                            <th scope="row" style={{ paddingInline: "0.15rem", textAlign: "left" }}>{row.label}</th>
+                            <td style={{ paddingInline: "0.15rem", width: "43%", textAlign: "right", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>{money(row.value)}</td>
+                          </tr>
+                        ))}
                       </tbody>
+                      <tfoot>
+                        <tr>
+                          <th scope="row" style={{ paddingInline: "0.15rem", textAlign: "left" }}>{t.dutyPerUnit} (×{q.units})</th>
+                          <td data-unit-price style={{ paddingInline: "0.15rem", textAlign: "right", whiteSpace: "nowrap" }}>{money(q.perUnit)}</td>
+                        </tr>
+                      </tfoot>
                     </table>
-                  </div>
+                  </section>
                 ))}
               </div>
-
-              <p className="ss-smallprint">
-                Snapshot {quote.snapshot.version} · observed {quote.snapshot.observedAt}.
-              </p>
-
-              <div className="duty-actions">
-                <button type="button" className="ss-button-secondary" onClick={() => void exportCsv()}>
-                  Export CSV
-                </button>
-              </div>
+              <p className="tt-result-note">{result.note}</p>
+              <p className="tt-result-lead">{t.dutyAssumptions}</p>
+              <CsvExport key={result.revision} t={t} quotes={result.quotes} />
             </div>
           ) : null
         }
       >
-        <form
-          onSubmit={(e) => { e.preventDefault(); void estimate(); }}
-          className="duty-form"
+        <Fields columns={3}>
+          <Field label={t.dutyFieldOrigin} htmlFor="duty-origin">
+            <input
+              id="duty-origin"
+              type="text"
+              name="origin" required
+              autoComplete="off"
+              list="duty-countries"
+              placeholder={t.dutyPlaceholderOrigin}
+              value={origin}
+              onChange={(e) => setOrigin(e.target.value)}
+            />
+            <datalist id="duty-countries">
+              {["China", "Vietnam", "Mexico", "Germany", "Japan", "Canada", "India", "Taiwan", "South Korea", "Italy"].map((c) => (
+                <option key={c} value={c} />
+              ))}
+            </datalist>
+          </Field>
+          <Field label={t.dutyFieldCode} htmlFor="duty-code">
+              <input
+                id="duty-code"
+              type="text"
+              name="code" required
+              inputMode="decimal"
+              autoComplete="off"
+              placeholder={t.dutyPlaceholderCode}
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+            />
+            <a className="ss-field-hint" href="/hts/">{t.dutyLookup}</a>
+          </Field>
+          <Field label={t.dutyFieldValue} htmlFor="duty-customs">
+            <input id="duty-customs"
+              type="text"
+              name="value" required
+              inputMode="decimal"
+              autoComplete="off"
+              placeholder={t.dutyPlaceholderValue}
+              value={value}
+              onChange={(e) => setValue(e.target.value)}
+            />
+            <span className="ss-field-hint">{t.dutyHint}</span>
+          </Field>
+          <Field label={t.dutyFieldDate} htmlFor="duty-date">
+            <input id="duty-date" type="date" name="date" value={date} onChange={(e) => setDate(e.target.value)} />
+          </Field>
+          <Field label={t.dutyFreight} htmlFor="duty-freight">
+            <input id="duty-freight"
+              type="text"
+              name="freight"
+              inputMode="decimal"
+              autoComplete="off"
+              placeholder={t.dutyPlaceholderFreight}
+              value={freight}
+              onChange={(e) => setFreight(e.target.value)}
+            />
+          </Field>
+          <Field label={t.dutyQuantity} htmlFor="duty-quantity">
+            <input id="duty-quantity" type="text" name="quantity" required inputMode="numeric" value={quantity} onChange={e => setQuantity(e.target.value)} />
+          </Field>
+        </Fields>
+
+        <details className="tt-more" open={open} onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}>
+          <summary>{t.dutyMore}</summary>
+          {open && <Fields columns={2}>
+            <Field label={t.dutyInsurance} htmlFor="duty-insurance">
+              <input id="duty-insurance" name="insurance" type="text" inputMode="decimal" value={insurance} onChange={e => setInsurance(e.target.value)} />
+            </Field>
+            <Field label={t.dutyFieldDutyRate} htmlFor="duty-duty">
+              <input id="duty-duty" name="duty" type="text" inputMode="decimal" placeholder={t.dutyPlaceholderDutyRate} value={dutyRate} onChange={(e) => setDutyRate(e.target.value)} />
+            </Field>
+            <Field label={t.dutyFieldS301} htmlFor="duty-s301">
+              <input id="duty-s301" name="s301" type="text" inputMode="decimal" placeholder={t.dutyPlaceholderS301} value={s301} onChange={(e) => setS301(e.target.value)} />
+            </Field>
+            <Field label={t.dutyFieldAD} htmlFor="duty-ad">
+              <input id="duty-ad" name="ad" type="text" inputMode="decimal" placeholder={t.dutyPlaceholderAD} value={ad} onChange={(e) => setAd(e.target.value)} />
+            </Field>
+            <Field label={t.dutyFieldMPF} htmlFor="duty-mpf">
+              <input id="duty-mpf" name="mpf" type="text" inputMode="decimal" placeholder={t.dutyPlaceholderMPF} value={mpf} onChange={(e) => setMpf(e.target.value)} />
+            </Field>
+          </Fields>}
+        </details>
+
+        <label className="tt-compare"><input type="checkbox" name="compare" checked={compare} onChange={e => setCompare(e.target.checked)} /> {t.dutyCompare}</label>
+        {compare && <fieldset style={{ minWidth: 0 }}>
+          <legend>{t.dutySupplierB}</legend>
+          <p>{t.dutyShared}</p>
+          <Fields columns={2}>
+            <Field label={t.dutyFieldValue} htmlFor="duty-customs-b"><input id="duty-customs-b" name="value-b" required inputMode="decimal" value={otherValue} onChange={e => setOtherValue(e.target.value)} /></Field>
+            <Field label={t.dutyFreight} htmlFor="duty-freight-b"><input id="duty-freight-b" name="freight-b" inputMode="decimal" value={otherFreight} onChange={e => setOtherFreight(e.target.value)} /></Field>
+            <Field label={t.dutyQuantity} htmlFor="duty-quantity-b"><input id="duty-quantity-b" name="quantity-b" required inputMode="numeric" value={otherQuantity} onChange={e => setOtherQuantity(e.target.value)} /></Field>
+            <Field label={t.dutyInsurance} htmlFor="duty-insurance-b"><input id="duty-insurance-b" name="insurance-b" inputMode="decimal" value={otherInsurance} onChange={e => setOtherInsurance(e.target.value)} /></Field>
+            <Field label={t.dutyFieldMPF} htmlFor="duty-mpf-b"><input id="duty-mpf-b" name="mpf-b" inputMode="decimal" placeholder={t.dutyPlaceholderMPF} value={otherMpf} onChange={e => setOtherMpf(e.target.value)} /></Field>
+          </Fields>
+        </fieldset>}
+        {error && (
+          <p className="tt-error" role="alert">
+            <strong>{t.dutyErrorTitle}</strong> {error.message} {error.fix}
+          </p>
+        )}
+        {phase === "working" && (
+          <div className="ss-progress" role="progressbar" aria-label={t.dutyWorking} aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+            <div className="ss-progress-track"><div className="ss-progress-fill" style={{ width: `${progress}%` }} /></div>
+            <span className="ss-progress-label">{t.dutyWorking}</span>
+          </div>
+        )}
+        <div className="tt-buttons">
+        <PrimaryAction
+          type="button"
+          data-jtbd-action="estimate"
+          hint={ready ? undefined : t.dutyMissing}
+          onClick={estimate}
+          disabled={busy}
+          aria-busy={busy || undefined}
         >
-          <div className="duty-form-fields">
-            <Fields>
-              <Field htmlFor="duty-code" label="HTS code">
-                <input
-                  id="duty-code"
-                  name="code"
-                  type="text"
-                  required
-                  autoComplete="off"
-                  placeholder="8471300100"
-                  value={code}
-                  onChange={(e) => { setCode(e.target.value); clearResult(); }}
-                />
-              </Field>
-              <Field htmlFor="duty-origin" label="Country of origin">
-                <input
-                  id="duty-origin"
-                  name="origin"
-                  type="text"
-                  required
-                  autoComplete="off"
-                  placeholder="JP"
-                  value={origin}
-                  onChange={(e) => { setOrigin(e.target.value); clearResult(); }}
-                />
-              </Field>
-              <Field htmlFor="duty-value" label="Customs value (USD)">
-                <input
-                  id="duty-value"
-                  name="value"
-                  type="text"
-                  inputMode="decimal"
-                  required
-                  autoComplete="off"
-                  placeholder="10000"
-                  value={value}
-                  onChange={(e) => { setValue(e.target.value); clearResult(); }}
-                />
-              </Field>
-              <Field htmlFor="duty-date" label="Entry date">
-                <input
-                  id="duty-date"
-                  name="date"
-                  type="date"
-                  required
-                  value={date}
-                  onChange={(e) => { setDate(e.target.value); clearResult(); }}
-                />
-              </Field>
-              <Field htmlFor="duty-freight" label="Freight (USD)">
-                <input
-                  id="duty-freight"
-                  name="freight"
-                  type="text"
-                  inputMode="decimal"
-                  autoComplete="off"
-                  placeholder="250"
-                  value={freight}
-                  onChange={(e) => { setFreight(e.target.value); clearResult(); }}
-                />
-              </Field>
-              <Field htmlFor="duty-quantity" label="Quantity">
-                <input
-                  id="duty-quantity"
-                  name="quantity"
-                  type="text"
-                  inputMode="numeric"
-                  required
-                  autoComplete="off"
-                  placeholder="1"
-                  value={quantity}
-                  onChange={(e) => { setQuantity(e.target.value); clearResult(); }}
-                />
-              </Field>
-            </Fields>
-          </div>
-
-          <div className="duty-form-actions">
-            <button type="button" className="ss-button-secondary" onClick={trySample}>
-              Try a sample
-            </button>
-            <PrimaryAction data-jtbd-action="estimate" disabled={busy} type="submit">
-              {busy ? "Working…" : t.dutyCalculate}
-            </PrimaryAction>
-          </div>
-
-          {/* More options */}
-          <details className="duty-more" open={showMore} onToggle={(e) => setShowMore((e.target as HTMLDetailsElement).open)}>
-            <summary>More options</summary>
-            <Fields>
-              <Field htmlFor="duty-insurance" label="Insurance (USD)">
-                <input
-                  id="duty-insurance"
-                  name="insurance"
-                  type="text"
-                  inputMode="decimal"
-                  autoComplete="off"
-                  placeholder="0"
-                  value={insurance}
-                  onChange={(e) => { setInsurance(e.target.value); clearResult(); }}
-                />
-              </Field>
-              <Field htmlFor="duty-processing" label="Processing fee (USD)">
-                <input
-                  id="duty-processing"
-                  name="processing"
-                  type="text"
-                  inputMode="decimal"
-                  autoComplete="off"
-                  placeholder="0"
-                  value={processing}
-                  onChange={(e) => { setProcessing(e.target.value); clearResult(); }}
-                />
-              </Field>
-              <Field htmlFor="duty-surcharge" label="Surcharge rate (%)">
-                <input
-                  id="duty-surcharge"
-                  name="surcharge"
-                  type="text"
-                  inputMode="decimal"
-                  autoComplete="off"
-                  placeholder="0"
-                  value={surchargeRate}
-                  onChange={(e) => { setSurchargeRate(e.target.value); clearResult(); }}
-                />
-              </Field>
-            </Fields>
-          </details>
-
-          {/* Compare supplier */}
-          <details className="duty-compare" open={compare} onToggle={(e) => setCompare((e.target as HTMLDetailsElement).open)}>
-            <summary>Compare a second supplier</summary>
-            <Fields>
-              <Field htmlFor="duty-b-value" label="Supplier B customs value (USD)">
-                <input
-                  id="duty-b-value"
-                  name="bValue"
-                  type="text"
-                  inputMode="decimal"
-                  required={compare}
-                  autoComplete="off"
-                  placeholder="4000"
-                  value={bValue}
-                  onChange={(e) => { setBValue(e.target.value); clearResult(); }}
-                />
-              </Field>
-              <Field htmlFor="duty-b-quantity" label="Supplier B quantity">
-                <input
-                  id="duty-b-quantity"
-                  name="bQuantity"
-                  type="text"
-                  inputMode="numeric"
-                  required={compare}
-                  autoComplete="off"
-                  placeholder="2"
-                  value={bQuantity}
-                  onChange={(e) => { setBQuantity(e.target.value); clearResult(); }}
-                />
-              </Field>
-              <Field htmlFor="duty-b-freight" label="Supplier B freight (USD)">
-                <input
-                  id="duty-b-freight"
-                  name="bFreight"
-                  type="text"
-                  inputMode="decimal"
-                  autoComplete="off"
-                  placeholder="0"
-                  value={bFreight}
-                  onChange={(e) => { setBFreight(e.target.value); clearResult(); }}
-                />
-              </Field>
-              <Field htmlFor="duty-b-insurance" label="Supplier B insurance (USD)">
-                <input
-                  id="duty-b-insurance"
-                  name="bInsurance"
-                  type="text"
-                  inputMode="decimal"
-                  autoComplete="off"
-                  placeholder="0"
-                  value={bInsurance}
-                  onChange={(e) => { setBInsurance(e.target.value); clearResult(); }}
-                />
-              </Field>
-              <Field htmlFor="duty-b-processing" label="Supplier B processing fee (USD)">
-                <input
-                  id="duty-b-processing"
-                  name="bProcessing"
-                  type="text"
-                  inputMode="decimal"
-                  autoComplete="off"
-                  placeholder="0"
-                  value={bProcessing}
-                  onChange={(e) => { setBProcessing(e.target.value); clearResult(); }}
-                />
-              </Field>
-            </Fields>
-          </details>
-        </form>
+          {busy ? t.dutyCalculating : t.dutyCalculate}
+        </PrimaryAction>
+        <button className="tt-secondary" type="button" onClick={trySample} disabled={busy}>{t.dutyTry}</button>
+        </div>
       </ToolFrame>
+      <div role="status" className="ss-toast" data-state={toast ? "visible" : "hidden"} aria-hidden={!toast}>
+        {toast}
+      </div>
+      </div>
+    </>
+  );
+}
+
+class FixError extends Error {
+  fix: string;
+  constructor(fix: string) {
+    super(fix);
+    this.fix = fix;
+  }
+}
+
+/** A percent typed into More options ("7.5", "7.5%"), or undefined when empty. */
+function manualPct(text: string): number | undefined {
+  if (!text.trim()) return undefined;
+  if (!/^\d+(?:\.\d+)?\s*%?$/.test(text.trim())) return undefined;
+  const n = Number(text.trim().replace(/%$/, ""));
+  return Number.isFinite(n) ? n : undefined;
+}
+
+
+// Serialize the same ordered money rows the visitor can inspect.
+function dutyCsv(quotes: readonly Estimate[]): string {
+  const lines = ["supplier,quantity,customs_usd,duty_usd,section301_usd,antidumping_usd,processing_usd,freight_usd,landed_usd,unit_usd"];
+  if (!quotes.length || quotes.length > 2) throw Error("Missing comparison");
+  for (const [i, q] of quotes.entries()) {
+    const cents = q.rows.map(row => Math.round(row.value * 100));
+    const units = q.units;
+    if (cents.length !== 7 || !cents.every(x => Number.isSafeInteger(x) && x >= 0) ||
+        !Number.isSafeInteger(units) || units <= 0 ||
+        cents.slice(0,-1).reduce((a,b)=>a+b,0) !== cents[6] ||
+        Math.round(q.landedTotal * 100) !== cents[6] ||
+        Math.round(q.perUnit * 100) !== Math.round(cents[6] / units)) throw Error("Inconsistent estimate");
+    lines.push([i ? "B" : "A", units, ...q.rows.map(row => row.value.toFixed(2)), q.perUnit.toFixed(2)].join(","));
+  }
+  return lines.join("\r\n") + "\r\n";
+}
+function CsvExport({ quotes, t }: { quotes: Estimate[]; t: UiStrings }) {
+  const [pending, setPending] = useState(false);
+  const [message, setMessage] = useState(t.dutyExportHint);
+  const [ready, setReady] = useState(false);
+  const [retry, setRetry] = useState(false);
+  const requestId = useRef<string | null>(null);
+  const exportButton = useRef<HTMLButtonElement>(null);
+  const locked = useRef(false);
+  const authorized = useRef(false);
+
+  async function download() {
+    const initialButton = exportButton.current;
+    if (locked.current || !initialButton) return;
+    locked.current = true;
+    setPending(true);
+    setMessage(t.dutyExportPending);
+    const stillCurrent = () => initialButton.isConnected && exportButton.current === initialButton;
+    try {
+      if (!authorized.current) {
+        requestId.current ??= crypto.randomUUID();
+        const response = await fetch("/api/export/csv", {
+          method: "POST",
+          credentials: "same-origin",
+          redirect: "error",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ requestId: requestId.current }),
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!stillCurrent()) return;
+        if (response.status === 401 || response.status === 403 || response.status === 429) {
+          const reason = await response.json().catch(() => null);
+          if (!stillCurrent()) return;
+          setMessage(response.status === 401 ? t.dutyExportSignIn
+            : response.status === 429 || reason?.error === "exceeded" ? t.dutyExportLimit : t.dutyExportPlan);
+          setRetry(false);
+          return;
+        }
+        const body = await response.json();
+        if (!stillCurrent()) return;
+        if (!response.ok || body?.ok !== true) throw new Error("export_unconfirmed");
+        authorized.current = true;
+        setReady(true);
+        setRetry(false);
+      }
+      const url = URL.createObjectURL(new Blob([dutyCsv(quotes)], { type: "text/csv;charset=utf-8" }));
+      try {
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "duty-estimate.csv";
+        document.body.append(link);
+        try { link.click(); } finally { link.remove(); }
+        setMessage(t.dutyExportDone);
+      } finally {
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    } catch {
+      if (!stillCurrent()) return;
+      setRetry(!authorized.current);
+      setMessage(authorized.current ? t.dutyExportFailed : t.dutyExportUnknown);
+    } finally {
+      locked.current = false;
+      if (stillCurrent()) setPending(false);
+    }
+  }
+
+  return (
+    <div className="tt-export">
+      <button type="button" ref={exportButton} className="tt-secondary" disabled={pending}
+        onClick={() => void download()} aria-busy={pending} aria-describedby="duty-export-status">
+        {pending ? t.dutyExportPending : ready ? t.dutyExportReady : retry ? t.dutyExportRetry : t.dutyExport}
+      </button>
+      <p role="status" className="ss-field-hint" id="duty-export-status">{message}</p>
     </div>
   );
 }

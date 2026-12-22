@@ -1656,6 +1656,7 @@
     }
   ],
   "footerNote": "Estimates are informational and are not legal or customs advice. Rates come from versioned snapshots of the official USITC Harmonized Tariff Schedule; confirm duty with US Customs and Border Protection before entry. Tariff Calculator is independent of the USITC and CBP.",
+  "contactEmail": "hello@tariff-calculator.net",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1663,6 +1664,7 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-0WYS21GYCD",
     "clarity": "zwjkkf3zxg",
