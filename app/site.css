@@ -32,7 +32,16 @@ body {
 }
 
 a { color: var(--brand); }
-a:hover { color: var(--brand-deep); }
+a:hover {
+  color: var(--brand-deep);
+}
+
+/* Type utilities the kit names (frame-theme.css --text-*), used from content data Tailwind cannot scan. */
+.text-display {
+  font-size: var(--text-display);
+  line-height: 1.15;
+}
+
 
 code, kbd, samp, .tt {
   font-family: var(--mono);

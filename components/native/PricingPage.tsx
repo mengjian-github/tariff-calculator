@@ -20,7 +20,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
       <SiteHeader t={t} />
       <main id="main" className="page-pricing">
         <header className="page-legal-head">
-          <h1>{content.h1}</h1>
+          <h1 className={(content as { titleClass?: string }).titleClass}>{content.h1}</h1>
           {content.heroText ? <p className="page-lede">{inline(content.heroText)}</p> : null}
         </header>
 

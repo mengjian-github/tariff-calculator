@@ -14,7 +14,7 @@ import "@/app/site.css";
  */
 export default function HtsPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
-  const rest = content.sections.filter((s) => s.id !== "tool" && s.id !== "hts-codes-directory");
+  const rest = content.sections.filter((s) => s.id !== "tool");
   const primaryCta = content.ctas?.find((c) => c.primary);
 
   return (

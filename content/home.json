@@ -5,7 +5,7 @@
   "heroText": "Enter your US HTS code, entry date, customs value, freight and insurance, and this free tariff calculator itemizes each duty rate and fee on its own line, shows the per-unit landed cost, and compares two suppliers side by side. It runs entirely in your browser, so nothing you type is uploaded or stored, and every rate it applies comes from a versioned official tariff snapshot you can check.",
   "ctas": [
     {
-      "label": "Calculate my duty",
+      "label": "Estimate landed cost",
       "href": "/",
       "primary": true
     },
@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Calculate duty and landed cost",
-      "body": "Give the entry date, the 10-digit HTS code, the customs value, the freight and insurance you paid, and the quantity you are buying. The estimate arrives as one line per rate, so the duty layer, the merchandise processing fee and the harbor maintenance fee stay separate from each other.",
+      "body": "Give the entry date, the 10-digit HTS code, the customs value, the freight and insurance you paid, and the quantity you are buying. The estimate arrives as one line per rate, so the duty layer, the merchandise processing fee and the harbor maintenance fee stay separate from each other. Use is free with no account; [the plans](/pricing/) for saved work, CSV exports and batches are listed on the pricing page, and the [HTS lookup](/hts/) finds a code when you do not have one.",
       "items": [
         {
           "title": "Per-unit landed cost",
@@ -33,70 +33,7 @@
           "title": "No account needed",
           "body": "The calculation runs in your browser with no sign-up, and nothing you type leaves your device."
         }
-      ],
-      "table": {
-        "caption": "What each input changes in the estimate",
-        "columns": [
-          "Input",
-          "What it determines"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Entry date",
-              "Which tariff snapshot version and revision the rates come from"
-            ],
-            "status": "working",
-            "recordKey": "input-entry-date",
-            "evidenceRefs": [
-              "ev_301"
-            ],
-            "observedAt": "2026-12-21",
-            "sourceUrl": "https://hts.usitc.gov/"
-          },
-          {
-            "cells": [
-              "US HTS code",
-              "The duty rate line, including any special or column 2 rate shown for that code"
-            ],
-            "status": "working",
-            "recordKey": "input-hts-code",
-            "evidenceRefs": [
-              "ev_301"
-            ],
-            "observedAt": "2026-12-21",
-            "sourceUrl": "https://hts.usitc.gov/"
-          },
-          {
-            "cells": [
-              "Customs value",
-              "The base the ad valorem duty and the entry fees are charged on"
-            ],
-            "status": "working",
-            "recordKey": "input-customs-value",
-            "observedAt": "2026-12-21"
-          },
-          {
-            "cells": [
-              "Freight and insurance",
-              "The landed cost line, kept separate from the duty calculation"
-            ],
-            "status": "working",
-            "recordKey": "input-freight-insurance",
-            "observedAt": "2026-12-21"
-          },
-          {
-            "cells": [
-              "Quantity",
-              "The per-unit landed cost and the two-supplier comparison"
-            ],
-            "status": "working",
-            "recordKey": "input-quantity",
-            "observedAt": "2026-12-21"
-          }
-        ],
-        "lastCheckedAt": "2026-12-21"
-      }
+      ]
     },
     {
       "id": "how-it-works",
@@ -131,10 +68,6 @@
           "body": "If a trade agreement, exclusion or trade measure could change your rate and the snapshot does not confirm it for your entry, the line is marked incomplete rather than calculated at zero."
         },
         {
-          "title": "Manual rates carry your assumption",
-          "body": "You can type a rate you obtained elsewhere; the result then shows it as your own assumption, not an official figure."
-        },
-        {
           "title": "An estimate, not a ruling",
           "body": "The output is a planning estimate for your order. Classification and duty liability are decided by US Customs and Border Protection on your entry, and nothing here is legal advice."
         }
@@ -157,10 +90,6 @@
     {
       "question": "What if my HTS code is wrong",
       "answer": "A wrong code changes the duty rate entirely. If you do not know your 10-digit code, the HTS lookup page searches the official schedule and shows the current rate for each match."
-    },
-    {
-      "question": "What does the merchandise processing fee add",
-      "answer": "It is charged at 0.3464% of the customs value on formal entries, subject to a per-entry minimum and maximum that adjust each October. The calculator shows it as its own line."
     },
     {
       "question": "Does this replace a customs broker",

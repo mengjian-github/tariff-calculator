@@ -107,21 +107,21 @@
         },
         {
           "title": "Notes travel with the code",
-          "body": "Some codes carry legal notes or conditions. When the snapshot records one for your entry, the estimate shows it instead of assuming it away. If a rate here and the [official schedule](https://hts.usitc.gov/) ever disagree, the official schedule governs."
+          "body": "Some codes carry legal notes or conditions. When the snapshot records one for your entry, the estimate shows it instead of assuming it away. If a rate here and the [official schedule](https://hts.usitc.gov/) ever disagree, the official schedule governs. For the paperwork that surrounds a code — entries, brokers, and the duty owed — CBP's [basic importing and exporting guide](https://www.cbp.gov/trade/basic-import-export) is the reference, and where the classification itself is in doubt, CBP's [ruling search (CROSS)](https://rulings.cbp.gov/) shows how the agency decided comparable cases."
         }
       ]
     },
     {
       "id": "hts-codes-directory",
       "title": "HTS Lookup",
-      "body": "",
+      "body": "An hts lookup is only half the job: classification answers what the code is, while screening, licensing and audit tools answer what else the shipment must clear. This hts lookup page sits in a wider field, so the table below lists the trade-compliance services importers also use, with what they cost as of December 2026.",
       "table": {
         "columns": [
           "Name",
-          "best-for",
-          "free-plan",
-          "starting-price-as-of-december-2026",
-          "standout-feature"
+          "Best for",
+          "Free plan",
+          "Starting price (December 2026)",
+          "Standout feature"
         ],
         "rows": [
           {

@@ -2,6 +2,7 @@
   "title": "Pricing — Tariff Calculator",
   "description": "Pro and Business plans for saved calculations, CSV exports and batch estimates. The duty and landed cost tool on the home page is free.",
   "h1": "Tariff Calculator pricing",
+  "titleClass": "text-display",
   "heroText": "Tariff Calculator is [free to use without an account](/). The plans below are for people who quote landed costs regularly and want their work saved, exported and run in batches.",
   "ctas": [],
   "sections": [
