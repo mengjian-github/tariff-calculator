@@ -10,11 +10,11 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
-// The owner's analytics tags (GA4, Clarity, GTM, Cloudflare beacon,
-// Plausible) load once, from the production build only, inside <body> — the
-// one component every route's markup goes through. components/site/Analytics
-// renders nothing and appends each configured tag to <head>.
-import { Analytics } from "./site/Analytics";
+// Every route's page component lives in components/native/registry.ts, so
+// the body below renders exactly once: the skip link, the preview notice,
+// sign-in, checkout, analytics and ads are the site's own code, stamped
+// from that one place (owner 2026-11-20).
+import { NativeBody } from "./site/NativeBody";
 
 // One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
 // A late import can fail during export. Capture edits before handlers clear
@@ -432,8 +432,10 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
       <body data-composition="native-authored">
         {/* Nothing is stamped around the page: the skip link, the preview
             notice, sign-in, checkout, analytics and ads are the site's own
-            code (owner 2026-11-20); QA measures each outcome. */}
-        <Analytics />
+            code (owner 2026-11-20); QA measures each outcome. NativeBody is
+            the single place that stamps them — exactly one <Analytics/> in
+            the markup. */}
+        <NativeBody />
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
       </body>
     </html>
