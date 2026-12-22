@@ -11,6 +11,7 @@ import "./tariff-tools.css";
 import { useEffect, useRef, useState } from "react";
 import { runCapability } from "@/lib/capabilities";
 import { data as htsData } from "@/lib/datasets/hts-rates";
+import { track } from "@/lib/shipsite-events";
 import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
 import { Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
 
@@ -65,6 +66,16 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
   const [phase, setPhase] = useState<"idle" | "working" | "done">("idle");
   const [progress, setProgress] = useState(0);
   const resultRef = useRef<HTMLDivElement>(null);
+
+  // Conversion step 1 (measurement): each real calculation attempt reports one
+  // usage event. The key is the submitted inputs, so pressing "Estimate" twice
+  // on the same inputs does not double-count, while a genuinely new
+  // calculation does. The completion event below is keyed to the same attempt,
+  // so it fires reliably even when the working state is too brief for a DOM
+  // MutationObserver to see a transition.
+  const usageKey = () =>
+    [origin, code, value, quantity, date, freight, insurance, otherInsurance, dutyRate, s301, ad, mpf, compare, otherValue, otherQuantity, otherFreight, otherMpf].join(":");
+  const lastAttemptRef = useRef<string | null>(null);
 
   // Edits supersede any calculation or export awaiting a reply.
   const revision = useRef(0);
@@ -140,6 +151,13 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
     setResult(null);
     setToast(null);
     setPhase("working");
+    const attempt = usageKey();
+    const firstTry = lastAttemptRef.current !== attempt;
+    if (firstTry) lastAttemptRef.current = attempt;
+    // Conversion step 1 (orq_r1x7fa4aq7): one usage event per real calculation
+    // attempt, reported explicitly here rather than through a DOM observer,
+    // so a too-brief "working" state is still measured.
+    if (firstTry) track("task_start", { tool: "duty-estimate" });
     try {
       const record = findRecord(code);
       if (!record) throw new FixError(t.dutyErrorFixCode);
@@ -220,6 +238,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
       setPhase("done");
       setProgress(100);
       setToast(t.dutyToastSaved);
+      if (firstTry) track("task_complete", { tool: "duty-estimate" });
       window.setTimeout(() => {
         if (revision.current === current) resultRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
       }, 60);
@@ -241,6 +260,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
       setError({ message: err instanceof FixError ? "" : err instanceof Error ? err.message : t.dutyErrorGeneric, fix });
       setPhase("idle");
       setProgress(0);
+      if (firstTry) track("task_error", { tool: "duty-estimate" });
     } finally {
       setBusy(false);
     }

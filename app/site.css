@@ -309,3 +309,27 @@ code, kbd, samp, .tt {
   .duty-total { font-size: 32px; }
   .duty-total-row { justify-content: flex-start; }
 }
+
+/* Pricing page: verifiable sample — a reproducible example from the real duty
+   tool and a plain-text CSV a visitor can paste into a spreadsheet. */
+.ss-csv-figure {
+  margin: 24px 0 0;
+}
+.ss-csv-figure figcaption {
+  font-size: 0.875rem;
+  color: var(--ss-muted, #475569);
+  margin-bottom: 8px;
+}
+.ss-csv-block {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.ss-csv-note {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  max-width: 80ch;
+}

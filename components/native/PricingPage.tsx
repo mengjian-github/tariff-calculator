@@ -12,6 +12,7 @@ import "@/app/site.css";
  */
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
+  const sample = content.sections.find((s) => s.id === "sample");
   const compare = content.sections.find((s) => s.id === "compare");
   const trust = content.sections.find((s) => s.id === "trust");
 
@@ -29,6 +30,45 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
           <p>{inline(content.sections.find((s) => s.id === "plans")?.body ?? "")}</p>
           <PricingTiers t={t} />
         </section>
+
+        {sample ? (
+          <section className="ss-section" id={sample.id}>
+            <h2>{sample.title}</h2>
+            {sample.body ? <p>{inline(sample.body)}</p> : null}
+            {sample.table ? (
+              <figure className="ss-table-figure">
+                <div className="ss-scroll">
+                  <table className="ss-table">
+                    <caption>{sample.table.caption}</caption>
+                    <thead>
+                      <tr>
+                        {sample.table.columns.map((column, index) => (
+                          <th key={index} scope="col">{column}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sample.table.rows.map((row, index) => (
+                        <tr key={index}>
+                          {row.cells.map((cell, cellIndex) => (
+                            <td key={cellIndex}>{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </figure>
+            ) : null}
+            <figure className="ss-csv-figure">
+              <figcaption>{(sample as { csvLabel?: string }).csvLabel}</figcaption>
+              <pre className="ss-csv-block">
+                <code>{(sample as { csv?: string }).csv}</code>
+              </pre>
+              <p className="ss-csv-note">{(sample as { csvNote?: string }).csvNote}</p>
+            </figure>
+          </section>
+        ) : null}
 
         {compare ? (
           <section className="ss-section" id={compare.id}>
