@@ -321,21 +321,33 @@ async function contactSubmit(request, env) {
   } catch {
     return json({ error: "invalid_body" }, 400);
   }
-  const topic = String(body.topic ?? "general").slice(0, 100);
   const email = String(body.email ?? "").trim();
   const message = String(body.message ?? "").trim();
+  const name = String(body.name ?? "").trim();
+  const path = String(body.path ?? "").slice(0, 300);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "invalid_email" }, 400);
   if (!message || message.length > 5000) return json({ error: "invalid_message" }, 400);
   const d = await db(env);
-  // Rate limit: at most 5 messages per address per hour.
+  // Rate limit: at most 5 messages per address per hour. The table stores the
+  // message in `payload` JSON (owner-accounts.md), so the address is matched
+  // inside it.
   const { results: recent } = await d
-    .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE email = ? AND created_at > ?")
-    .bind(email, Date.now() - 3600000)
+    .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE created_at > ? AND json_extract(payload, '$.email') = ?")
+    .bind(new Date(Date.now() - 3600000).toISOString(), email)
     .all();
   if ((recent?.[0]?.n ?? 0) >= 5) return json({ error: "rate_limited" }, 429);
+  // The Studio inbox reads `payload` (a JSON object with name, email, message
+  // and the other fields the form carries) and `path` (the page it came from);
+  // id is "msg_" + 16 lowercase hex, created_at an ISO time.
+  const payload = { email, message };
+  if (name) payload.name = name;
+  if (path) payload.path = path;
+  const id = `msg_${[...crypto.getRandomValues(new Uint8Array(8))]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("")}`;
   await d
-    .prepare("INSERT INTO shipsite_contact_messages (id, topic, email, message, created_at) VALUES (?, ?, ?, ?, ?)")
-    .bind(crypto.randomUUID(), topic, email, message, Date.now())
+    .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+    .bind(id, path || null, JSON.stringify(payload), new Date().toISOString())
     .run();
   return json({ ok: true });
 }

@@ -72,11 +72,12 @@ function TierCard({ tier, t }: { tier: Tier; t: UiStrings }) {
       <p className="tier-then">{tier.struck ? tier.then : null}</p>
       <p className="tier-billed">{tier.billed}</p>
       <ul className="tier-points">
-        <li>100 saved calculations · 50 CSV exports /mo · 10 rows per batch</li>
+        <li>
+          {tier.product.startsWith("business")
+            ? "500 saved calculations · 200 CSV exports /mo · 50 rows per batch"
+            : "100 saved calculations · 50 CSV exports /mo · 10 rows per batch"}
+        </li>
         <li>Full HTS snapshot search and duty breakdowns</li>
-        {tier.product.startsWith("business") ? (
-          <li>500 saved calculations · 200 CSV exports /mo · 50 rows per batch</li>
-        ) : null}
       </ul>
       <p className="tier-cta tier-cta-soon">Plans open soon — nothing to buy today</p>
     </article>

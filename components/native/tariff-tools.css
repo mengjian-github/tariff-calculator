@@ -58,9 +58,12 @@
   .duty-frame .tt-buttons > *, .duty-frame .tt-export button {width:100%}
   .duty-frame fieldset {padding:.75rem}
 }
-.duty-frame .tt-buttons { align-items: stretch; }
-.duty-frame .tt-buttons .tt-secondary,
-.hts-frame .hts-search-row input { min-height: 52px; }
+.duty-frame .tt-buttons,
+.duty-form-actions { align-items: stretch; }
+.duty-form-actions > .ss-action,
+.duty-form-actions > .ss-action > button,
+.duty-form-actions > .tt-secondary,
+.duty-form-actions > button { flex: 1 1 auto; min-height: var(--ss-control); }
 @media (max-width: 760px) {
   .hts-frame .hts-search-row .ss-action { width: 100%; }
 }
