@@ -12,6 +12,11 @@
 //     one click away, then config.footerNote as the small print;
 //   - SiteHeader / SiteFooter mount the kit's SiteEvents through Header /
 //     Footer (Layout.tsx), so every page reports page_view.
+//   - SiteChrome mounts the owner's production measurement once: every page
+//     of this site renders this body wrapper. The owner's measurement mounts
+//     once in app/layout.tsx — the one component every document (PageRenderer
+//     routes and the pinned not-found shell) passes through — so this file
+//     only carries the import contract, no second mount.
 //
 // Words the chrome itself writes come from lib/ui-strings.ts via the page's
 // t prop — a client component never imports lib/site-config beyond resolving

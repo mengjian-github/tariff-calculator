@@ -5,12 +5,10 @@
 // that stamps what belongs to every page — it appears exactly once in the
 // markup, under that one page component, so nothing can be duplicated.
 //
-// The owner's analytics tags (GA4, Clarity, GTM, the Cloudflare Web
-// Analytics beacon, Plausible) load once, from the production build only:
-// components/site/Analytics returns null on the server and appends each
-// configured tag to <head> in the browser.
-import { Analytics } from "./Analytics";
-
+// The owner's production measurement does NOT mount here: app/layout.tsx is
+// the one component every document passes through (PageRenderer routes and
+// the pinned not-found shell alike), so <Analytics /> lives there — once,
+// production build only, returning null.
 export function NativeBody() {
-  return <Analytics />;
+  return null;
 }

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/lib/site-config";
+import RootLayout from "@/app/layout";
 import { recipeStyles } from "@/components/native/recipe-styles";
 import { staticAssetHref } from "@/lib/static-assets";
 import { Brand, Footer, Header, Section } from "@/components/Layout";
@@ -84,6 +85,11 @@ export default function NotFound() {
             (Beat Maker, 2026-11-18). The page's look is the site's; its
             geometry is the layout kit's (app/frame.css). */}
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
+        {/* app/layout.tsx renders the owner's analytics tags; this pinned
+            shell builds its own <head>/<body>, so the same layout that
+            every PageRenderer route mounts has to mount here too — one
+            <Analytics/>, production build only, never a second copy. */}
+        <RootLayout>{null}</RootLayout>
       </head>
       <body>
         {/* The 404 wears the site's chrome: the kit's header and footer with the site's brand, nav and footer
