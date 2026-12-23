@@ -238,10 +238,7 @@ code, kbd, samp, .tt {
 .tier-billed { color: var(--ink-muted); font-size: 13px; margin: 0; }
 .tier-points { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; font-size: 14px; }
 .tier-points li::before { content: "✓"; color: var(--ok); font-weight: 700; margin-right: 6px; }
-.tier-cta-soon {
-  margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line);
-  font-size: 14px; font-weight: 600; color: var(--ink-muted);
-}
+.tier-cta { margin-top: auto; padding-top: 16px; }
 .pricing-toggle { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
 .pricing-period {
   min-height: 44px; padding: 0 18px; font: inherit; font-size: 15px; font-weight: 600;

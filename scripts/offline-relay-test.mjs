@@ -13,7 +13,7 @@ function sign(seconds, rawBody) {
 }
 
 function env(overrides = {}) {
-  return { SHIPSITE_PROJECT_ID: PROJECT, OWNER_RELAY_SECRET: SECRET, ...overrides };
+  return { SHIPSITE_PROJECT_ID: PROJECT, OWNER_RELAY_SECRET: SECRET, SHIPSITE_SITE_DOMAIN: HOST, ...overrides };
 }
 
 let failed = 0;

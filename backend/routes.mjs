@@ -356,8 +356,11 @@ async function contactSubmit(request, env) {
 // signature is over `timestamp.rawBody` with OWNER_RELAY_SECRET; without the
 // secret the route fails closed (403) and no event is touched.
 async function verifyRelaySignature(request, rawBody, secret) {
+  // Fail closed: without the configured secret no request is accepted, and
+  // the comparison runs in constant time.
+  if (!secret) return false;
   const header = request.headers.get("stripe-signature");
-  if (!header || !secret) return false;
+  if (!header) return false;
   const parts = Object.fromEntries(header.split(",").map((p) => p.split("=")));
   if (!parts.t || !parts.v1) return false;
   // Freshness: the signature must carry a timestamp near now (Stripe's own
@@ -369,6 +372,24 @@ async function verifyRelaySignature(request, rawBody, secret) {
     .then((key) => crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${parts.t}.${rawBody}`)))
     .then((buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join(""));
   return timingSafeEqual(expected, parts.v1);
+}
+
+// The hostname the relay compares against: the configured site host without
+// its scheme, never a value taken from the probe.
+// The site's own hostname, compared against the probe's `host` (no scheme):
+// the owner's configured domain wins, and the configured project's URL is
+// always the fallback so a missing var can never make this route answer.
+function relayHostname(env) {
+  const configured = String(env?.SHIPSITE_SITE_DOMAIN ?? "").trim();
+  if (configured) {
+    const cleaned = configured.replace(/^https?:\/\//i, "").replace(/\/.*$/, "").toLowerCase();
+    if (cleaned && cleaned !== "localhost") return cleaned;
+  }
+  try {
+    return new URL(projectSiteUrl(env)).host.toLowerCase();
+  } catch {
+    return "";
+  }
 }
 
 // Probe: a signed, side-effect-free handshake. Only the approved project and
@@ -384,21 +405,24 @@ async function relayProbe(request, env, rawBody) {
   } catch {
     return json({ error: "invalid_body" }, 403);
   }
+  // Only a signed probe is allowed to carry type, project and host without a
+  // transaction id — and it must be handled before any event validation.
   if (payload?.type !== "shipsite.relay.probe") return json({ error: "unknown_event" }, 403);
   // The two fields are compared to the configured project and this site's own
   // hostname (no scheme) — never to values inferred from the probe.
   if (String(payload?.project ?? "") !== projectIdOf(env)) return json({ error: "project_mismatch" }, 403);
-  if (String(payload?.host ?? "") !== "tariff-calculator.net") return json({ error: "host_mismatch" }, 403);
+  if (String(payload?.host ?? "") !== relayHostname(env)) return json({ error: "host_mismatch" }, 403);
   const headers = {
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": "no-store",
-    "X-Shipsite-Relay-Host": "tariff-calculator.net",
+    "X-Shipsite-Relay-Host": relayHostname(env),
   };
   return new Response(null, { status: 204, headers });
 }
 
 async function payRelay(request, env) {
   const rawBody = await request.text();
+  // Freshness and signature are verified before anything reads the payload.
   if (!(await verifyRelaySignature(request, rawBody, env.OWNER_RELAY_SECRET))) {
     return json({ error: "invalid_signature" }, 403);
   }
@@ -408,7 +432,10 @@ async function payRelay(request, env) {
   } catch {
     return json({ error: "invalid_body" }, 403);
   }
+  // The signed probe is the one event allowed to carry type, project and host
+  // without a transaction id, and it is handled before event validation.
   if (payload?.type === "shipsite.relay.probe") return relayProbe(request, env, rawBody);
+  if (payload?.id == null) return json({ error: "event_id_missing" }, 403);
   const result = await payFulfillment(payload, env, { provider: "stripe", via: "relay" });
   return json({ received: true, ...result }, result.status);
 }

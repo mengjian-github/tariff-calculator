@@ -2,8 +2,7 @@
 
 // The pricing grid: four plans, monthly and yearly, with a period toggle.
 // Both sets stay in the page's HTML; the toggle only switches which one
-// shows. The site launches free first: paid plans stay listed but nothing
-// is purchasable yet, so each tier shows a plain "coming soon" note.
+// shows. Each tier's call to action is its own checkout link.
 import { useState } from "react";
 
 import type { UiStrings } from "@/lib/ui-strings";
@@ -78,6 +77,18 @@ function TierCard({ tier, t }: { tier: Tier; t: UiStrings }) {
             : "100 saved calculations · 50 CSV exports /mo · 10 rows per batch"}
         </li>
       </ul>
+      <a
+        className="ss-primary tier-cta"
+        href={`/api/pay/checkout?plan=${tier.product}`}
+        data-shipsite-checkout
+        data-product={tier.product}
+        data-shipsite-cta
+        data-shipsite-moment="page"
+        data-shipsite-offer={tier.product}
+      >
+        {tier.product === "pro" || tier.product === "business" ? t.pricingStartMonthly : t.pricingChooseYearly}{" "}
+        {tier.title.replace(" yearly", "")}
+      </a>
     </article>
   );
 }
@@ -120,7 +131,6 @@ export function PricingTiers({ t }: { t: UiStrings }) {
       <ul className="tier-points">
         <li>Full HTS snapshot search and duty breakdowns</li>
       </ul>
-      <p className="tier-cta tier-cta-soon">Plans open soon — nothing to buy today</p>
     </div>
   );
 }
