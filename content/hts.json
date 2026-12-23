@@ -103,7 +103,7 @@
         },
         {
           "title": "Last two digits: the US tariff rate line",
-          "body": "The final two digits identify the rate line itself. This is the level the duty rate attaches to, and the level the calculator needs. Found the code? [Look up its duty rate](/hts-code-duty-rate/) — that page walks through reading the rate for a specific code, step by step."
+          "body": "The final two digits identify the rate line itself. This is the level the duty rate attaches to, and the level the calculator needs. Found the code? [Look up its duty rate](/hts-code-duty-rate/) — that page walks through reading the rate for a specific code, step by step. Or see [two complete worked examples](/examples/) of how a duty rate and landed cost calculation plays out end to end."
         },
         {
           "title": "Notes travel with the code",

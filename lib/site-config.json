@@ -248,6 +248,17 @@
       "navLabel": "Duty rate by code",
       "lastModified": "2026-12-22",
       "canonical": "/hts-code-duty-rate/"
+    },
+    {
+      "path": "/examples/",
+      "contentKey": "examples",
+      "role": "guide",
+      "title": "Tariff Calculation Example: Two Worked Landed Cost Cases",
+      "description": "Two worked US import duty calculation examples with reproducible inputs, line-by-line charges, and landed cost per unit. Rerun each with your own numbers.",
+      "index": true,
+      "navLabel": "Examples",
+      "lastModified": "2026-12-23",
+      "canonical": "/examples/"
     }
   ],
   "nav": [
@@ -266,6 +277,10 @@
     {
       "label": "Duty rate by code",
       "href": "/hts-code-duty-rate/"
+    },
+    {
+      "label": "Examples",
+      "href": "/examples/"
     }
   ],
   "navGroups": [],
