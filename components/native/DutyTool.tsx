@@ -14,6 +14,7 @@ import { data as htsData } from "@/lib/datasets/hts-rates";
 import { track } from "@/lib/shipsite-events";
 import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
 import { Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
+import { markToolUsedOnce } from "@/lib/tool-usage";
 
 type Row = { label: string; value: number; muted?: boolean };
 
@@ -271,6 +272,10 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
   return (
     <>
       <div className="duty-frame" data-capability="duty-estimate" data-operation="estimate" data-state={state}
+        onClickCapture={(event) => {
+          const button = (event.target as HTMLElement).closest("button");
+          if (button && !button.disabled) markToolUsedOnce(event.currentTarget as Element);
+        }}
         onChangeCapture={clearResult}>
       <ToolFrame
         id="duty-tool"
@@ -279,7 +284,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
         error={error ? "duty_invalid_input" : undefined}
         result={
           result ? (
-            <div ref={resultRef} data-testid="duty-result" data-tool-output="duty-estimate">
+            <div ref={resultRef} data-testid="duty-result" data-tool-output="duty-estimate" data-state={state}>
               <p className="tt-result-lead">{t.dutyResultLead}</p>
               <div className="tt-quotes" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,22rem),1fr))", gap: "1.5rem" }}>
                 {result.quotes.map((q, i) => (

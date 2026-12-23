@@ -10,6 +10,7 @@ import { data as htsData } from "@/lib/datasets/hts-rates";
 import { track } from "@/lib/shipsite-events";
 import type { UiStrings } from "@/lib/ui-strings";
 import { PrimaryAction, ToolFrame } from "../Layout";
+import { markToolUsedOnce } from "@/lib/tool-usage";
 
 type LookupRow = {
   cells: string[];
@@ -83,10 +84,14 @@ export function HtsTool({ t }: { t: UiStrings }) {
     }
   }
 
-  const state = busy ? "working" : error ? "error" : result ? "success" : "idle";
+  const state = busy ? "working" : error ? "error" : result ? "ready" : "idle";
 
   return (
-    <div className="hts-frame" data-capability="hts-lookup" data-operation="dataset-query" data-state={state}>
+    <div className="hts-frame" data-capability="hts-lookup" data-operation="dataset-query" data-state={state}
+      onClickCapture={(event) => {
+        const button = (event.target as HTMLElement).closest("button");
+        if (button && !button.disabled) markToolUsedOnce(event.currentTarget as Element);
+      }}>
     <ToolFrame
       id="hts-tool"
       label={t.htsSearchLabel}
@@ -164,6 +169,13 @@ export function HtsTool({ t }: { t: UiStrings }) {
           />
           <PrimaryAction data-jtbd-action="search" disabled={busy} type="button" onClick={() => void run()} aria-busy={busy}>{busy ? t.htsSearching : t.htsSearch}</PrimaryAction>
         </div>
+        {state === "ready" && result ? (
+          <div data-testid="hts-lookup-result" data-tool-output="hts-lookup">
+            <h3 className="tt-result-head">{result.cells[1]}</h3>
+            <p>{dataset.columns[2]} · {result.cells[2]}</p>
+            <p><a href={link(result.cells[0])}>{result.cells[0]}</a> · {result.snapshot}</p>
+          </div>
+        ) : null}
         <p className="ss-field-hint" id="hts-hint">{t.htsHint}</p>
         {error ? <p className="ss-error" role="alert">{error}</p> : null}
       </div>

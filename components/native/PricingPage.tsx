@@ -1,6 +1,7 @@
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { Faq, inline } from "../Layout";
+import { ReviewInvite } from "../ReviewInvite";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { PricingTiers } from "./PricingTiers";
 import type { NativeRouteProps } from "./registry";
@@ -119,6 +120,8 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                 answer: inline(entry.answer),
               }))}
             />
+            <ReviewInvite mode="plan" id="feedback" title={t.feedbackTitle} />
+            <p>{content.faqNote}</p>
           </section>
         ) : null}
       </main>

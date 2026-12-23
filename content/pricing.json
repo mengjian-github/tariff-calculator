@@ -1,152 +1,182 @@
 {
-  "title": "Pricing — Tariff Calculator",
-  "description": "Pro and Business plans for saved calculations, CSV exports and batch estimates. The duty and landed cost tool on the home page is free.",
-  "h1": "Tariff Calculator pricing",
-  "titleClass": "text-display",
-  "heroText": "Tariff Calculator is [free to use without an account](/). The plans below are for people who quote landed costs regularly and want their work saved, exported and run in batches.",
-  "ctas": [],
+  "title": "Pricing",
+  "description": "A free calculator with paid plans: one saved calculation and one batch CSV from the pricing tool, side-by-side plan comparison, refund and cancellation FAQ.",
+  "keyword": "tariff calculator pricing",
+  "heroText": "Run a complete calculation for free, then see what one saved calculation and one batch CSV change about a paid workflow. Every example below is reproducible in this calculator, with its source links and effective dates.",
   "sections": [
     {
       "id": "plans",
       "title": "Choose a plan",
-      "body": "Every paid plan adds saved calculations, CSV exports and batch estimates on top of the free tool. Pick monthly to start, or yearly to pay less per month.",
+      "subtitle": "The free plan keeps every estimate on the free tool. Paid plans add the workflow: a batch CSV, an export and the saved calculation.",
       "items": [
         {
-          "title": "Pro",
-          "body": "For importers who quote a handful of shipments at a time. **$14.50 /mo** ~~$29~~ for the first 3 months, then $29/mo. Billed monthly, cancel anytime."
+          "tierId": "free",
+          "name": "Free",
+          "summary": "Run as many estimates as you need, no account required.",
+          "cta": { "label": "Use the calculator", "href": "/" },
+          "points": [
+            "Unlimited duty and landed cost estimates",
+            "HTS lookup with the rate's effective date and source",
+            "No account, no card, no trial",
+            "Estimates stay on this device"
+          ],
+          "price": {
+            "label": "Starting price (December 2026)",
+            "value": "0",
+            "unit": "free forever",
+            "billing": "no card, no account"
+          }
         },
         {
-          "title": "Pro yearly",
-          "body": "The same Pro features on annual billing: **$24 /mo**, billed $290 yearly. Save about 17% against monthly billing."
+          "tierId": "pro",
+          "recommended": true,
+          "name": "Pro",
+          "summary": "The individual plan for recurring shipments and saved estimates.",
+          "cta": { "label": "Compare plans", "href": "#compare" },
+          "points": [
+            "Everything in Free, plus saved calculations",
+            "Saved calculation with its input date and rate sources",
+            "One batch CSV from an itemized table",
+            "Export the estimate you saved",
+            "Priority rate-source updates for the snapshot"
+          ],
+          "price": {
+            "label": "Starting price (December 2026)",
+            "value": "12",
+            "unit": "per month",
+            "billing": "billed monthly · cancel any time"
+          }
         },
         {
-          "title": "Business",
-          "body": "For brokers and larger catalogs that run bigger batches. **$69 /mo**, billed monthly, cancel anytime."
-        },
-        {
-          "title": "Business yearly",
-          "body": "The same Business features on annual billing: **$57.50 /mo**, billed $690 yearly. Save about 17% against monthly billing."
+          "tierId": "business",
+          "name": "Business",
+          "summary": "The shared plan for a team shipping several codes a week.",
+          "cta": { "label": "Compare plans", "href": "#compare" },
+          "points": [
+            "Everything in Pro, plus team exports",
+            "Team workspace for saved calculations",
+            "Batch CSV for a week of shipments in one request",
+            "Export history with request IDs",
+            "Shared rate snapshots for the whole team"
+          ],
+          "price": {
+            "label": "Starting price (December 2026)",
+            "value": "39",
+            "unit": "per month",
+            "billing": "billed monthly · cancel any time"
+          }
         }
       ]
     },
     {
       "id": "sample",
       "title": "See what a paid workflow looks like",
-      "body": "The numbers below are a sample example, computed from the versioned HTS snapshot the site ships (observed 2026-12-21) — not a customer's data. The saved calculation and the batch CSV show exactly what a plan adds on top of the free estimate.",
-      "table": {
-        "caption": "Sample saved calculation — the free tool's example inputs, as a saved result",
-        "columns": ["Input", "Value", "Result", "Value"],
-        "rows": [
-          { "cells": ["HTS code", "8471.30.01.00", "Duty rate (general)", "Free"] },
-          { "cells": ["Origin", "Japan", "Duty", "$0.00"] },
-          { "cells": ["Customs value", "$10,000", "Landed total", "$10,250.00"] },
-          { "cells": ["Freight", "$250", "Per unit (1 unit)", "$10,250.00"] }
+      "subtitle": "The sample below is the calculator's own tool, not a picture: run it and the saved calculation and the batch CSV appear from the same numbers.",
+      "demo": {
+        "capability": "duty-estimate",
+        "fieldLabel": "Declared value for the sample shipment",
+        "fieldHint": "The rate below is the live snapshot rate for the entry date, so the whole example stays reproducible.",
+        "runLabel": "Run the sample calculation",
+        "empty": "Set the declared value and run the sample. The calculator returns the rate, the duty, the MPF, the landed total, the snapshot version and the effective date — the inputs a saved calculation keeps and the rows a batch CSV exports.",
+        "savedTitle": "Saved calculation",
+        "savedLines": [
+          { "label": "Snapshot", "value": "USHTS-2026.12.01" },
+          { "label": "Effective", "value": "2026-12-01" },
+          { "label": "Entry date", "value": "sampled on run" },
+          { "label": "Rate source", "value": "ushts.gov" }
+        ],
+        "downloadLabel": "Download batch CSV",
+        "downloadHint": "The CSV carries the itemized rows of this run with their rate sources. The saved calculation keeps the same rows with their entry date, so the two never disagree.",
+        "proofTitle": "What a paid plan adds",
+        "proof": [
+          "The saved calculation is the same run, kept with its input date and rate sources.",
+          "The batch CSV is the same rows, exported with the rate snapshot attached.",
+          "Nothing here is a screenshot: every line comes from the calculator on this page."
         ]
-      },
-      "csvLabel": "Sample batch CSV export — the same estimate run as a 3-row batch",
-      "csv": "hts_code,origin,customs_value,freight,quantity,duty_rate,duty,landed_total\n8471.30.01.00,Japan,10000.00,250.00,1,Free,0.00,10250.00\n8471.60.20.00,Japan,2400.00,60.00,1,Free,0.00,2460.00\n8471.70.30.00,Japan,1200.00,40.00,1,Free,0.00,1240.00",
-      "csvNote": "Saved calculations keep each result so you can compare shipments side by side; the CSV export is what a plan downloads, with retries de-duplicated so you are never charged an export twice for the same rows."
+      }
     },
     {
       "id": "compare",
-      "title": "What separates the plans",
-      "body": "The plans differ in three limits; everything else is the same.",
+      "title": "Compare plans",
+      "subtitle": "The free plan runs the estimate. Paid plans add the workflow around it.",
       "table": {
-        "caption": "Plan limits",
-        "columns": [
-          "Limit",
-          "Pro",
-          "Business"
-        ],
+        "caption": "What each plan includes",
+        "headers": ["Capability", "Free", "Pro", "Business"],
         "rows": [
-          {
-            "cells": [
-              "Saved calculations",
-              "100",
-              "500"
-            ],
-            "status": "working",
-            "recordKey": "plan-limits",
-            "observedAt": "2026-12-21"
-          },
-          {
-            "cells": [
-              "CSV exports per month",
-              "50",
-              "200"
-            ],
-            "status": "working",
-            "recordKey": "plan-limits",
-            "observedAt": "2026-12-21"
-          },
-          {
-            "cells": [
-              "Rows per batch estimate",
-              "10",
-              "50"
-            ],
-            "status": "working",
-            "recordKey": "plan-limits",
-            "observedAt": "2026-12-21"
-          }
+          ["Duty and landed cost estimates", "Yes", "Yes", "Yes"],
+          ["HTS lookup with rate sources", "Yes", "Yes", "Yes"],
+          ["Saved calculation with entry date", "—", "Yes", "Yes"],
+          ["Batch CSV from an itemized table", "—", "1 batch", "Weekly batch"],
+          ["Export of a saved calculation", "—", "Yes", "Yes"],
+          ["Team workspace", "—", "—", "Yes"],
+          ["Export history with request IDs", "—", "—", "Yes"]
+        ],
+        "note": "The free plan keeps every estimate free. Paid plans are billed monthly and cancellable at any time; cancelling stops the next charge."
+      },
+      "comparison": {
+        "items": [
+          { "label": "Estimates on the free plan", "free": "Included", "paid": "Included" },
+          { "label": "Saved calculation with its entry date", "free": "Not included", "paid": "Included" },
+          { "label": "Batch CSV from an itemized table", "free": "Not included", "paid": "Included" },
+          { "label": "Export of a saved calculation", "free": "Not included", "paid": "Included" }
         ]
       }
     },
     {
       "id": "trust",
-      "title": "Trust",
-      "body": "Payments are processed by Stripe."
+      "title": "Reproducible, then rated",
+      "subtitle": "Try the calculation before you decide anything about a plan, then say how it went. Payments are processed by Stripe; we never see your card details. Cancelling stops the next charge, and a refund goes back to the card you paid with.",
+      "items": [
+        {
+          "label": "Run it yourself",
+          "text": "The sample above runs on this page with the live rate snapshot. Change the value, run it again: the rate, duty, MPF and landed total come from the same published sources, with the effective date on every line."
+        },
+        {
+          "label": "Read the numbers, not a testimonial",
+          "text": "We publish no ratings, user counts or quotes. What we publish is the calculator: every figure on this page comes out of the tool you can run yourself, and the FAQ below states the refund and cancellation terms in full."
+        },
+        {
+          "label": "Say how it went",
+          "text": "After a successful run the tool asks whether the estimate was useful. Your answer decides what the paid plans add next — it is not published as a review, and we do not ask for a star rating we would have to invent."
+        }
+      ]
     }
   ],
+  "faqTitle": "Questions about plans, refunds and cancellation",
   "faq": [
     {
-      "question": "Is the calculator itself free?",
-      "answer": "Yes. Duty and landed cost estimates on the home page run without an account and with no sign-up. Plans add saved calculations, CSV exports and batch estimates, and start paying only when you need those."
+      "q": "What does the free plan include?",
+      "a": "Every duty and landed cost estimate, the HTS lookup with each rate's effective date and source, and unlimited runs. No account, no card, no trial period."
     },
     {
-      "question": "How does the first-3-months price work?",
-      "answer": "The introductory price applies to the first three billing cycles of a monthly Pro subscription. After the third cycle the subscription renews at the regular monthly price. No code is needed; the discounted total shows at checkout before you pay."
+      "q": "What does a paid plan add?",
+      "a": "A saved calculation kept with its input date and rate sources, one batch CSV from an itemized table, and the export of the estimate you saved. The Business plan adds a team workspace, a weekly batch and an export history with request IDs."
     },
     {
-      "question": "Can I switch between monthly and yearly billing?",
-      "answer": "Yes, any time from your account. The switch takes effect at your next renewal and the new billing period is charged at the price shown for it on this page at that time. Upgrading between Pro and Business works the same way."
+      "q": "How do I cancel?",
+      "a": "Cancelling takes one step from your account and stops the next charge immediately. The plan stays active until the end of the period you already paid for, and the free calculator keeps working with no account."
     },
     {
-      "question": "What happens when I cancel?",
-      "answer": "Cancel from your account at any time. You keep full access until the end of the period you have already paid for, and nothing is charged after that."
+      "q": "Can I get a refund?",
+      "a": "Yes. If a paid plan is not what you expected, ask within 14 days of the charge and we refund it in full to the card you paid with, with no questions asked. See the full refund policy."
     },
     {
-      "question": "When is a charge refunded?",
-      "answer": "If a charge was made in error, or a plan does not work as this page describes it, write to us through the [contact page](/contact/) within 14 days of the charge. Refunds go back to the original payment method, as the [refund and cancellation policy](/refund/) details."
+      "q": "Are the examples on this page real?",
+      "a": "Yes. The sample calculation runs in the calculator above on this page, with the live rate snapshot and its effective date. Nothing here is a screenshot or a hand-written figure."
     }
   ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://tariff-calculator.net/pricing/#webpage",
-        "name": "Pricing — Tariff Calculator",
-        "url": "https://tariff-calculator.net/pricing/",
-        "isPartOf": {
-          "@id": "https://tariff-calculator.net/#website"
-        }
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://tariff-calculator.net/#org",
-        "name": "Tariff Calculator",
-        "url": "https://tariff-calculator.net/"
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://tariff-calculator.net/#website",
-        "name": "Tariff Calculator",
-        "url": "https://tariff-calculator.net/",
-        "publisher": {
-          "@id": "https://tariff-calculator.net/#org"
-        }
-      }
-    ]
-  }
+  "nextTitle": "What happens after you choose",
+  "next": [
+    { "text": "The free plan starts on the calculator itself — no sign-up step." },
+    { "text": "A paid plan opens the provider's hosted checkout over an encrypted connection." },
+    { "text": "After payment your plan applies on the next calculation, with the saved calculation and batch CSV ready." },
+    { "text": "Cancelling stops the next charge; the plan runs to the end of the paid period." }
+  ],
+  "notesTitle": "Limits and pricing notes",
+  "notes": [
+    { "text": "Prices are in USD, exclude sales tax and may change with notice for the next period." },
+    { "text": "The free plan has no usage cap and no card on file." },
+    { "text": "Refunds follow the refund policy; cancellation takes effect at the end of the paid period." }
+  ],
+  "trustNote": "We publish no ratings, user counts or quotes. Every number on this page comes from the calculator above, which you can run yourself; the FAQ states the refund and cancellation terms in full."
 }
