@@ -10,6 +10,7 @@ import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import HtsPage from "./HtsPage";
 import DutyRatePage from "./DutyRatePage";
+import ImportDutyCalculationPage from "./ImportDutyCalculationPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/examples/": ExamplesPage,
   "/hts/": HtsPage,
+  "/import-duty-calculation/": ImportDutyCalculationPage,
   "/hts-code-duty-rate/": DutyRatePage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,

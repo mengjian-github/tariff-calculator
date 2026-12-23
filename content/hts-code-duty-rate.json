@@ -77,7 +77,7 @@
     {
       "id": "next-step",
       "title": "Look up your code's rate now",
-      "body": "Enter your HTS code and entry date in the calculator above and read the rate line with its snapshot version, effective date and source link. If you still need the code itself, search it in the [HTS lookup](/hts/), then bring it straight back here for the rate and the layers around it. To price the full landed cost — with freight and insurance split out and two suppliers compared side by side — open the [main tariff calculator](/)."
+      "body": "Enter your HTS code and entry date in the calculator above and read the rate line with its snapshot version, effective date and source link. If you still need the code itself, search it in the [HTS lookup](/hts/), then bring it straight back here for the rate and the layers around it. For the formula and every fee layer spelled out — customs value, MFN rate, MPF and HMF caps, additional duty layers, and the date snapshots behind them — read the [import duty calculation guide](/import-duty-calculation/). To price the full landed cost — with freight and insurance split out and two suppliers compared side by side — open the [main tariff calculator](/)."
     }
   ],
   "faq": [

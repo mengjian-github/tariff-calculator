@@ -259,6 +259,17 @@
       "navLabel": "Examples",
       "lastModified": "2026-12-23",
       "canonical": "/examples/"
+    },
+    {
+      "path": "/import-duty-calculation/",
+      "contentKey": "import-duty-calculation",
+      "role": "guide",
+      "title": "Import Duty Calculation: Formula and Fee Layers",
+      "description": "How to calculate US import duty: the formula, customs value, MFN rate, MPF and HMF caps, additional duty layers, and how to check each figure.",
+      "index": true,
+      "navLabel": "Import duty calculation",
+      "lastModified": "2026-12-23",
+      "canonical": "/import-duty-calculation/"
     }
   ],
   "nav": [
@@ -281,6 +292,10 @@
     {
       "label": "Examples",
       "href": "/examples/"
+    },
+    {
+      "label": "Import duty calculation",
+      "href": "/import-duty-calculation/"
     }
   ],
   "navGroups": [],
@@ -1651,6 +1666,10 @@
         {
           "label": "Duty rate by code",
           "href": "/hts-code-duty-rate/"
+        },
+        {
+          "label": "Import duty calculation",
+          "href": "/import-duty-calculation/"
         },
         {
           "label": "Pricing",
