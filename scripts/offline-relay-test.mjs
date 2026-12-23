@@ -157,23 +157,30 @@ if (failed > 0) {
 }
 // 9. Approved catalog mapping (offline, no provider): the catalog's tier prices
 //    must match the approved pricing contract.
+const assert = (cond, msg) => { if (!cond) { console.error(`FAIL ${msg}`); failed += 1; } };
 const { PLAN_CATALOG } = await import("../backend/pay-fulfillment.mjs");
 const expected = {
-  pro: { amount_usd: 14.5, interval: "month", intro_cycles: 3, regular_usd: 29 },
-  pro_yearly: { amount_usd: 290, interval: "year" },
-  business: { amount_usd: 69, interval: "month" },
-  business_yearly: { amount_usd: 690, interval: "year" },
+  pro: { amount_usd: 14.5, interval: "month", intro_cycles: 3, regular_usd: 29, billing_mode: "subscription" },
+  pro_yearly: { amount_usd: 290, interval: "year", billing_mode: "subscription" },
+  business: { amount_usd: 69, interval: "month", billing_mode: "subscription" },
+  business_yearly: { amount_usd: 690, interval: "year", billing_mode: "subscription" },
 };
 for (const [tier, want] of Object.entries(expected)) {
   const got = PLAN_CATALOG[tier];
   assert(got, `catalog has ${tier}`);
-  assert(Math.abs(got.amount_usd - want.amount_usd) < 1e-9, `${tier} amount ${got.amount_usd} == ${want.amount_usd}`);
+  if (!got) continue;
+  assert(got.amount === want.amount_usd * 100, `${tier} amount ${got.amount} == ${want.amount_usd * 100}`);
   assert(got.interval === want.interval, `${tier} interval ${got.interval} == ${want.interval}`);
+  assert(got.billing_mode === want.billing_mode, `${tier} billing_mode ${got.billing_mode}`);
   if (want.regular_usd !== undefined) {
-    assert(Math.abs(got.regular_amount_usd - want.regular_usd) < 1e-9, `${tier} regular ${got.regular_amount_usd} == ${want.regular_usd}`);
-    assert(got.intro_cycles === want.intro_cycles, `${tier} intro_cycles ${got.intro_cycles} == ${want.intro_cycles}`);
+    assert(got.regularAmount === want.regular_usd * 100, `${tier} regular ${got.regularAmount} == ${want.regular_usd * 100}`);
+    assert(got.introCycles === want.intro_cycles, `${tier} introCycles ${got.introCycles} == ${want.intro_cycles}`);
   }
 }
 console.log("ok   PLAN_CATALOG matches approved pricing contract (pro 14.50/29 x3, pro_yearly 290, business 69, business_yearly 690)");
 
+if (failed > 0) {
+  console.log(`${failed} failing`);
+  process.exit(1);
+}
 console.log("all offline relay/rejection checks passed");
