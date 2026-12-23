@@ -384,7 +384,9 @@ async function relayProbe(request, env, rawBody) {
   } catch {
     return json({ error: "invalid_body" }, 403);
   }
-  if (payload?.event !== "shipsite.relay.probe") return json({ error: "unknown_event" }, 403);
+  if (payload?.type !== "shipsite.relay.probe") return json({ error: "unknown_event" }, 403);
+  // The two fields are compared to the configured project and this site's own
+  // hostname (no scheme) — never to values inferred from the probe.
   if (String(payload?.project ?? "") !== projectIdOf(env)) return json({ error: "project_mismatch" }, 403);
   if (String(payload?.host ?? "") !== "tariff-calculator.net") return json({ error: "host_mismatch" }, 403);
   const headers = {
@@ -406,10 +408,12 @@ async function payRelay(request, env) {
   } catch {
     return json({ error: "invalid_body" }, 403);
   }
-  if (payload?.event === "shipsite.relay.probe") return relayProbe(request, env, rawBody);
+  if (payload?.type === "shipsite.relay.probe") return relayProbe(request, env, rawBody);
   const result = await payFulfillment(payload, env, { provider: "stripe", via: "relay" });
   return json({ received: true, ...result }, result.status);
 }
+
+export { payRelay, payStatus };
 
 // ---------- measurement ----------
 
