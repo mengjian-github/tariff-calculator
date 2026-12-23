@@ -26,6 +26,7 @@
 import { useEffect } from "react";
 import config from "@/lib/site-config.json";
 
+type AnalyticsMarker = typeof window;
 type Tags = {
   ga4?: string;
   clarity?: string;
@@ -60,10 +61,11 @@ function load(src: string, attrs: Record<string, string> = {}): void {
 function loadTags(): void {
   // One guard keyed by `window`: an effect re-run inside the same tab
   // appends nothing twice; a fresh tab appends once, as it should.
-  const bag = window as unknown as { __shipsiteAnalytics?: WeakMap<object, true> };
-  const seen = bag.__shipsiteAnalytics ?? (bag.__shipsiteAnalytics = new WeakMap<object, true>());
-  if (seen.get(window)) return;
-  seen.set(window, true);
+  const bag = window as unknown as { __shipsiteAnalytics?: WeakMap<AnalyticsMarker, true> };
+  const seen = bag.__shipsiteAnalytics ?? (bag.__shipsiteAnalytics = new WeakMap<AnalyticsMarker, true>());
+  const marker: AnalyticsMarker = window;
+  if (seen.get(marker)) return;
+  seen.set(marker, true);
 
   const tags = (config.analyticsTags ?? {}) as Tags;
 
