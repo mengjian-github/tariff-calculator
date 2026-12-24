@@ -2,14 +2,17 @@
 
 // The pricing grid: four plans, monthly and yearly, with a period toggle.
 // Both sets stay in the page's HTML; the toggle only switches which one
-// shows. The site launches free first: paid plans stay listed but nothing
-// is purchasable yet, so each tier shows a plain "coming soon" note.
+// shows. Every plan has its own checkout link; the plan ids are the
+// approved pricing contract's (PLAN_CATALOG in backend/pay-fulfillment.mjs),
+// so checkout charges exactly the amounts the page states, intro offers
+// included.
 import { useState } from "react";
 
 import type { UiStrings } from "@/lib/ui-strings";
 
 type Tier = {
   product: string;
+  plan: string;
   title: string;
   big: string;
   struck?: string;
@@ -22,6 +25,7 @@ type Tier = {
 const MONTHLY: Tier[] = [
   {
     product: "pro",
+    plan: "pro",
     title: "Pro",
     big: "$14.50",
     struck: "$29",
@@ -32,6 +36,7 @@ const MONTHLY: Tier[] = [
   },
   {
     product: "business",
+    plan: "business",
     title: "Business",
     big: "$69",
     then: "$69/mo",
@@ -43,6 +48,7 @@ const MONTHLY: Tier[] = [
 const YEARLY: Tier[] = [
   {
     product: "pro-yearly",
+    plan: "pro_yearly",
     title: "Pro yearly",
     big: "$24",
     then: "$24/mo",
@@ -51,6 +57,7 @@ const YEARLY: Tier[] = [
   },
   {
     product: "business-yearly",
+    plan: "business_yearly",
     title: "Business yearly",
     big: "$57.50",
     then: "$57.50/mo",
@@ -78,6 +85,14 @@ function TierCard({ tier, t }: { tier: Tier; t: UiStrings }) {
             : "100 saved calculations · 50 CSV exports /mo · 10 rows per batch"}
         </li>
       </ul>
+      <a
+        className="tier-cta"
+        href={`/api/pay/checkout?plan=${tier.plan}`}
+        data-shipsite-checkout
+        data-product={tier.plan}
+      >
+        {tier.featured ? t.pricingStartMonthly : t.pricingStartMonthly}
+      </a>
     </article>
   );
 }
@@ -120,7 +135,6 @@ export function PricingTiers({ t }: { t: UiStrings }) {
       <ul className="tier-points">
         <li>Full HTS snapshot search and duty breakdowns</li>
       </ul>
-      <p className="tier-cta tier-cta-soon">Plans open soon — nothing to buy today</p>
     </div>
   );
 }

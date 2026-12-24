@@ -28,6 +28,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "@/components/Layout";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
+import { AccountArea } from "@/components/AccountArea";
 import type { SiteConfig } from "@/lib/site-config";
 
 /** The page's own words for the chrome, resolved from the page's language. */
@@ -75,6 +76,7 @@ export function SiteHeader({ t, config = siteConfig, currentPath }: {
         links={row.map(linkFor)}
         group={group.length ? { label: strings.navMore ?? "More", links: group.map(linkFor) } : undefined}
         menuLabel={strings.navMenu}
+        actions={<AccountArea layout="menu" />}
       />
     </>
   );
