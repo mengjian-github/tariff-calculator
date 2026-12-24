@@ -67,7 +67,7 @@ function loadTags(): void {
   if (seen.get(marker)) return;
   seen.set(marker, true);
 
-  const tags = (config.analyticsTags ?? {}) as Tags;
+  const tags = ((config as Record<string, unknown>).analyticsTags ?? {}) as Tags;
 
   // GA4 — ordinary code first (dataLayer + gtag queue), then the gtag.js loader.
   if (tags.ga4) {

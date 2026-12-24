@@ -4,31 +4,37 @@
 @import "./frame-theme.css";
 
 :root {
-  /* Customs navy is the brand: a field on the first screen, the button that
-     starts the job, the result's band. Amber is the one accent, for offers. */
-  --brand: #1d4e89;
-  --brand-deep: #143761;
-  --brand-tint: #e8eef5;
-  --brand-ink: #0f2440;
-  --ground: #f5f6f8;
+  /* Customs teal is the brand: a field on the first screen, the button that
+     starts the job, the result's band. Brass is the one accent, for offers. */
+  --brand: #0C7A63;
+  --brand-deep: #0A6453;
+  --brand-tint: #DCEAE6;
+  --brand-ink: #14333E;
+  --ground: #E9EFEF;
   --surface: #ffffff;
-  --surface-alt: #eef1f5;
-  --ink: #171d26;
-  --ink-muted: #4d5765;
-  --ink-faint: #6b7482;
-  --line: #d3d9e0;
-  --accent: #b8641a;
-  --accent-deep: #9a5315;
-  --accent-tint: #fdf1e2;
-  --ok: #1f6b4a;
-  --radius: 10px;
-  --radius-inner: 4px;
+  --surface-alt: #F3F7F6;
+  --ink: #12272E;
+  --ink-muted: #3C555E;
+  --ink-faint: #5E7379;
+  --line: #C9D6D4;
+  --accent: #8A5A12;
+  --accent-deep: #6F470D;
+  --accent-tint: #F2EAD9;
+  --ok: #0C7A63;
+  --radius: 9px;
+  --radius-inner: 6px;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
 
 body {
   color: var(--ink);
   background: var(--ground);
+  font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Archivo", "Public Sans", system-ui, sans-serif;
+  letter-spacing: -0.01em;
 }
 
 a { color: var(--brand); }
@@ -57,6 +63,17 @@ code, kbd, samp, .tt {
 .ss-drawer { background: var(--surface); border-top: 1px solid var(--line); }
 .ss-drawer a { min-height: 48px; font-size: 16px; color: var(--ink); }
 
+/* ---------- home + tool pages: the deep-field first screen ---------- */
+.home-hero {
+  background: var(--brand-ink);
+  color: #F4F9F8;
+  padding-block: 44px 56px;
+}
+.home-hero h1 { color: #F4F9F8; }
+.home-hero .ss-hero-intro { color: #C7D8D6; }
+.home-hero .ss-hero-intro a { color: #8FD4C3; }
+.home-hero .ss-hero-intro a:hover { color: #B4E4D6; }
+
 /* ---------- sections: one seam rhythm, a tone step instead of rules ---------- */
 .ss-section { padding-block: 56px; }
 .ss-section + .ss-section { padding-top: 0; }
@@ -66,11 +83,16 @@ code, kbd, samp, .tt {
 .ss-title { text-wrap: balance; }
 
 /* ---------- footer ---------- */
-.ss-footer { background: var(--surface-alt); border-top: 1px solid var(--line); }
-.ss-footer-small { color: var(--ink-muted); }
+.ss-footer { background: var(--brand-ink); color: #F4F9F8; }
+.ss-footer :where(h2, h3, h4) { color: #F4F9F8; }
+.ss-footer a { color: #D6E3E4; }
+.ss-footer a:hover { color: #ffffff; }
+.ss-footer-small { color: #A3BEC2; }
 
 /* ---------- the tool ---------- */
-.tool-surface { background: var(--surface); }
+.home-hero .ss-tool { background: var(--surface); color: var(--ink); }
+.home-hero .ss-tool :where(a:not([class])) { color: var(--brand); }
+.tool-surface { background: var(--surface); color: var(--ink); }
 .tool-intro { max-width: 64ch; color: var(--ink-muted); font-size: 16px; }
 .tool-hint { color: var(--ink-faint); font-size: 14px; margin: 6px 0 0; }
 .tool-error { color: var(--brand-deep); font-size: 14px; margin: 8px 0 0; }
@@ -80,14 +102,16 @@ code, kbd, samp, .tt {
 .tool-field input,
 .tool-field select {
   width: 100%;
-  min-height: 44px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-inner);
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
 }
+.tool-field input:hover,
+.tool-field select:hover { border-color: var(--ink-muted); }
 .tool-field input:focus-visible,
 .tool-field select:focus-visible {
   outline: 2px solid var(--brand);
@@ -120,32 +144,32 @@ code, kbd, samp, .tt {
 /* The result: the one moment the page spends colour on. */
 .tool-result {
   background: var(--brand-ink);
-  color: #eef3f9;
+  color: #F4F9F8;
   border-radius: var(--radius);
   padding: 22px 24px;
   margin-top: 18px;
 }
 .tool-result h3 {
   font-size: 14px; font-weight: 600; letter-spacing: 0.02em;
-  color: #b9cbe0; margin: 0 0 4px;
+  color: #A3BEC2; margin: 0 0 4px;
 }
 .tool-result-total {
   font-size: 40px; font-weight: 700; line-height: 1.1;
   font-variant-numeric: tabular-nums; margin: 0;
 }
-.tool-result-total small { font-size: 16px; font-weight: 500; color: #b9cbe0; margin-left: 8px; }
-.tool-result-note { font-size: 13px; color: #b9cbe0; margin: 6px 0 0; }
-.tool-breakdown { margin: 18px 0 0; border-top: 1px solid #2c4463; }
+.tool-result-total small { font-size: 16px; font-weight: 500; color: #A3BEC2; margin-left: 8px; }
+.tool-result-note { font-size: 13px; color: #A3BEC2; margin: 6px 0 0; }
+.tool-breakdown { margin: 18px 0 0; border-top: 1px solid #2A4A56; }
 .tool-breakdown div {
   display: flex; justify-content: space-between; gap: 16px;
-  padding: 9px 0; border-bottom: 1px solid #2c4463;
+  padding: 9px 0; border-bottom: 1px solid #2A4A56;
   font-size: 14px;
 }
-.tool-breakdown dt { color: #cfdcec; }
+.tool-breakdown dt { color: #D6E3E4; }
 .tool-breakdown dd { margin: 0; font-variant-numeric: tabular-nums; color: #ffffff; }
-.tool-breakdown dd.rate { color: #b9cbe0; font-size: 13px; margin-left: 8px; }
-.tool-breakdown .unknown { color: #f2c98a; }
-.tool-assumptions { margin: 14px 0 0; font-size: 13px; color: #b9cbe0; line-height: 1.6; }
+.tool-breakdown dd.rate { color: #A3BEC2; font-size: 13px; margin-left: 8px; }
+.tool-breakdown .unknown { color: #E5C687; }
+.tool-assumptions { margin: 14px 0 0; font-size: 13px; color: #A3BEC2; line-height: 1.6; }
 
 @media (max-width: 560px) {
   .tool-result { padding: 18px 16px; }
@@ -164,6 +188,7 @@ code, kbd, samp, .tt {
 /* ---------- the search tool's table (HTS lookup) ---------- */
 .hts-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .hts-table caption { text-align: left; font-size: 14px; color: var(--ink-muted); padding-bottom: 8px; }
+.tool-surface :where(a:not([class])) { color: var(--brand); }
 .hts-table th, .hts-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .hts-table th { font-size: 13px; font-weight: 600; color: var(--ink-muted); background: var(--surface-alt); }
 .hts-table td.code { font-family: var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -179,10 +204,12 @@ code, kbd, samp, .tt {
 .contact-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
 .contact-form input,
 .contact-form textarea {
-  width: 100%; padding: 10px 12px; min-height: 44px;
-  border: 1px solid var(--line); border-radius: var(--radius-inner);
+  width: 100%; padding: 10px 12px; min-height: 48px;
+  border: 2px solid var(--line); border-radius: var(--radius);
   background: var(--surface); color: var(--ink); font: inherit;
 }
+.contact-form input:hover,
+.contact-form textarea:hover { border-color: var(--ink-muted); }
 .contact-form textarea { min-height: 140px; resize: vertical; }
 .contact-form input:focus-visible,
 .contact-form textarea:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
@@ -332,4 +359,238 @@ code, kbd, samp, .tt {
   margin-top: 8px;
   font-size: 0.875rem;
   max-width: 80ch;
+}
+
+/* ------------------------------------------------------------------ *
+ * Paywall cards (kit components/Paywall.tsx): WaitCompare, OfferCard,
+ * LimitCard. One bounded surface each, site palette (brand ink fill for
+ * the strong card, a brand-tinted light line for the wait, a hairline
+ * border + surface for the limit). Shadows only on the floating sheet.
+ * ------------------------------------------------------------------ */
+
+.paywall {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--line, #D3E0E2);
+  background: var(--surface, #FFFFFF);
+  color: var(--ink, #14333E);
+  text-align: left;
+}
+
+.paywall-title {
+  margin: 0;
+  font-family: var(--font-display, "Archivo", sans-serif);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+/* Soft wait line — sits under the progress bar, never over the tool. */
+.paywall--wait {
+  gap: 8px;
+  padding: 12px 16px;
+  border: 0;
+  background: color-mix(in srgb, var(--brand, #14333E) 8%, var(--surface, #FFFFFF));
+  border-radius: 10px;
+}
+
+.paywall--wait .paywall-title {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-2, #3C5A63);
+}
+
+/* Limit line — right under the control that met the allowance. */
+.paywall--limit {
+  gap: 6px;
+  padding: 12px 16px;
+  background: var(--surface, #FFFFFF);
+}
+
+.paywall--limit .paywall-title {
+  font-size: 15px;
+}
+
+/* Strong result/export card — brand ink fill, the one moment of colour. */
+.paywall--offer {
+  gap: 12px;
+  background: var(--brand-ink, #14333E);
+  color: #F4F9F8;
+  border: 0;
+}
+
+.paywall--offer .paywall-title {
+  color: #FFFFFF;
+  font-size: 19px;
+}
+
+.paywall-bullets {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #D8E6E8;
+  text-align: left;
+}
+
+.paywall--offer .paywall-bullets li::marker {
+  color: var(--accent, #6FD3C7);
+}
+
+.paywall-compare {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.paywall-compare dt {
+  color: var(--ink-2, #3C5A63);
+  font-size: 13px;
+}
+
+.paywall-compare dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.paywall-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Filled CTA — primary button style (one hue, one radius). */
+.paywall-cta--primary {
+  background: var(--accent, #6FD3C7);
+  color: #0B2129;
+  border-color: var(--accent, #6FD3C7);
+}
+
+.paywall-cta--primary:hover {
+  background: color-mix(in srgb, var(--accent, #6FD3C7) 86%, #FFFFFF);
+}
+
+.paywall-cta--primary:active {
+  background: color-mix(in srgb, var(--accent, #6FD3C7) 76%, #000000);
+}
+
+/* Filled CTA on the dark offer card reads on the ink ground. */
+.paywall--offer .paywall-cta--primary {
+  background: var(--accent, #6FD3C7);
+  color: #0B2129;
+}
+
+/* Secondary (quiet) CTA — bordered, for the wait line's one entry link. */
+.paywall-cta--secondary {
+  background: transparent;
+  color: var(--brand-ink, #14333E);
+  border-color: var(--brand-ink, #14333E);
+}
+
+.paywall-cta--secondary:hover {
+  background: color-mix(in srgb, var(--brand-ink, #14333E) 8%, transparent);
+}
+
+/* Ghost (text) CTA — the wait line's entry link / sheet's "Not now". */
+.paywall-cta--ghost {
+  background: transparent;
+  color: var(--brand, #14333E);
+  border-color: transparent;
+  text-decoration: underline;
+  min-height: 32px;
+  padding: 0 4px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.paywall-cta--ghost:hover {
+  color: var(--brand-ink, #14333E);
+}
+
+.paywall-terms {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2, #3C5A63);
+}
+
+.paywall--offer .paywall-terms {
+  color: #B8CDD1;
+}
+
+.paywall-workaround {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2, #3C5A63);
+}
+
+.paywall-dismiss {
+  justify-self: start;
+  background: none;
+  border: 0;
+  padding: 4px;
+  color: var(--ink-2, #3C5A63);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.paywall-dismiss:hover {
+  color: var(--ink, #14333E);
+}
+
+/* Bottom sheet (phone) — floats over the page, the one shadow allowed. */
+.paywall-sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 60;
+  background: var(--surface, #FFFFFF);
+  border-top: 1px solid var(--line, #D3E0E2);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -8px 32px rgba(20, 51, 62, 0.28);
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  max-height: 86vh;
+  overflow-y: auto;
+}
+
+.paywall-sheet .paywall {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.paywall-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  background: rgba(11, 33, 41, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paywall,
+  .paywall-sheet {
+    transition: none !important;
+    animation: none !important;
+  }
 }

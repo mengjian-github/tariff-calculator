@@ -1,6 +1,6 @@
 {
   "title": "Refund Policy — Tariff Calculator",
-  "description": "Read how Tariff Calculator handles free use, Pro trial cancellation, subscription refunds, billing errors, and refund requests.",
+  "description": "Read how Tariff Calculator handles free use, subscription cancellation, refunds, billing errors, and refund requests.",
   "h1": "Refund Policy",
   "heroText": "The Tariff Calculator duty estimator is free to use anonymously, so there is nothing to refund for anonymous calculations. This policy explains billing, cancellation, and refund reviews for optional paid subscriptions.",
   "ctas": [
@@ -13,12 +13,12 @@
   "sections": [
     {
       "id": "free-and-trial",
-      "title": "Free use and the Pro trial",
-      "body": "Paid plans and their current allowances are listed on the [Pricing page](/pricing/). Pro's introductory offer is stated plainly so you know when a charge begins.",
+      "title": "Free use and the intro price",
+      "body": "Paid plans and their current allowances are listed on the [Pricing page](/pricing/). Pro's introductory price is stated plainly so you know when the regular price begins.",
       "items": [
         {
-          "title": "Pro trial terms",
-          "body": "Try Pro free for 7 days — no credit card required. We charge $7/month after the trial unless you cancel; cancel anytime."
+          "title": "Intro price terms",
+          "body": "Pro starts with a 7-day free trial (no card needed to begin), then $7 a month unless you cancel; cancel anytime. The trial applies to your first subscription only."
         },
         {
           "title": "Paid subscriptions",
@@ -40,8 +40,8 @@
           "body": "After cancellation, paid access continues until the end of the period you have already paid for, then your account returns to the free level."
         },
         {
-          "title": "Trial cancellation",
-          "body": "Because the Pro trial does not ask for a credit card, cancelling during the trial prevents a card charge under the trial terms above."
+          "title": "Intro-price cancellation",
+          "body": "Cancelling during the 7-day free trial stops any charge at all, so the regular $7 monthly price never applies."
         }
       ]
     },

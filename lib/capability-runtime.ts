@@ -43,7 +43,7 @@ export type CapabilityContract = {
   telemetry: string[];
 };
 
-export type CapabilityValue = string | File | File[] | null;
+export type CapabilityValue = string | number | File | File[] | null;
 
 export type DatasetRow = {
   cells: string[];

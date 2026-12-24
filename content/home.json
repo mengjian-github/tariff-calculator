@@ -272,7 +272,7 @@
     },
     {
       "question": "What does the paid plan add?",
-      "answer": "Pro is $7 a month (or $70 a year): no cap on calculations, 50 saved calculations, 20 saved comparisons and 20 tracked codes with rate-change alerts. Studio is $19 a month (or $190 a year) with 300, 100 and 100 respectively. The free calculator keeps full calculation with no cap and no sign-in."
+      "answer": "Pro is $7 a month after a 7-day free trial (no card needed to start), or $70 a year — $5.83 a month billed yearly. Pro keeps 50 saved calculations, tracks 20 HTS codes and exports CSV breakdowns; 10 rows per batch. Studio is $19 a month (or $15.83 a month billed $190 a year) with 300 saved calculations, 100 tracked codes and 100 rows per batch. The free calculator keeps full calculation with no cap and no sign-in."
     },
     {
       "question": "How current is the rate data?",
@@ -353,7 +353,7 @@
             "name": "What does the paid plan add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro is $7 a month (or $70 a year): no cap on calculations, 50 saved calculations, 20 saved comparisons and 20 tracked codes. Studio is $19 a month (or $190 a year) with 300, 100 and 100. The free calculator keeps full calculation with no cap and no sign-in."
+              "text": "Pro is $7 a month after a 7-day free trial (no card needed to start), or $70 a year — $5.83 a month billed yearly. Pro keeps 50 saved calculations, tracks 20 HTS codes and exports CSV breakdowns; 10 rows per batch. Studio is $19 a month (or $15.83 a month billed $190 a year) with 300 saved calculations, 100 tracked codes and 100 rows per batch. The free calculator keeps full calculation with no cap and no sign-in."
             }
           },
           {

@@ -1,12 +1,12 @@
 {
   "title": "Tariff Calculator Pricing — Free Calculator, Pro and Studio",
-  "description": "Tariff Calculator plans: Pro at $7/month or $70/year, Studio at $19/month or $190/year. Try Pro free for 7 days, no credit card required.",
+  "description": "Tariff Calculator plans: Free, $0; Pro at $7/month after a 7-day free trial, or $70/year (that is $5.83/month billed yearly); Studio at $19/month, or $190/year (that is $15.83/month billed yearly).",
   "h1": "Tariff Calculator Pricing",
-  "heroText": "Tariff Calculator is free to use anonymously, with no sign-up for estimates. The Pro and Studio plans add saved calculations, saved supplier comparisons and tracked codes for people who price imports regularly.",
+  "heroText": "Tariff Calculator is free to use anonymously, with no sign-up for estimates. Pro and Studio add saved calculations, tracked HTS codes and CSV exports for people who price imports regularly.",
   "ctas": [
     {
-      "label": "Start Pro — free 7 days",
-      "href": "/pricing/",
+      "label": "Try Pro free for 7 days",
+      "href": "/api/pay/checkout?plan=pro&offer=pro-trial",
       "primary": true,
       "action": "checkout",
       "product": "pro",
@@ -14,15 +14,15 @@
     },
     {
       "label": "Subscribe to Pro yearly",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=pro-annual",
       "primary": false,
       "action": "checkout",
-      "product": "pro-yearly",
+      "product": "pro-annual",
       "provider": "stripe"
     },
     {
       "label": "Subscribe to Studio",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=studio",
       "primary": false,
       "action": "checkout",
       "product": "studio",
@@ -30,10 +30,10 @@
     },
     {
       "label": "Subscribe to Studio yearly",
-      "href": "/pricing/",
+      "href": "/api/pay/checkout?plan=studio-annual",
       "primary": false,
       "action": "checkout",
-      "product": "studio-yearly",
+      "product": "studio-annual",
       "provider": "stripe"
     }
   ],
@@ -44,20 +44,24 @@
       "body": "",
       "items": [
         {
+          "title": "Free",
+          "body": "$0. The complete estimator, on-device, no sign-up and no cap on use: itemized rates, landed cost, per-unit figures and a two-supplier comparison. Nothing is saved between visits."
+        },
+        {
           "title": "Pro",
-          "body": "$0 for the first 7 days (then $7 a month). For importers who run estimates weekly and want their work kept: no usage cap on calculation, 50 saved calculations, 20 saved comparisons, 20 tracked codes."
+          "body": "$7 a month, after a 7-day free trial — no card needed to start. For importers who run estimates weekly and want their work kept: 50 saved calculations, 20 tracked HTS codes and CSV exports."
         },
         {
           "title": "Pro yearly",
-          "body": "$5.83 a month, billed $70 yearly — save 17% against paying monthly. Same allowances as monthly Pro: no usage cap on calculation, 50 saved calculations, 20 saved comparisons, 20 tracked codes."
+          "body": "$5.83 a month equivalent, billed $70 yearly — save about 17% against paying monthly. Same allowances as monthly Pro: 50 saved calculations, 20 tracked HTS codes, CSV exports."
         },
         {
           "title": "Studio",
-          "body": "$19 a month. For teams that track a full product line: no usage cap on calculation, 300 saved calculations, 100 saved comparisons, 100 tracked codes."
+          "body": "$19 a month. For brokers and larger catalogs: 300 saved calculations, 100 tracked HTS codes and CSV exports. The anchor plan for teams running batches every day."
         },
         {
           "title": "Studio yearly",
-          "body": "$15.83 a month, billed $190 yearly — save 17% against paying monthly. Same allowances as monthly Studio: no usage cap on calculation, 300 saved calculations, 100 saved comparisons, 100 tracked codes."
+          "body": "$15.83 a month equivalent, billed $190 yearly — save about 17% against paying monthly. Same allowances as monthly Studio: 300 saved calculations, 100 tracked HTS codes, CSV exports."
         }
       ]
     },
@@ -67,45 +71,24 @@
       "body": "",
       "table": {
         "caption": "Plan comparison",
-        "columns": [
-          "Pro",
-          "Studio"
-        ],
+        "columns": ["Pro", "Studio"],
         "rows": [
           {
-            "cells": [
-              "Saved calculations",
-              "50"
-            ],
+            "cells": ["Saved calculations", "50 / 300"],
             "status": "working",
             "recordKey": "cmp-saved-calc",
             "observedAt": "2026-12-24"
           },
           {
-            "cells": [
-              "Saved supplier comparisons",
-              "20"
-            ],
+            "cells": ["Tracked HTS codes", "20 / 100"],
             "status": "working",
-            "recordKey": "cmp-saved-comp",
+            "recordKey": "cmp-tracked-codes",
             "observedAt": "2026-12-24"
           },
           {
-            "cells": [
-              "Tracked HTS codes",
-              "20"
-            ],
+            "cells": ["CSV exports", "included / included"],
             "status": "working",
-            "recordKey": "cmp-tracked",
-            "observedAt": "2026-12-24"
-          },
-          {
-            "cells": [
-              "Usage cap on calculation",
-              "None"
-            ],
-            "status": "working",
-            "recordKey": "cmp-cap",
+            "recordKey": "cmp-csv-exports",
             "observedAt": "2026-12-24"
           }
         ],
@@ -131,8 +114,8 @@
   ],
   "faq": [
     {
-      "question": "How does the 7-day Pro trial work?",
-      "answer": "Pro starts free for 7 days and no credit card is required to begin. If you keep the plan, your card is charged $7 a month from day 8; you can cancel any time before that and pay nothing."
+      "question": "How does the free trial work?",
+      "answer": "Pro starts with a 7-day free trial and no card is needed to begin. The trial page states plainly what happens after it: $7 a month, cancellable at any time, so there is no surprise charge."
     },
     {
       "question": "Can I cancel my plan?",

@@ -18,7 +18,7 @@
     {
       "id": "accounts",
       "title": "Paid plan accounts",
-      "body": "The Pro and Studio plans need an account to keep your saved calculations, comparisons and tracked codes, and sign in uses Google. The account holds your sign-in identity, plan and the items you choose to save. Payment card details are handled by Stripe and never reach this site's servers."
+      "body": "The Pro and Studio plans need an account to keep your saved calculations and CSV export history, and sign in uses Google. The account holds your sign-in identity, plan and the items you choose to save. Payment card details are handled by Stripe and never reach this site's servers."
     },
     {
       "id": "your-files",

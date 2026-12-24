@@ -8,7 +8,7 @@
     {
       "id": "service",
       "title": "What the service is",
-      "body": "Tariff Calculator is a free estimator of US import duty and landed cost, with optional Pro and Studio plans that add saved calculations, saved comparisons and tracked codes. Rates come from versioned snapshots of the official schedule, and each result names the revision and effective date it used."
+      "body": "Tariff Calculator is a free estimator of US import duty and landed cost, with optional Pro and Studio plans that add saved calculations, CSV exports and larger batches. Rates come from versioned snapshots of the official schedule, and each result names the revision and effective date it used."
     },
     {
       "id": "estimates",
@@ -18,7 +18,7 @@
     {
       "id": "plans-billing",
       "title": "Plans, billing and cancellation",
-      "body": "Pro is $7 a month or $70 a year; Studio is $19 a month or $190 a year, each as described on the pricing page. Pro carries a 7-day free trial with no credit card required; unless you cancel, the monthly price is charged when it ends. Plans renew automatically, can be cancelled any time from your account, and stay active until the end of the paid period. Refunds follow the published refund policy."
+      "body": "Pro is $7 a month after a 7-day free trial (no card needed to start), then $7 a month, or $5.83 a month billed $70 a year; Studio is $19 a month, or $15.83 a month billed $190 a year, each as described on the pricing page. Plans renew automatically, can be cancelled any time from your account, and stay active until the end of the paid period. Refunds follow the published refund policy."
     },
     {
       "id": "acceptable-use",

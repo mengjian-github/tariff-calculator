@@ -17,7 +17,7 @@ export function ContentSections({ sections }: { sections: readonly Section[] }) 
             <ol className="step-list">
               {section.steps.map((step, index) => (
                 <li key={index} className="step-list-item">
-                  <h3>{step.title}</h3>
+                  <h3>{step.title.replace(/^\d+\.\s*/, "")}</h3>
                   <p>{inline(step.body)}</p>
                 </li>
               ))}

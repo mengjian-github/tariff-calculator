@@ -1,29 +1,36 @@
 /* Tariff Calculator's own stylesheet: the design's palette, type and motion on top of the kit. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap");
 @import "../app/frame-theme.css";
 
 :root {
-  --brand: #1d4e89; /* customs navy: the brand colour, used as a field on the first screen */
-  --brand-deep: #143761;
-  --brand-tint: #e8eef5; /* the tool's ground: a real field behind the controls */
-  --brand-ink: #0f2440;
-  --ground: #f5f6f8;
+  --brand: #0C7A63; /* customs teal: the brand colour, used as a field on the first screen */
+  --brand-deep: #0A6453;
+  --brand-tint: #DCEAE6; /* the tool's ground: a real field behind the controls */
+  --brand-ink: #14333E;
+  --ground: #E9EFEF;
   --surface: #ffffff;
-  --surface-alt: #eef1f5;
-  --ink: #171d26;
-  --ink-muted: #4d5765;
-  --ink-faint: #6b7482;
-  --line: #d3d9e0;
-  --accent: #b8641a; /* amber seal: the one accent, for offers and highlights */
-  --accent-deep: #9a5315;
-  --accent-tint: #fdf1e2;
-  --radius: 10px;
-  --radius-inner: 4px;
+  --surface-alt: #F3F7F6;
+  --ink: #12272E;
+  --ink-muted: #3C555E;
+  --ink-faint: #5E7379;
+  --line: #C9D6D4;
+  --accent: #8A5A12; /* brass: the one accent, for offers and highlights */
+  --accent-deep: #6F470D;
+  --accent-tint: #F2EAD9;
+  --radius: 9px;
+  --radius-inner: 6px;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
 
 body {
   color: var(--ink);
   background: var(--ground);
+  font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Archivo", "Public Sans", system-ui, sans-serif;
+  letter-spacing: -0.01em;
 }
 
 a {
@@ -95,12 +102,19 @@ samp,
   text-wrap: balance;
 }
 
-/* The footer: its small print sits on the ground. */
+/* The footer: the deep harbour-slate field, light type. */
 .ss-footer {
-  background: var(--surface-alt);
-  border-top: 1px solid var(--line);
+  background: var(--brand-ink);
+  color: #F4F9F8;
+}
+
+.ss-footer a {
+  color: #D6E3E4;
+}
+.ss-footer a:hover {
+  color: #ffffff;
 }
 
 .ss-footer-small {
-  color: var(--ink-muted);
+  color: #A3BEC2;
 }

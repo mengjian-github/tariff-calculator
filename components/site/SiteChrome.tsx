@@ -27,6 +27,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "@/components/Layout";
+import { AccountArea } from "@/components/AccountArea";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
 
@@ -73,6 +74,7 @@ export function SiteHeader({ t, config = siteConfig, currentPath }: {
           />
         }
         links={row.map(linkFor)}
+        actions={<AccountArea />}
         group={group.length ? { label: strings.navMore ?? "More", links: group.map(linkFor) } : undefined}
         menuLabel={strings.navMenu}
       />

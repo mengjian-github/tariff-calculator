@@ -14,6 +14,9 @@ import { data as htsData } from "@/lib/datasets/hts-rates";
 import { track } from "@/lib/shipsite-events";
 import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
 import { Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
+import { LimitCard, OfferCard, PaywallMoments, WaitCompare } from "@/components/Paywall";
+import { entryOffer } from "@/lib/paywall-offer";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 type Row = { label: string; value: number; muted?: boolean };
 
@@ -54,6 +57,8 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
 
   const [quantity, setQuantity] = useState("1");
   const [compare, setCompare] = useState(false);
+  // the plan's Paywall cards below, which read the strings from
+  // uiStringsFor(language) in the body — never this prop, which is removed.
   const [otherValue, setOtherValue] = useState("");
   const [otherQuantity, setOtherQuantity] = useState("1");
   const [otherFreight, setOtherFreight] = useState("");
@@ -65,6 +70,9 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
   const [toast, setToast] = useState<string | null>(null);
   const [phase, setPhase] = useState<"idle" | "working" | "done">("idle");
   const [progress, setProgress] = useState(0);
+  const paywall = entryOffer();
+  // The free plan's monthly CSV allowance (site pricing contract) is 2.
+  const [limitHit, setLimitHit] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
 
   // Conversion step 1 (measurement): each real calculation attempt reports one
@@ -84,6 +92,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
     setResult(null);
     setError(null);
     setToast(null);
+    setLimitHit(false);
     setPhase("idle");
   }
 
@@ -114,6 +123,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
     setAd("");
     setMpf("");
     setCompare(false);
+    setLimitHit(false);
     setOtherValue("");
     setOtherQuantity("1");
     setOtherInsurance("");
@@ -269,7 +279,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
   const state = busy ? "working" : error ? "error" : result ? "success" : "idle";
 
   return (
-    <>
+    <PaywallMoments>
       <div className="duty-frame" data-capability="duty-estimate" data-operation="estimate" data-state={state}
         onChangeCapture={clearResult}>
       <ToolFrame
@@ -311,7 +321,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
               </div>
               <p className="tt-result-note">{result.note}</p>
               <p className="tt-result-lead">{t.dutyAssumptions}</p>
-              <CsvExport key={result.revision} t={t} quotes={result.quotes} />
+              <CsvExport key={result.revision} t={t} quotes={result.quotes} limitHit={limitHit} setLimitHit={setLimitHit} />
             </div>
           ) : null
         }
@@ -436,13 +446,39 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
         <button className="tt-secondary" type="button" onClick={trySample} disabled={busy}>{t.dutyTry}</button>
         </div>
       </ToolFrame>
+      {state === "success" && result && paywall ? (
+        <div className="duty-paywall">
+          <OfferCard
+            moment="result"
+            offer={paywall}
+            title={t.dutyOfferTitle}
+            bullets={t.dutyOfferBullets.split("|")}
+          />
+        </div>
+      ) : null}
+      {limitHit && paywall ? (
+        <div className="duty-paywall duty-paywall-limit">
+          <LimitCard
+            offer={paywall}
+            limit={{ free: FREE_EXPORTS, paid: PRO_EXPORTS, unit: "exports" }}
+            title={t.dutyExportLimitTitle}
+            freeLabel={t.dutyPaywallFreeLabel}
+            paidLabel={t.dutyPaywallPaidLabel}
+            workaround={t.dutyExportWorkaround}
+          />
+        </div>
+      ) : null}
       <div role="status" className="ss-toast" data-state={toast ? "visible" : "hidden"} aria-hidden={!toast}>
         {toast}
       </div>
       </div>
-    </>
+    </PaywallMoments>
   );
 }
+
+/** The free plan's monthly CSV export allowance and Pro's, from the pricing contract. */
+const FREE_EXPORTS = 2;
+const PRO_EXPORTS = 50;
 
 class FixError extends Error {
   fix: string;
@@ -477,7 +513,7 @@ function dutyCsv(quotes: readonly Estimate[]): string {
   }
   return lines.join("\r\n") + "\r\n";
 }
-function CsvExport({ quotes, t }: { quotes: Estimate[]; t: UiStrings }) {
+function CsvExport({ quotes, t, limitHit, setLimitHit }: { quotes: Estimate[]; t: UiStrings; limitHit: boolean; setLimitHit: (v: boolean) => void }) {
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState(t.dutyExportHint);
   const [ready, setReady] = useState(false);
@@ -506,11 +542,13 @@ function CsvExport({ quotes, t }: { quotes: Estimate[]; t: UiStrings }) {
           signal: AbortSignal.timeout(15000),
         });
         if (!stillCurrent()) return;
-        if (response.status === 401 || response.status === 403 || response.status === 429) {
+        if (response.status === 401 || response.status === 403) {
           const reason = await response.json().catch(() => null);
           if (!stillCurrent()) return;
+          const over = reason?.error === "exceeded";
           setMessage(response.status === 401 ? t.dutyExportSignIn
-            : response.status === 429 || reason?.error === "exceeded" ? t.dutyExportLimit : t.dutyExportPlan);
+            : over ? t.dutyExportLimit : t.dutyExportPlan);
+          setLimitHit(over);
           setRetry(false);
           return;
         }

@@ -153,6 +153,31 @@ const primary = {
   dutyErrorGeneric: "Check the highlighted field and try again.",
   dutyToastSaved: "Landed cost estimated. See the breakdown above.",
 
+  // --- the export paywall (DutyTool) ---
+  dutyExportLimitTitle: "CSV export is a paid feature. Sign in with a paid plan to export this estimate.",
+  dutyExportFree: "Free",
+  dutyExportPaid: "Pro",
+  dutyExportUnlimited: "50 a month",
+  dutyExportWorkaround: "Copy the breakdown into a spreadsheet — estimates themselves are free.",
+  /** Paywall card: CSV exports the free plan allows this month (LimitCard). */
+  dutyPaywallFreeExports: "2 a month",
+  dutyPaywallExportsUnit: "CSV exports",
+  dutyPaywallFreeLabel: "Free plan",
+  dutyPaywallPaidLabel: "Pro plan",
+  /** Paywall card: CSV exports the paid plan allows this month (LimitCard). */
+  dutyPaywallPaidExports: "50 a month",
+  dutyWaitTitle: "The free plan takes a little longer",
+  dutyWaitFree: "Free",
+  dutyWaitPaid: "Pro",
+  dutyWaitFreeLabel: "this run",
+  dutyWaitPaidLabel: "typical paid run",
+  dutyWaitFreeSeconds: "4",
+  dutyWaitPaidSeconds: "2",
+  dutyWaitDismiss: "Not now",
+  dutyOfferTitle: "Your CSV export is ready.",
+  dutyOfferBullets:
+    "100 saved calculations and 50 CSV exports a month.|Landed cost with a snapshot and assumptions included.|10 rows per batch, and your rates re-read on every run.",
+
   // --- the HTS lookup (HtsPage) ---
   htsTitle: "HTS lookup",
   htsSearchLabel: "Search the US tariff schedule",

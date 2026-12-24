@@ -7,6 +7,24 @@
 import { useState } from "react";
 
 import type { UiStrings } from "@/lib/ui-strings";
+import { ENTRY_TIER_ID, entryOffer } from "@/lib/paywall-offer";
+
+/** This plan's own checkout link; the contract's entry offer uses its own. */
+function checkoutHref(product: string): string {
+  return `/api/pay/checkout?plan=${product}`;
+}
+
+/** The funnel marks every paid call to action carries. */
+function checkoutMarks(product: string, offerId?: string): Record<string, string> {
+  const marks: Record<string, string> = {
+    "data-shipsite-checkout": "",
+    "data-product": product,
+    "data-shipsite-cta": "",
+    "data-shipsite-moment": "page",
+  };
+  if (offerId) marks["data-shipsite-offer"] = offerId;
+  return marks;
+}
 
 type Tier = {
   product: string;
@@ -23,18 +41,17 @@ const MONTHLY: Tier[] = [
   {
     product: "pro",
     title: "Pro",
-    big: "$14.50",
-    struck: "$29",
-    then: "then $29/mo",
-    billed: "for the first 3 months, billed monthly. Cancel anytime.",
+    big: "$7",
+    then: "after a 7-day free trial, then $7/mo",
+    billed: "no card needed to start. Cancel anytime.",
     lead: "For importers who quote a handful of shipments at a time.",
     featured: true,
   },
   {
-    product: "business",
-    title: "Business",
-    big: "$69",
-    then: "$69/mo",
+    product: "studio",
+    title: "Studio",
+    big: "$19",
+    then: "$19/mo",
     billed: "billed monthly. Cancel anytime.",
     lead: "For brokers and larger catalogs that run bigger batches.",
   },
@@ -44,22 +61,24 @@ const YEARLY: Tier[] = [
   {
     product: "pro-yearly",
     title: "Pro yearly",
-    big: "$24",
-    then: "$24/mo",
-    billed: "billed $290 yearly. Save about 17% against monthly billing.",
+    big: "$5.83",
+    then: "$5.83/mo",
+    billed: "billed $70 yearly. Save about 17% against monthly billing.",
     lead: "The same Pro features on annual billing.",
   },
   {
-    product: "business-yearly",
-    title: "Business yearly",
-    big: "$57.50",
-    then: "$57.50/mo",
-    billed: "billed $690 yearly. Save about 17% against monthly billing.",
-    lead: "The same Business features on annual billing.",
+    product: "studio-yearly",
+    title: "Studio yearly",
+    big: "$15.83",
+    then: "$15.83/mo",
+    billed: "billed $190 yearly. Save about 17% against monthly billing.",
+    lead: "The same Studio features on annual billing.",
   },
 ];
 
 function TierCard({ tier, t }: { tier: Tier; t: UiStrings }) {
+  const lead = tier.product === ENTRY_TIER_ID;
+  const href = lead ? entryOffer()?.href ?? checkoutHref(tier.product) : checkoutHref(tier.product);
   return (
     <article className={tier.featured ? "tier-card tier-card-featured" : "tier-card"}>
       <h3>{tier.title}</h3>
@@ -69,15 +88,31 @@ function TierCard({ tier, t }: { tier: Tier; t: UiStrings }) {
         <span className="tier-unit">{t.pricingPerMonth}</span>
         {tier.struck ? <s className="tier-struck">{tier.struck}</s> : null}
       </p>
-      <p className="tier-then">{tier.struck ? tier.then : null}</p>
+      <p className="tier-then">{tier.then}</p>
       <p className="tier-billed">{tier.billed}</p>
       <ul className="tier-points">
-        <li>
-          {tier.product.startsWith("business")
-            ? "500 saved calculations · 200 CSV exports /mo · 50 rows per batch"
-            : "100 saved calculations · 50 CSV exports /mo · 10 rows per batch"}
-        </li>
+        {tier.product.startsWith("studio") ? (
+            <>
+              <li>300 saved calculations</li>
+              <li>100 tracked HTS codes</li>
+              <li>CSV exports, 100 rows per batch</li>
+            </>
+          ) : (
+            <>
+              <li>50 saved calculations</li>
+              <li>20 tracked HTS codes</li>
+              <li>CSV exports, 10 rows per batch</li>
+            </>
+          )}
       </ul>
+      <a
+        className={lead ? "ss-primary tier-buy" : "ss-secondary tier-buy"}
+        href={href}
+        {...(lead ? checkoutMarks(ENTRY_TIER_ID, entryOffer()?.id) : {})}
+      >
+        {lead && entryOffer() ? entryOffer()!.button : t.pricingChooseYearly}
+      </a>
+      {lead ? <p className="tier-terms">{entryOffer()?.terms}</p> : null}
     </article>
   );
 }
@@ -115,12 +150,12 @@ export function PricingTiers({ t }: { t: UiStrings }) {
           <TierCard key={tier.product} tier={tier} t={t} />
         ))}
       </div>
-      {/* The shared feature and the free-first status belong to every plan,
-          so each is stated once for the whole grid, not once per card. */}
+      {/* The shared feature belongs to every plan, so it is stated once for
+          the whole grid, not once per card. */}
       <ul className="tier-points">
         <li>Full HTS snapshot search and duty breakdowns</li>
       </ul>
-      <p className="tier-cta tier-cta-soon">Plans open soon — nothing to buy today</p>
+      <p className="tier-compare">Also available: Studio at $19/mo.</p>
     </div>
   );
 }
