@@ -1,62 +1,40 @@
 {
-  "title": "Terms of Use — Tariff Calculator",
-  "description": "Estimates are not legal advice. How the site uses USITC tariff snapshots, accounts, and billing.",
-  "h1": "Terms of Use",
-  "heroText": "The short version: estimates here are informational, built from official tariff snapshots, and never a substitute for a customs broker's judgment.",
+  "title": "Terms of Service",
+  "description": "The terms for using Tariff Calculator: estimates are informational and not legal advice, paid plans are billed monthly or yearly and can be cancelled any time.",
+  "h1": "Terms of Service",
+  "heroText": "By using Tariff Calculator you accept these terms. They say plainly what the tool is, what its estimates are, and what a paid plan commits you to.",
   "ctas": [],
   "sections": [
     {
+      "id": "service",
+      "title": "What the service is",
+      "body": "Tariff Calculator is a free estimator of US import duty and landed cost, with optional Pro and Studio plans that add saved calculations, saved comparisons and tracked codes. Rates come from versioned snapshots of the official schedule, and each result names the revision and effective date it used."
+    },
+    {
       "id": "estimates",
-      "title": "What an estimate is and is not",
-      "body": "Every result is an estimate for planning, not a binding duty determination, legal advice, or a quote for what U.S. Customs and Border Protection will assess.",
-      "items": [
-        {
-          "title": "What the estimate covers",
-          "body": "A result covers the import duty rates the HTS snapshot records for your code on the entry date you choose: the base MFN rate, Section 301 where it applies to the country of origin you enter, and antidumping duty or exclusion notes where the snapshot carries them, plus the merchandise processing fee. It excludes goods-specific taxes the snapshot does not record."
-        },
-        {
-          "title": "Editable rates and assumptions",
-          "body": "Where a rate is unknown, the tool shows the gap rather than assuming zero, and you can enter a rate manually. The assumptions you set are yours to justify; the tool reports them honestly in the result."
-        }
-      ]
+      "title": "Estimates, not rulings",
+      "body": "Results are informational estimates and are not legal advice. The binding classification and duty for any entry are determined by US Customs and Border Protection; you remain responsible for your own filings and should confirm figures with a licensed customs broker before relying on them commercially."
     },
     {
-      "id": "data-sources",
-      "title": "Where the rates come from",
-      "body": "Rate data comes from snapshots of the official Harmonized Tariff Schedule published by the United States International Trade Commission (USITC). Each snapshot is versioned with its effective dates, revision and notes, so an estimate can be traced to the version it used. Rates change; always confirm the duty due with U.S. Customs and Border Protection before entry. The [HTS lookup](/hts/) page shows each code with its effective dates and source links."
+      "id": "plans-billing",
+      "title": "Plans, billing and cancellation",
+      "body": "Pro is $7 a month or $70 a year; Studio is $19 a month or $190 a year, each as described on the pricing page. Pro carries a 7-day free trial with no credit card required; unless you cancel, the monthly price is charged when it ends. Plans renew automatically, can be cancelled any time from your account, and stay active until the end of the paid period. Refunds follow the published refund policy."
     },
     {
-      "id": "accounts-billing",
-      "title": "Accounts and billing",
-      "body": "The free tool needs no account. Paid plans are billed as described on the [pricing page](/pricing/), cancellations and refunds follow the [refund and cancellation policy](/refund/), and the [privacy policy](/privacy/) covers the data a paid account stores."
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the site for lawful estimating and do not attempt to disrupt it, scrape the datasets at scale, or misrepresent the service as affiliated with any government agency. The schedule data itself is a US government publication."
     },
     {
       "id": "liability",
-      "title": "No warranty",
-      "body": "The site is provided as is. To the fullest extent the law allows, the owner is not liable for losses from decisions made on an estimate, including underpaid or overpaid duty, missed entry deadlines, or shipping choices. If a rate on the site is wrong, tell us through the [contact page](/contact/) and it will be checked against the snapshot it came from."
+      "title": "Liability and changes",
+      "body": "The service is provided as is, without warranty, and the owner is not liable for losses from decisions made on an estimate. Features, plans and these terms may change; continued use after a change means acceptance of it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://tariff-calculator.net/terms/#article",
-        "headline": "Terms of Use",
-        "author": {
-          "@id": "https://tariff-calculator.net/#org"
-        },
-        "publisher": {
-          "@id": "https://tariff-calculator.net/#org"
-        },
-        "url": "https://tariff-calculator.net/terms/"
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://tariff-calculator.net/#org",
-        "name": "Tariff Calculator",
-        "url": "https://tariff-calculator.net/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "url": "https://tariff-calculator.net/terms/"
   }
 }

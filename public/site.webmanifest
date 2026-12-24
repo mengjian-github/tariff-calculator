@@ -1,11 +1,11 @@
 {
   "name": "Tariff Calculator",
   "short_name": "Tariff Calculator",
-  "description": "Itemized US import duty and landed cost by HTS code from a dated official USITC snapshot. Freight kept separate, per-unit cost, two suppliers compared. Free, no sign-up.",
+  "description": "Free US import duty and landed cost calculator by HTS code. Every rate itemized with version, effective date and source. No sign-up, runs in your browser.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#e7ebef",
-  "theme_color": "#e7ebef",
+  "background_color": "#e9efef",
+  "theme_color": "#e9efef",
   "icons": [
     {
       "src": "/favicon.svg",

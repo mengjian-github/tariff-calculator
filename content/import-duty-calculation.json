@@ -1,177 +1,123 @@
 {
-  "title": "Import Duty Calculation: Formula and Fee Layers",
-  "description": "How to calculate US import duty: the formula, customs value, MFN rate, MPF and HMF caps, additional duty layers, and how to check each figure.",
-  "h1": "Import Duty Calculation: US Duty Formula and Fee Layers",
-  "heroText": "The full import duty calculation in one line: customs value × duty rates for each duty layer, plus the Merchandise Processing Fee, plus the Harbor Maintenance Fee where it applies, plus any additional duty layer the snapshot confirms for your entry date and origin — that sum, together with freight and insurance, is the landed cost of the shipment. Every term above is defined below before it is used, and every figure is checkable against the published snapshot. Run the formula yourself in the calculator, or follow the steps first.",
+  "title": "Import Duty Calculation — How It Works, Step by Step",
+  "description": "How US import duty calculation works: classify your goods, set the customs value, apply the HTS rate, add Chapter 99 measures, then freight and insurance for landed cost.",
+  "h1": "Import Duty Calculation — How It Works, Step by Step",
+  "heroText": "US import duty is not one number on a price tag. It is a classification, a value, a base rate and usually one or more additions, each with its own basis. This guide walks the [tariff calculator](/)'s method step by step, so you can check any estimate the tool gives you and read a broker's paperwork with confidence.",
   "ctas": [
     {
-      "label": "Estimate duty and landed cost",
+      "label": "Run my calculation",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Look up an HTS code and its rate",
-      "href": "/hts-code-duty-rate/"
     }
   ],
   "sections": [
     {
-      "id": "formula",
-      "title": "The formula, stated once",
-      "body": "Here is the calculation in full. Landed cost = (customs value × the sum of duty rates for every duty layer that applies to this code, origin and entry date) + MPF + HMF, where it applies, + freight + insurance. Each layer is computed on the same customs value, and each fee is its own row rather than folded into the duty rate. The terms, defined before use:",
-      "items": [
+      "id": "steps",
+      "title": "The calculation, in order",
+      "body": "The order matters: a wrong classification invalidates every number after it, and the additions in step four can exceed the base rate itself.",
+      "steps": [
         {
-          "title": "Customs value",
-          "body": "The base every duty layer and the MPF are calculated on — normally the price actually paid for the merchandise. It is an input you supply, not something the schedule sets."
+          "title": "1. Classify the goods with an HTS code",
+          "body": "Find the 10-digit code that fits your product (see [HTS code lookup](/hts/) if you do not have one). The code determines the general rate, the unit of quantity and which Chapter 99 measures can apply."
         },
         {
-          "title": "Duty layer",
-          "body": "A single rate applied to the customs value. A shipment can carry more than one: the base MFN rate, plus additional layers such as a Section 301 measure where the snapshot confirms one for your origin and date."
+          "title": "2. Set the customs value",
+          "body": "Duty is charged on the customs value: for most imports the transaction value, the price actually paid, adjusted for assists, commissions and packing. It does not include international freight and insurance."
         },
         {
-          "title": "MPF (Merchandise Processing Fee)",
-          "body": "An ad valorem fee on the customs value, subject to a per-entry minimum and maximum."
+          "title": "3. Apply the general rate",
+          "body": "The general rate from the schedule line is applied to the customs value, converted to dollars at the exchange rate in force, or per the line's specific unit where duty is charged per kilogram or dozen."
         },
         {
-          "title": "HMF (Harbor Maintenance Fee)",
-          "body": "A separate fee on the cargo value, applied to eligible ocean shipments entering a harbor subject to it."
+          "title": "4. Check Chapter 99 measures",
+          "body": "Section 301 and Section 232 measures add a percentage based on the country of origin or the product. Each addition is itemized on its own line with its own effective date, never folded into the base rate."
         },
         {
-          "title": "Freight and insurance",
-          "body": "Inputs you supply. They are added to produce the landed cost but are not part of the duty base."
+          "title": "5. Add customs fees for formal entries",
+          "body": "Entries above CBP's formal-entry threshold also carry a merchandise processing fee, and ocean shipments a harbor maintenance fee. Both are percentages of value — the merchandise processing fee 0.3464% of entered value with an annually adjusted minimum and maximum — and they are part of the entry cost though not duty."
+        },
+        {
+          "title": "6. Separate freight and insurance for landed cost",
+          "body": "Freight and insurance are not dutiable, so the calculation keeps them apart from duty and adds them at the end. Landed cost is customs value plus duty plus additions plus fees plus freight and insurance, divided across your quantity."
         }
       ]
     },
     {
-      "id": "customs-value",
-      "title": "What customs value includes",
-      "body": "Customs value is normally transaction value: the price actually paid or payable for the merchandise, adjusted by the additions the valuation rules require and reduced by the deductions they allow — which is why it is not always identical to the invoice total you see. What enters it is the cost of the goods themselves plus those required additions; what stays out is international freight and insurance, which are added later when the landed cost is assembled. That separation is deliberate: the duty base and the landed cost total are two different numbers, and conflating them is the most common source of an over- or under-stated duty figure. Enter customs value, freight and insurance as three separate fields in the calculator rather than one combined amount."
+      "id": "per-unit",
+      "title": "Per unit cost and comparing suppliers",
+      "body": "Dividing the total across quantity turns the estimate into a buying decision. Per unit cost shows what each piece really costs with duty, fees and freight spread over it; running the same calculation for a second supplier shows whether a lower unit price survives a higher duty rate or a Chapter 99 measure on its origin. The calculator itemizes each line so you can see which supplier wins on duty and which on price."
     },
     {
-      "id": "mfn-rate",
-      "title": "How the base rate is fixed",
-      "body": "The MFN base rate is not a number you pick. The 10-digit HTS code and the country of origin together select it: the code fixes the product line, and the origin fixes which rate column on that line applies — general, special, or a column reserved for a specific country. Both must be right; a correct code with the wrong origin returns a rate for the wrong country. If you do not yet know the 10-digit code for your product, find it on the [HTS lookup page](/hts/), then read that line's rate column by column on the [duty rate page](/hts-code-duty-rate/) before you price the shipment. One more thing the rate carries: a dated snapshot. The rate shown belongs to the snapshot that was in force on your entry date, with its revision and effective dates attached to the line — the same code on a different date can legitimately return a different rate."
+      "id": "manual-rate",
+      "title": "When the rate is not on the schedule: manual rate",
+      "body": "Sometimes the right rate is not in the snapshot at all: an exclusion you know applies, a special program rate you qualify for, or a measure too new for the dataset. Rather than assuming zero, the calculator lets you enter a manual rate and labels every line it comes from, so the estimate stays honest about what was assumed instead of silently underestimating duty."
     },
     {
-      "id": "fee-layers",
-      "title": "MPF and HMF as an algorithm",
-      "body": "Treat the two fees as rules to run, not numbers to remember. Each has a published rate and a published cap for the snapshot in force, and the snapshot carries them — the calculator reads them from there rather than hard-coding a figure you would have to keep current yourself.",
-      "items": [
-        {
-          "title": "MPF, step by step",
-          "body": "Compute the ad valorem fee on the customs value at the published rate for the entry, then apply the per-entry minimum: if the result falls below it, the minimum stands. Then apply the per-entry maximum: if it exceeds it, the maximum stands. Minimum and maximum are checked in that order, so a small entry pays the minimum and a large entry pays the maximum, with the rate applying only in between."
-        },
-        {
-          "title": "HMF, step by step",
-          "body": "HMF applies only to eligible ocean shipments entering a harbor subject to the fee. If the shipment is not eligible, no HMF row appears — it is omitted, not set to zero as a line that was considered and rejected. Where it applies, it is a percentage of the cargo value at the published rate, with its own cap."
-        },
-        {
-          "title": "Where the exact rates and caps come from",
-          "body": "Read them from the snapshot for your entry date on the site, each row carrying its source link. This page does not restate figures that the snapshot already states once."
-        }
-      ]
+      "id": "limits",
+      "title": "What an estimate is not",
+      "body": "These numbers inform buying and budgeting decisions; they do not bind anyone. CBP determines the duty actually owed, classifications can be disputed, and appraised value can differ from invoice value. No output here is legal advice."
     },
     {
-      "id": "additional-layers",
-      "title": "Why additional duty layers depend on date and origin",
-      "body": "Section 301 and similar measures are not properties of a code. They attach to a country of origin and take and lose effect on specific dates, so a layer loads only when both the origin and the entry date match what the measure covers. This is why origin and entry date are inputs rather than metadata: the same code, same value, different origin can carry a completely different duty stack. The rule for layers the snapshot cannot confirm: an unconfirmed layer is marked unconfirmed and left out of the arithmetic. It is never filled in as zero, because zero asserts that no duty applies — a claim this page has no basis to make. An unconfirmed layer means the estimate is incomplete, and it is shown as incomplete."
-    },
-    {
-      "id": "worked-example",
-      "title": "A worked example, input to checked output",
-      "body": "Take a shipment through the formula end to end, using the field set the calculator accepts: 10-digit HTS code, country of origin, entry date, customs value, international freight, insurance, quantity. The second worked case on the [examples page](/examples/) is the same procedure with its tables printed in full — stacked measure, separate duty rows, per-unit division — so it is the better place to check the arithmetic line by line. The sequence here is what you verify against it:",
-      "items": [
-        {
-          "title": "1. Fix the rate",
-          "body": "Read the 10-digit code and origin into the snapshot and take the MFN general rate for your entry date, noting the revision and effective dates on the line."
-        },
-        {
-          "title": "2. Assemble the duty layers",
-          "body": "Confirm whether an additional layer loads for that origin and date. If the snapshot confirms it, add its rate to the MFN rate; if it cannot, mark the layer unconfirmed and leave it out."
-        },
-        {
-          "title": "3. Compute duty",
-          "body": "Multiply the customs value by the combined duty rate. This row is the duty; it does not yet include fees or freight."
-        },
-        {
-          "title": "4. Run the fee rules",
-          "body": "Apply MPF at its rate with the minimum and maximum checked in order; add HMF only if the shipment is an eligible ocean movement."
-        },
-        {
-          "title": "5. Assemble and check",
-          "body": "Add duty, MPF, HMF, freight and insurance for the landed cost; divide by quantity for the per-unit figure. Then compare every result line in the calculator against steps 1 to 4 — the rates should trace to their snapshot rows, the fee rows should show their caps engaged or not, and no line should exist that you cannot point at a source for."
-        }
-      ]
-    },
-    {
-      "id": "check-it-yourself",
-      "title": "Check it yourself in the tool",
-      "body": "The calculator takes origin, HTS code, entry date, customs value, freight, insurance and quantity, and returns each charge as its own line with its rate, its base and its amount — which is what makes step 5 possible. Enter the seven fields, read the result lines top to bottom, and match them against the formula at the top of this page. If a line disagrees with your hand calculation, the input that differs is the one to re-check, and the input order above is the order to check it in.",
-      "items": [
-        {
-          "title": "Where to start",
-          "body": "Run the same shipment on the [home page](/), then compare it against the printed tables on the [examples page](/examples/)."
-        },
-        {
-          "title": "Where to fix a rate",
-          "body": "If a rate looks wrong, the code and origin are the suspects — take them to the [HTS lookup page](/hts/) and the [duty rate page](/hts-code-duty-rate/) and read the line directly."
-        }
-      ]
-    },
-    {
-      "id": "common-errors",
-      "title": "Five ways the calculation goes wrong",
-      "body": "Each of these produces a confident-looking number that is wrong, and each is caught by one of the checks above.",
-      "items": [
-        {
-          "title": "Entry date off by a change date",
-          "body": "Rate layers take and lose effect on specific dates, so an entry date one day either side of a change can load a different stack. Fix: confirm the entry date is the actual date of entry, not the invoice or order date."
-        },
-        {
-          "title": "Wrong country of origin",
-          "body": "Origin picks the rate column and decides whether an additional layer loads. Fix: verify origin against the shipping documents before you trust any rate."
-        },
-        {
-          "title": "Fee caps ignored",
-          "body": "Applying the MPF rate without the minimum and maximum misstates small and large entries in opposite directions. Fix: check that the fee row shows which bound, if either, engaged."
-        },
-        {
-          "title": "Freight double-counted",
-          "body": "Adding freight to the duty base and again to the landed cost inflates both. Fix: confirm freight appears once, in the landed cost assembly, and never inside customs value."
-        },
-        {
-          "title": "Unknown layers filled with zero",
-          "body": "Writing zero for a layer the snapshot cannot confirm asserts that no duty applies. Fix: treat unconfirmed as incomplete — leave it out of the arithmetic and mark the estimate incomplete."
-        }
-      ]
-    },
-    {
-      "id": "faq",
-      "title": "Frequently asked questions",
-      "body": "Four questions this page gets that the sections above do not answer.",
-      "items": [
-        {
-          "title": "Does the duty rate ever apply to freight and insurance?",
-          "body": "No. Duty and MPF are calculated on the customs value alone; freight and insurance enter only at the landed cost assembly, where they are added once alongside duty, MPF and HMF."
-        },
-        {
-          "title": "What if my shipment is not ocean freight?",
-          "body": "HMF applies only to eligible ocean shipments entering a harbor subject to the fee. For other modes the HMF row is omitted entirely rather than appearing with a zero amount."
-        },
-        {
-          "title": "Can I rely on this figure when the shipment actually enters?",
-          "body": "No. This is an estimate for planning and quoting, not legal or customs advice, and it does not classify your product. Where this page and the official schedule ever disagree, the official schedule governs."
-        },
-        {
-          "title": "What does an unconfirmed layer mean for my total?",
-          "body": "It means the total is incomplete rather than final. The estimate excludes that layer, marks it unconfirmed, and should be treated as a floor until the layer is confirmed for your origin and entry date."
-        }
-      ]
-    },
-    {
-      "id": "snapshot",
-      "title": "Snapshot and notice",
-      "body": "Rates, fee rates and caps on this page are read from the published snapshot for the entry date you supply; the snapshot version and last-updated date are shown with the data. Any third-party figure cited here keeps its published source and date alongside it, and figures whose source and date cannot be stated are omitted rather than approximated. This estimate is not a customs ruling and not legal advice."
+      "id": "try",
+      "title": "Run one yourself",
+      "body": "The fastest way to understand the method is to watch the itemized lines appear. The calculator on the [home page](/) does each step above in one pass and shows its work line by line."
     }
-  ]
+  ],
+  "faq": [
+    {
+      "question": "What is the formula for import duty calculation?",
+      "answer": "Duty equals the customs value multiplied by the ad valorem rate, plus any specific duty per unit from the HTS line, plus each Chapter 99 addition on the same value. Fees, freight and insurance sit outside duty and are added afterwards for landed cost."
+    },
+    {
+      "question": "Is freight and insurance part of the dutiable value?",
+      "answer": "No. US customs value is based on the price paid for the goods and does not include international freight and insurance. They belong in landed cost, which is why the calculator reports duty and freight as separate lines."
+    },
+    {
+      "question": "What fees do I pay besides duty?",
+      "answer": "Formal entries carry a merchandise processing fee, ocean shipments a harbor maintenance fee, and both are ad valorem percentages of value: the merchandise processing fee is 0.3464% of the entered value (with an annually adjusted minimum and maximum), and the harbor maintenance fee is 0.125% of the value of commercial cargo carried by vessel."
+    },
+    {
+      "question": "Why does my duty differ from another calculator's estimate?",
+      "answer": "Usually a trade measure: one tool folded a Section 301 addition into the base rate, another assumed an unknown exclusion was zero. This calculator itemizes every rate line with its date and never fills an unknown rate with zero, so differences between tools are visible instead of hidden."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Import Duty Calculation — How It Works, Step by Step",
+        "author": {
+          "@type": "Organization",
+          "name": "Tariff Calculator"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tariff Calculator"
+        },
+        "url": "https://tariff-calculator.net/import-duty-calculation/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the formula for import duty calculation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Duty equals the customs value multiplied by the ad valorem rate, plus any specific duty per unit from the HTS line, plus each Chapter 99 addition on the same value."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is freight and insurance part of the dutiable value?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. US customs value does not include international freight and insurance; they belong in landed cost."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

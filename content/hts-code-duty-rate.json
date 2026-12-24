@@ -1,94 +1,111 @@
 {
-  "title": "HTS Code Duty Rate — Look Up the Rate for a Code",
-  "description": "How an HTS code maps to a US import duty rate, where to check the current rate, and a worked example you can verify line by line.",
-  "h1": "HTS code duty rate: how to find the rate for your code",
-  "heroText": "The duty rate for an HTS code is the rate printed on that code's line in the US tariff schedule. Enter the code below and the calculator shows the rate line from a versioned official snapshot, with the snapshot version, effective date and a link to the official entry beside every figure.",
+  "title": "HTS Code Duty Rate — Look Up the Rate for Your Code",
+  "description": "Already know your HTS code? Look up its general duty rate, effective date and Chapter 99 additions in one place, with the exact basis shown for every figure.",
+  "h1": "HTS Code Duty Rate",
+  "heroText": "You have the code; you need the number and its basis. Enter a known HTS code to see its general duty rate, any special rates, the effective date of the current rate and the snapshot it came from — without filling in a full landed-cost estimate first.",
   "ctas": [
     {
-      "label": "Look up the rate for your code",
-      "href": "/hts-code-duty-rate/#tool",
+      "label": "Look up my rate",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "Search the tariff schedule",
-      "href": "/hts/"
+      "label": "See worked examples",
+      "href": "/examples/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "Look up the rate for a code",
-      "body": "This page's calculator is preset for one job: enter an HTS code and an entry date, and it renders the rate lines for that code. Each line names the snapshot version it came from, the date that version took effect, and links to the official source entry, so every figure can be checked against the schedule rather than taken on trust. If the snapshot cannot confirm a layer, it is flagged as unconfirmed — never silently counted as zero. When you know the product but not the code, the [HTS lookup](/hts/) search finds it first, and you can bring the 10-digit result straight back here."
-    },
-    {
-      "id": "code-structure",
-      "title": "From chapter to rate line",
-      "body": "A US HTS number narrows step by step, and each step cuts the field of candidate rate lines. The first two digits name the chapter of the schedule, digits three to four the heading inside it, digits five to six the international subheading that most trading partners share, and the final four digits pin down the US statistical suffix — the rate line, the only level the printed duty rate attaches to. Read the ladder on a real code:",
-      "table": {
-        "caption": "How each part of 9401.61.4010 locates the rate line",
-        "columns": ["Digits", "What they name", "In 9401.61.4010"],
-        "rows": [
-          { "cells": ["2", "Chapter of the schedule", "94 — furniture, bedding and lamps"] },
-          { "cells": ["4", "Heading inside the chapter", "9401 — seats"] },
-          { "cells": ["6", "International subheading", "9401.61 — upholstered seats with wooden frames"] },
-          { "cells": ["10", "US rate line (statistical suffix)", "9401.61.4010 — the line the duty rate is printed on"] }
-        ],
-        "lastCheckedAt": "2026-12-21"
-      }
-    },
-    {
-      "id": "rate-lines",
-      "title": "General (MFN) rate vs special and column 2 lines",
-      "body": "The rate line carries three columns, and each one answers a different question about the same merchandise.",
+      "id": "what-shown",
+      "title": "What the lookup shows for your code",
+      "body": "One code, one page of facts. Every figure names where it comes from so you can take it to your broker or your filing.",
       "items": [
         {
-          "title": "General (MFN) rate",
-          "body": "The default rate on the line, applying to goods from countries entitled to normal trade relations treatment. This is the rate the calculator reads from the snapshot unless you override it under More options."
+          "title": "General rate",
+          "body": "The ad valorem percentage, or the specific duty per unit, that applies to most imports under the code as of its effective date."
         },
         {
-          "title": "Special rates",
-          "body": "Reduced or free rates under preference programs, claimed at entry with proof of origin. The calculator lists the special rates the snapshot records on the line; whether your shipment qualifies for one is an eligibility call the estimate leaves to you."
+          "title": "Special rates and Chapter 99",
+          "body": "Trade-program rates and Chapter 99 measures are listed separately, never merged into one blended number: an addition under Section 301 shows as its own line with its own date."
         },
         {
-          "title": "Column 2 rate",
-          "body": "The rate that applies to countries without normal trade relations treatment. It is high and rarely relevant, but it is part of the printed line, so the estimate keeps it visible rather than hiding it."
+          "title": "Effective date and revision",
+          "body": "The date the current rate took effect and the schedule revision it belongs to, so a figure from before a proclamation is never presented as today's rate."
         }
       ]
     },
     {
-      "id": "worked-example",
-      "title": "A worked example, line by line",
-      "body": "Take code 9401.61.4010 — upholstered wooden seats for non-industrial use — entered from China. The snapshot's general rate for this line is 3.2%, so on a shipment value of $1,000 the base duty layer computes to $32.00. The result shows that figure with the snapshot version and effective date beside it, and a link that opens the official rate entry so you can read the line yourself. The same result screen then adds the layers the 3.2% alone does not cover: the merchandise processing fee and harbor maintenance fee as their own lines, and the Section 301 layer for this origin — each either confirmed against the snapshot with its own source link, or flagged as unconfirmed rather than treated as zero. For two complete, reproducible examples you can rerun yourself, see the [tariff calculation examples page](/examples/).",
+      "id": "why-rate-differs",
+      "title": "When your entry rate differs from the lookup",
+      "body": "The general rate is the starting point, not always the answer. Duty on an actual entry can differ from the base rate for reasons the schedule line alone does not carry.",
       "items": [
         {
-          "title": "Every layer traceable",
-          "body": "The 3.2% line, the fee lines and the 301 layer each carry the snapshot version, effective date and official source link, so the whole estimate can be verified against the schedule, not just the headline rate."
+          "title": "Chapter 99 additions",
+          "body": "Section 301 measures on goods from specific origins and Section 232 measures on specific products add percentages on top of the general rate, and they change by proclamation with their own effective dates."
+        },
+        {
+          "title": "Origin and qualification",
+          "body": "A special or preferential rate applies only where the goods qualify under a program's origin rules; shipping from one country does not make goods originate there."
+        },
+        {
+          "title": "Exclusions and revivals",
+          "body": "Exclusions from trade measures come and go. An excluded product pays the base rate; the same product two weeks later may not, which is why every rate carries its date."
         }
       ]
     },
     {
-      "id": "change-date",
-      "title": "Change the entry date, check the revision",
-      "body": "Rates take and lose effect on dates, so the entry date is part of the answer, not an afterthought. Enter a different date in the calculator above and the rate lines reload from the snapshot that was in force on that date: a trade-measure layer can appear or disappear, and the effective date printed beside the rate line moves with the revision. The estimate always names the date it priced, so two results priced on two dates can be compared honestly. To read the schedule itself rather than the preset estimate — the same code's line across headings, with the wording that decides the rate — search it on the [HTS lookup page](/hts/)."
-    },
-    {
-      "id": "to-total",
-      "title": "From a duty rate to total duty",
-      "body": "The rate on the line prices the merchandise, but it is not yet the bill: three further layers sit around it, and each is priced on its own base. Merchandise processing fee: an entry-level fee charged on the customs value of most formal entries, whatever the code's rate. Harbor maintenance fee: a separate percentage charge on cargo value, applied to ocean shipments entering a harbor subject to the fee. Additional layers: trade measures such as Section 301, keyed to country of origin and entry date — shown with its own source link when the snapshot confirms it, flagged as unconfirmed when it cannot, never folded silently into zero. For the formula and every fee layer spelled out — customs value, MFN rate, MPF and HMF caps, additional duty layers, and the date snapshots behind them — read the [import duty calculation guide](/import-duty-calculation/). To price the full landed cost with freight and insurance split out and two suppliers compared side by side, open the [main tariff calculator](/). This is an estimate for research, not legal or customs advice: the snapshot's last-updated date is shown with the results, and if a figure here and the official schedule ever disagree, the official schedule governs."
+      "id": "basis",
+      "title": "Rates you can trace",
+      "body": "This lookup reads verified snapshots of the official schedule published by [the US International Trade Commission](https://hts.usitc.gov), shipped with the site as versioned datasets. When the schedule changes, a new snapshot ships and old results keep the revision they were read from."
     }
   ],
   "faq": [
     {
-      "question": "Why does the calculator need the entry date when the rate is on the code's line?",
-      "answer": "Because the layers around the line are dated: trade measures such as Section 301 take effect and change on specific dates, so the same code can carry different total layers depending on when the goods are entered. The estimate names the entry date it priced alongside the snapshot version."
+      "question": "Where does the duty rate come from?",
+      "answer": "From snapshots of the official Harmonized Tariff Schedule published by the US International Trade Commission. Each result names the schedule revision it was read from and the effective date of the rate, so the basis of every figure is on the page."
     },
     {
-      "question": "What happens if the snapshot has no rate for my code?",
-      "answer": "The estimate says so. Anything the snapshot cannot confirm — a rate, a fee or a trade-measure layer — is flagged as unconfirmed in the result, never counted as zero."
+      "question": "Why is my rate higher than the one shown here?",
+      "answer": "Most often a Chapter 99 addition applies: Section 301 tariffs on goods from particular origins or Section 232 tariffs on particular products sit on top of the general rate. The lookup lists these separately from the base rate so you can see both."
     },
     {
-      "question": "Which of the three columns on the line will my shipment actually pay?",
-      "answer": "In most cases the general (MFN) column, because most origins hold normal trade relations treatment. A special rate applies only if your shipment qualifies under the program printed in the special column and you claim it at entry; the column 2 rate applies only to origins without normal trade relations treatment."
+      "question": "Can I file my entry with the rate shown here?",
+      "answer": "This site is an estimating tool and gives no legal advice. Rates shown are informative; the binding classification and rate for an entry are determined by US Customs and Border Protection, and brokers confirm them against the schedule in force on the entry date."
+    },
+    {
+      "question": "What happens when a rate changes?",
+      "answer": "The site ships a new versioned dataset when the official schedule changes, and results show the effective date of the rate they used. Re-running a saved calculation after a change shows the new rate with its new date, never the old figure silently."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "HTS Code Duty Rate",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://tariff-calculator.net/hts-code-duty-rate/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where does the duty rate come from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "From snapshots of the official Harmonized Tariff Schedule published by the US International Trade Commission, named with its revision and the rate's effective date."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -1,331 +1,118 @@
 {
-  "title": "HTS Lookup — Search the US Tariff Schedule",
-  "description": "Look up any US HTS code in seconds: search the official tariff schedule, see the current duty rate for each match, and open the source entry.",
-  "h1": "HTS Lookup — Search the US Tariff Schedule",
-  "heroText": "Type a description or a 10-digit code to search the US Harmonized Tariff Schedule. Each match shows its full code and the duty rate the current snapshot carries for it, with the snapshot's revision number, effective dates and a link to the official entry. Pick a result to send it straight into the duty and landed cost estimate.",
+  "title": "HTS Code Lookup — Search the US Tariff Schedule",
+  "description": "Search the official US HTS schedule by keyword or code to find your HTS code, its general duty rate and chapter notes. Free, anonymous, no sign-up.",
+  "h1": "HTS Code Lookup — Search the US Tariff Schedule",
+  "heroText": "The tool on the home page can estimate your landed cost, but first you need a code. Search here by product name, material or 6–10 digit code to find the HTS code that fits your goods, then take it to the [tariff calculator](/) for a full estimate.",
   "ctas": [
     {
-      "label": "Search the tariff schedule",
-      "href": "/hts/",
-      "primary": true
-    },
-    {
-      "label": "Estimate duty and landed cost",
+      "label": "Estimate my landed cost",
       "href": "/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "Search the US tariff schedule",
-      "body": "Search by product description or by code, at any length from two digits to ten. Results come from a versioned snapshot of the official schedule, so every line carries the revision it was taken from and the date that revision took effect.",
-      "items": [
+      "id": "how-search",
+      "title": "How to find your code",
+      "body": "Classification starts broad and narrows. [US International Trade Commission](https://hts.usitc.gov) publishes the schedule this search runs on, and it is organised so that each level of detail takes you closer to a rate.",
+      "steps": [
         {
-          "title": "Current rate on every match",
-          "body": "Each result shows the general duty rate for that code, including specific duties and any column 2 rate the schedule lists."
+          "title": "Start with the product, not the code",
+          "body": "A 6-digit heading groups products by what they are: cotton shirts, aluminium sheets, lithium batteries. Search a plain word like \"bicycle\" before guessing at numbers."
         },
         {
-          "title": "Official entry behind each line",
-          "body": "The source link opens the entry on the official tariff schedule site, where the notes and effective dates can be read in full."
+          "title": "Narrow to the 8–10 digit code",
+          "body": "The digits after the sixth add US-specific detail: the exact material, use or size. A code that is one digit off can put your goods in a different rate line entirely."
         },
         {
-          "title": "Straight into the estimate",
-          "body": "Choosing a result fills the code into the duty and landed cost calculator, with the same entry date carried across."
-        }
-      ],
-      "table": {
-        "caption": "Sample results from the official schedule snapshot",
-        "columns": [
-          "Code",
-          "Description",
-          "Rate"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "6110.20.1000",
-              "Sweaters, pullovers, knitted or crocheted, of cotton",
-              "Free"
-            ],
-            "status": "working",
-            "recordKey": "hts-6110.20.1000",
-            "evidenceRefs": [
-              "ev_301"
-            ],
-            "observedAt": "2026-12-21",
-            "sourceUrl": "https://hts.usitc.gov/"
-          },
-          {
-            "cells": [
-              "8471.30.0100",
-              "Portable digital computers, weighing not more than 10 kg",
-              "Free"
-            ],
-            "status": "working",
-            "recordKey": "hts-8471.30.0100",
-            "evidenceRefs": [
-              "ev_301"
-            ],
-            "observedAt": "2026-12-21",
-            "sourceUrl": "https://hts.usitc.gov/"
-          },
-          {
-            "cells": [
-              "9401.61.4010",
-              "Upholstered wooden seats, for non-industrial use",
-              "3.2%"
-            ],
-            "status": "working",
-            "recordKey": "hts-9401.61.4010",
-            "evidenceRefs": [
-              "ev_301"
-            ],
-            "observedAt": "2026-12-21",
-            "sourceUrl": "https://hts.usitc.gov/"
-          }
-        ],
-        "lastCheckedAt": "2026-12-21"
-      }
-    },
-    {
-      "id": "chapters",
-      "title": "Reading a 10-digit code",
-      "body": "A US HTS number has a fixed shape, and knowing which part you are reading tells you how precise your search needs to be.",
-      "items": [
-        {
-          "title": "First six digits: the shared heading",
-          "body": "The first six digits are the international heading shared with most trading partners, so a search that short already narrows the field to a product group."
+          "title": "Read the general rate column",
+          "body": "The \"General\" rate is the one most imports pay. \"Special\" rates apply only under trade agreements and programs, and Chapter 99 provisions can add to or suspend part of the general rate."
         },
         {
-          "title": "Digits seven to eight: the US subheading",
-          "body": "The United States adds two digits for its own distinctions, such as a rate that differs by end use or by material."
-        },
-        {
-          "title": "Last two digits: the US tariff rate line",
-          "body": "The final two digits identify the rate line itself. This is the level the duty rate attaches to, and the level the calculator needs. Found the code? [Look up its duty rate](/hts-code-duty-rate/) — that page walks through reading the rate for a specific code, step by step. Then read the [import duty calculation guide](/import-duty-calculation/) for the formula and fee layers that turn a rate into an estimate, or see [two complete worked examples](/examples/) of how a duty rate and landed cost calculation plays out end to end."
-        },
-        {
-          "title": "Notes travel with the code",
-          "body": "Some codes carry legal notes or conditions. When the snapshot records one for your entry, the estimate shows it instead of assuming it away. If a rate here and the [official schedule](https://hts.usitc.gov/) ever disagree, the official schedule governs. For the paperwork that surrounds a code — entries, brokers, and the duty owed — CBP's [basic importing and exporting guide](https://www.cbp.gov/trade/basic-import-export) is the reference, and where the classification itself is in doubt, CBP's [ruling search (CROSS)](https://rulings.cbp.gov/) shows how the agency decided comparable cases."
+          "title": "Check the unit of quantity",
+          "body": "Each line names what it measures: kilograms, dozens, or both. Your duty can depend on weight and value together, so match your invoice units to the line's unit before estimating."
         }
       ]
     },
     {
-      "id": "hts-codes-directory",
-      "title": "HTS Lookup",
-      "body": "An hts lookup is only half the job: classification answers what the code is, while screening, licensing and audit tools answer what else the shipment must clear. This hts lookup page sits in a wider field, so the table below lists the trade-compliance services importers also use, with what they cost as of December 2026.",
-      "table": {
-        "columns": [
-          "Name",
-          "Best for",
-          "Free plan",
-          "Starting price (December 2026)",
-          "Standout feature"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Lenzo",
-              "All-round export compliance for small teams",
-              "No, 14-day trial",
-              "$99 per month",
-              "Screening plus classification plus licensing"
-            ],
-            "recordKey": "rec_lenzo",
-            "evidenceRefs": [
-              "ev_182"
-            ],
-            "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups",
-            "observedAt": "2026-12-21T16:42:44.902Z"
-          },
-          {
-            "cells": [
-              "Gaia Dynamics",
-              "AI classification and tariff checks",
-              "Yes, 30 credits a year",
-              "$99 per month",
-              "Tariff audits on past entries"
-            ],
-            "recordKey": "rec_gaia-dynamics",
-            "evidenceRefs": [
-              "ev_182"
-            ],
-            "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups",
-            "observedAt": "2026-12-21T16:42:44.902Z"
-          },
-          {
-            "cells": [
-              "Duty Simulator",
-              "US import HTS codes and duty maths",
-              "No, free trial",
-              "$49 per month",
-              "AI HTS classification for US imports"
-            ],
-            "recordKey": "rec_duty-simulator",
-            "evidenceRefs": [
-              "ev_182"
-            ],
-            "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups",
-            "observedAt": "2026-12-21T16:42:44.902Z"
-          },
-          {
-            "cells": [
-              "SimplyDuty",
-              "Pay-per-use duty and HS lookups",
-              "Yes, 5 calculations a day",
-              "£0.10 per API call",
-              "Duty and HS APIs for hundreds of destinations"
-            ],
-            "recordKey": "rec_simplyduty",
-            "evidenceRefs": [
-              "ev_182"
-            ],
-            "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups",
-            "observedAt": "2026-12-21T16:42:44.902Z"
-          },
-          {
-            "cells": [
-              "Zonos",
-              "Guaranteed landed cost at checkout",
-              "No, 14-day trial on Shopify app",
-              "$2 per order plus 10% of duties and taxes",
-              "Landed cost guarantee"
-            ],
-            "recordKey": "rec_zonos",
-            "evidenceRefs": [
-              "ev_182"
-            ],
-            "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups",
-            "observedAt": "2026-12-21T16:42:44.902Z"
-          },
-          {
-            "cells": [
-              "Avalara Cross-Border",
-              "Tax plus cross-border duty content",
-              "No, demo on request",
-              "$79 per state per month",
-              "Tax and landed cost in one vendor"
-            ],
-            "recordKey": "rec_avalara-cross-border",
-            "evidenceRefs": [
-              "ev_182"
-            ],
-            "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups",
-            "observedAt": "2026-12-21T16:42:44.902Z"
-          },
-          {
-            "cells": [
-              "Descartes Denied Party Screening",
-              "Restricted-party screening only",
-              "No",
-              "$3000 per user per year",
-              "Screening across lists on six continents"
-            ],
-            "recordKey": "rec_descartes-denied-party-screening",
-            "evidenceRefs": [
-              "ev_182"
-            ],
-            "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups",
-            "observedAt": "2026-12-21T16:42:44.902Z"
-          },
-          {
-            "cells": [
-              "e2open",
-              "Large shippers on a trade network",
-              "Free carrier tier",
-              "$549 per year",
-              "Carrier network of 500000 plus enterprises"
-            ],
-            "recordKey": "rec_e2open",
-            "evidenceRefs": [
-              "ev_182"
-            ],
-            "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups",
-            "observedAt": "2026-12-21T16:42:44.902Z"
-          },
-          {
-            "cells": [
-              "SAP Global Trade Services",
-              "SAP shops that need trade compliance inside ERP",
-              "No",
-              "Custom quote",
-              "Compliance inside SAP S/4HANA"
-            ],
-            "recordKey": "rec_sap-global-trade-services",
-            "evidenceRefs": [
-              "ev_182"
-            ],
-            "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups",
-            "observedAt": "2026-12-21T16:42:44.902Z"
-          },
-          {
-            "cells": [
-              "Oracle Global Trade Management",
-              "Oracle shops that need trade inside SCM",
-              "No",
-              "Custom quote",
-              "Trade checks inside Oracle Cloud SCM"
-            ],
-            "recordKey": "rec_oracle-global-trade-management",
-            "evidenceRefs": [
-              "ev_182"
-            ],
-            "sourceUrl": "https://www.thecollaborativeorganization.com/blog/best-trade-compliance-software-for-startups",
-            "observedAt": "2026-12-21T16:42:44.902Z"
-          }
-        ],
-        "lastCheckedAt": "2026-12-21T16:42:44.902Z"
-      }
+      "id": "reading",
+      "title": "What the schedule shows you",
+      "body": "Every line in the snapshot carries its revision and effective date, so you can see whether a rate has changed since your last entry and when the current rate started.",
+      "items": [
+        {
+          "title": "Chapter notes",
+          "body": "Notes at the front of each chapter exclude products from headings or set conditions. If a code has notes, the exclusion can matter more than the rate."
+        },
+        {
+          "title": "Special rates",
+          "body": "Columns such as AU, BH and MX list reduced rates under trade programs. They never apply on their own; your goods must qualify under the program's rules of origin."
+        },
+        {
+          "title": "Effective date and revision",
+          "body": "Rates change through presidential proclamations and notices. The line shows the date each rate took effect, and the snapshot records which revision of the schedule it came from."
+        }
+      ]
+    },
+    {
+      "id": "free",
+      "title": "Free and anonymous",
+      "body": "Searching costs nothing and needs no account, and the lookup runs entirely in your browser, so your shipment details never leave your device. [See worked duty estimates](/examples/) if you want to check how a full calculation looks before running your own."
     }
   ],
   "faq": [
     {
-      "question": "What is an HTS code",
-      "answer": "The Harmonized Tariff Schedule of the United States is the numbered list of goods the US duty rates attach to. Each code runs to ten digits, and the last two identify the specific rate line."
+      "question": "What is the difference between an HS code and an HTS code?",
+      "answer": "HS is the international 6-digit classification used worldwide. The US HTS code adds two to four more digits for US-specific tariff lines, so every HTS code starts with an HS code, but not every HS code is enough to get a US rate."
     },
     {
-      "question": "How current is this lookup",
-      "answer": "Results come from a snapshot of the official schedule that ships with its revision number and effective dates. The source link on every result opens [the official schedule site](https://hts.usitc.gov/), where you can confirm the rate on the entry itself."
+      "question": "Is this HTS code lookup free?",
+      "answer": "Yes. Search is free and anonymous, with no sign-up and no daily calculation allowance, because the lookup runs on a versioned schedule snapshot shipped with the site rather than a paid service."
     },
     {
-      "question": "What does MFN rate mean",
-      "answer": "MFN stands for most-favoured-nation. It is the general rate applied to imports from countries with normal trade relations, and it is the default duty rate this lookup shows."
+      "question": "Several codes look like they could match my product. Which one applies?",
+      "answer": "The binding decision belongs to US Customs and Border Protection, and this site does not classify goods for you. Narrow by the chapter notes and the exact material or use the product actually has; if two lines still compete, that is a question for a licensed customs broker."
     },
     {
-      "question": "Why does my description return several codes",
-      "answer": "A description can match more than one heading, especially where material or end use decides the line. Compare the codes, then open the official entry before you settle on one."
-    },
-    {
-      "question": "Can I look up a code without knowing the digits",
-      "answer": "Yes. Search the words you would use for the product and read the matches. When one fits, its rate and official entry are on the same line."
-    },
-    {
-      "question": "Where do I enter this code",
-      "answer": "The duty and landed cost calculator takes the ten digits from your pick and works out the duty, entry fees and per-unit landed cost on the entry date you choose."
+      "question": "How current are the rates shown?",
+      "answer": "Each result names the snapshot revision and the effective date of the rate on the line, so you always see which version of the schedule the figure comes from. When a rate changes, the site ships a new versioned dataset rather than editing figures in place."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "HTS Lookup — Search the US Tariff Schedule",
-    "url": "https://tariff-calculator.net/hts/",
-    "mainEntity": {
-      "@type": "SoftwareApplication",
-      "name": "HTS Lookup",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "HTS Code Lookup",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://tariff-calculator.net/hts/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
       },
-      "description": "Search the US Harmonized Tariff Schedule and see the duty rate carried by each code in the current snapshot."
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Tariff Calculator",
-      "url": "https://tariff-calculator.net/"
-    }
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between an HS code and an HTS code?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HS is the international 6-digit classification used worldwide. The US HTS code adds two to four more digits for US-specific tariff lines."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this HTS code lookup free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Search is free and anonymous, with no sign-up and no daily calculation allowance."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

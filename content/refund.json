@@ -1,48 +1,73 @@
 {
-  "title": "Refund & Cancellation Policy — Tariff Calculator",
-  "description": "The refund and cancellation terms that apply to plan payments once plans open for purchase — the site charges nothing today.",
-  "h1": "Refund and Cancellation Policy",
-  "heroText": "These terms apply to plan payments once plans open for purchase; the site charges nothing today, so there is nothing to cancel or refund right now.",
-  "ctas": [],
+  "title": "Refund Policy — Tariff Calculator",
+  "description": "Read how Tariff Calculator handles free use, Pro trial cancellation, subscription refunds, billing errors, and refund requests.",
+  "h1": "Refund Policy",
+  "heroText": "The Tariff Calculator duty estimator is free to use anonymously, so there is nothing to refund for anonymous calculations. This policy explains billing, cancellation, and refund reviews for optional paid subscriptions.",
+  "ctas": [
+    {
+      "label": "Request a billing review",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "cancellation",
-      "title": "Cancelling a plan",
-      "body": "This policy applies to payments made once plans open for purchase; the site charges nothing today, so no plan can be cancelled or charged for right now. When plans are open, cancel from your account settings at any time. You keep full access until the end of the period you have already paid for, and nothing is charged after that. If you cancel during the introductory price period, the discount simply ends with the subscription.",
+      "id": "free-and-trial",
+      "title": "Free use and the Pro trial",
+      "body": "Paid plans and their current allowances are listed on the [Pricing page](/pricing/). Pro's introductory offer is stated plainly so you know when a charge begins.",
       "items": [
         {
-          "title": "Switching instead of cancelling",
-          "body": "Moving between monthly and yearly billing, or between Pro and Business, takes effect at your next renewal; the [pricing page](/pricing/) describes how. Switching does not cancel anything."
+          "title": "Pro trial terms",
+          "body": "Try Pro free for 7 days — no credit card required. We charge $7/month after the trial unless you cancel; cancel anytime."
+        },
+        {
+          "title": "Paid subscriptions",
+          "body": "Monthly and yearly subscriptions renew at the billing interval you choose unless you cancel before the renewal date."
         }
       ]
     },
     {
-      "id": "refunds",
-      "title": "When a charge is refunded",
-      "body": "The site charges nothing today, so there is no charge to refund at present; these terms apply to payments once plans open for purchase. Then write through the [contact page](/contact/) within 14 days of a charge if it was made in error, if you were billed after cancelling, or if a plan does not work as the pricing page describes it. Approved refunds go back to the original payment method. Renewal charges for a plan you simply stopped using are not refunded beyond that, which is why cancelling is available at any time once plans are open. Billing terms are set out in the [terms of use](/terms/)."
+      "id": "cancellation",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel a paid subscription without giving a reason. Cancellation stops future renewal charges rather than ending access immediately.",
+      "steps": [
+        {
+          "title": "Cancel before renewal",
+          "body": "Cancel from your account billing controls before the next billing date to stop the next subscription charge."
+        },
+        {
+          "title": "Use the paid period",
+          "body": "After cancellation, paid access continues until the end of the period you have already paid for, then your account returns to the free level."
+        },
+        {
+          "title": "Trial cancellation",
+          "body": "Because the Pro trial does not ask for a credit card, cancelling during the trial prevents a card charge under the trial terms above."
+        }
+      ]
+    },
+    {
+      "id": "refund-review",
+      "title": "When we review a refund",
+      "body": "We do not offer a blanket money-back guarantee for completed billing periods. We review requests individually and never limit rights that mandatory consumer law gives you.",
+      "items": [
+        {
+          "title": "Duplicate or mistaken charges",
+          "body": "If you were charged twice for the same subscription, or charged after cancelling in time, we investigate and refund amounts confirmed to be incorrect."
+        },
+        {
+          "title": "Unrecognized renewal",
+          "body": "Contact us promptly with the billing date and amount. Refunds approved after review go back to the original payment method; card issuer timing applies."
+        },
+        {
+          "title": "Estimate disagreements",
+          "body": "A duty estimate is informational and not legal or customs advice. Disagreement with an HTS classification, customs value, or later broker assessment does not by itself make a subscription charge erroneous; see the [Terms of Service](/terms/)."
+        }
+      ]
+    },
+    {
+      "id": "request-process",
+      "title": "How to request a review",
+      "body": "Send a message through our [contact form](/contact/) with the subject line \"Billing review\". Include the email on the account, the charge date, the billed amount, and why you believe the charge is wrong; never send full card numbers or passwords."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://tariff-calculator.net/refund/#article",
-        "headline": "Refund and Cancellation Policy",
-        "author": {
-          "@id": "https://tariff-calculator.net/#org"
-        },
-        "publisher": {
-          "@id": "https://tariff-calculator.net/#org"
-        },
-        "url": "https://tariff-calculator.net/refund/"
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://tariff-calculator.net/#org",
-        "name": "Tariff Calculator",
-        "url": "https://tariff-calculator.net/"
-      }
-    ]
-  }
+  ]
 }

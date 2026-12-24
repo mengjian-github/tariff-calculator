@@ -1,140 +1,480 @@
 {
-  "title": "Tariff Calculation Examples — Two Complete Imports, Line by Line",
-  "description": "Two complete US import duty calculations — a plain MFN-rate shipment and one with a stacked Section 301 layer — from inputs to total landed cost and per-unit cost.",
-  "h1": "Tariff calculation examples, worked out end to end",
-  "heroText": "Two complete imports, priced the way the calculator prices them: every input listed, every charge line named and computed on its own base, every total reproducible by hand.",
+  "title": "Tariff Calculator Examples: Worked US Import Duty Estimates",
+  "description": "Worked Tariff Calculator examples show US import duty, landed cost, specific rates, missing codes, date changes and rounding with clear assumptions.",
+  "h1": "Tariff Calculator Examples: Worked Duty Estimates",
+  "heroText": "Tariff Calculator examples below use original shipments with stated assumptions so you can follow every line from customs value to landed cost. The arithmetic is reproducible, but an illustration is not a rate quote for your goods: your classification, entry date, origin and applicable trade measures decide an actual estimate. Use a [HTS lookup to check a code](/hts/) before applying any rate to your own invoice.",
   "ctas": [
     {
-      "label": "Price your own shipment",
+      "label": "Run your own estimate",
       "href": "/",
       "primary": true
     },
     {
-      "label": "Find your HTS code first",
-      "href": "/hts-code-duty-rate/"
+      "label": "Look up an HTS code",
+      "href": "/hts/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "opener",
-      "title": "Two worked examples, and the figures they produce",
-      "body": "The conclusions first, so the rest of the page has something to support. Example one — a plain MFN-rate shipment of upholstered seats from China — lands at $1,460.57 total, which is $36.51 per unit across 40 units. Example two — a shipment of cotton knitwear from China with a stacked Section 301 measure — lands at $3,134.71 total, $52.25 per unit across 60 units. Both totals are built from the same four charge lines plus the two inputs you supply, and every rate behind them is read from the published snapshot for the stated entry date. Neither figure is rounded into a rule of thumb: each row below is the arithmetic the calculator prints."
-    },
-    {
-      "id": "charges",
-      "title": "The four charge lines at a glance",
-      "body": "Each charge is computed on a different base, which is why they appear as separate rows in the tables below instead of one blended rate. The [import duty calculation guide](/import-duty-calculation/) defines each of them in full; this page just uses them to compute. Freight and insurance are not charges the schedule sets — they are inputs the examples list explicitly, added after the duty rows to produce the landed cost.",
+      "id": "worked-example",
+      "title": "Customs value and general duty",
+      "body": "A 500-unit shipment has an invoice merchandise price of $10,500, separately listed international freight of $1,200 and insurance of $80. This teaching case assumes a formal-entry general-rate calculation at 5% ad valorem and includes MPF; additional trade measures are outside its scenario by definition.",
+      "items": [
+        {
+          "title": "Customs value stays $10,500",
+          "body": "Under the [CBP customs valuation explanation](https://www.cbp.gov/trade/basic-import-export/customs-value), international freight and insurance are generally not part of transaction value when separately identified. Adding freight to duty value would overstate the base here."
+        },
+        {
+          "title": "General duty is $525",
+          "body": "Apply the assumed 5% rate only to customs value: $10,500 × 0.05 = $525. On 500 units, that shipment-level duty averages $1.05 per unit, separate from merchandise and transport."
+        },
+        {
+          "title": "MPF adds $36.37",
+          "body": "For a formal entry, the [CBP User Fee Table](https://www.cbp.gov/trade/basic-import-export/user-fee-table) lists 0.3464% ad valorem with minimum and maximum limits. The calculation is $10,500 × 0.003464 = $36.372, shown as $36.37, between those limits."
+        },
+        {
+          "title": "Landed cash total is $12,341.37",
+          "body": "Add merchandise $10,500, freight $1,200, insurance $80, duty $525 and MPF $36.37. Dividing $12,341.37 by 500 gives $24.68 per unit, while customs value per unit remains $21."
+        }
+      ],
       "table": {
-        "caption": "The four charge lines and what each is computed on",
-        "columns": ["Charge", "Computed on", "Note"],
-        "rows": [
-          { "cells": ["Import duty (MFN rate)", "Customs value — normally the price actually paid for the merchandise", "Rate comes from the HTS code's rate line."] },
-          { "cells": ["Section 301 and other additional layers", "Customs value as well, stacked on top of duty", "Keyed to country of origin and entry date."] },
-          { "cells": ["Merchandise processing fee (MPF)", "Customs value", "0.3464% per entry, subject to a per-entry minimum and maximum."] },
-          { "cells": ["Harbor maintenance fee (HMF)", "Cargo value", "0.125% on ocean shipments entering a harbor subject to the fee."] }
+        "caption": "Itemized teaching case: values are scenario assumptions except the cited MPF rate",
+        "columns": [
+          "Component",
+          "Basis or rule",
+          "Amount"
         ],
-        "lastCheckedAt": "2026-12-21"
+        "rows": [
+          {
+            "cells": [
+              "Customs value",
+              "Invoice merchandise price",
+              "$10,500.00"
+            ],
+            "status": "working",
+            "recordKey": "worked-customs-value",
+            "evidenceRefs": [
+              "ev_412"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://www.cbp.gov/trade/basic-import-export/customs-value"
+          },
+          {
+            "cells": [
+              "General duty",
+              "5% manual scenario rate on customs value",
+              "$525.00"
+            ],
+            "status": "working",
+            "recordKey": "worked-general-duty",
+            "evidenceRefs": [
+              "ev_412"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://www.cbp.gov/trade/programs-administration/determining-duty-rates"
+          },
+          {
+            "cells": [
+              "Formal-entry MPF",
+              "0.3464% of $10,500",
+              "$36.37"
+            ],
+            "status": "working",
+            "recordKey": "worked-mpf",
+            "evidenceRefs": [
+              "ev_413"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://www.cbp.gov/trade/basic-import-export/user-fee-table"
+          },
+          {
+            "cells": [
+              "Landed total",
+              "Goods, international freight and insurance, duty and MPF",
+              "$12,341.37"
+            ],
+            "status": "working",
+            "recordKey": "worked-landed-total",
+            "evidenceRefs": [
+              "ev_412",
+              "ev_413"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://www.cbp.gov/trade/basic-import-export/customs-value"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
       }
     },
     {
-      "id": "example-one",
-      "title": "Example one: a plain MFN-rate shipment",
-      "body": "HTS code 9401.61.4010 · country of origin China · entry date 2026-12-21 · customs value $12,000 · international freight $900 · insurance $120 · quantity 40 units. The line's general (MFN) rate is 3.2% and no additional measure applies to this line on this date, so duty is the only schedule charge — the other rows are the two entry fees and the two supplied inputs. Each charge is rounded to the cent as it is written in, and the total is the sum of the rounded amounts.",
+      "id": "specific-duties",
+      "title": "Specific duties use quantity",
+      "body": "Some HTS lines charge by physical quantity rather than invoice value. The official [USITC schedule search result](https://hts.usitc.gov/search?query=3503005550) shows code 3501.10.1000 for milk protein concentrate with a general column rate of 0.37¢/kg and unit of quantity kg; its listed special programs are separate conditional provisions.",
+      "items": [
+        {
+          "title": "Convert cents before multiplying",
+          "body": "The case assumes 1,200 kg at an invoice customs value of $36,000. A general specific rate of 0.37¢/kg equals $0.0037/kg, so duty is 1,200 × $0.0037 = $4.44."
+        },
+        {
+          "title": "Customs value changes fees, not kilograms",
+          "body": "Specific duty follows declared quantity and the applicable quantity unit. MPF still uses customs value: $36,000 × 0.3464% = $124.704, or $124.70 before checking that it falls between the formal-entry minimum and maximum."
+        },
+        {
+          "title": "Weight basis must match the line",
+          "body": "A rate expressed per kilogram cannot be applied to pounds without converting weight first. Here 1,200 kg is already in the schedule's stated unit, avoiding a conversion that could multiply the result by 2.20462 by mistake."
+        },
+        {
+          "title": "Landed total separates the small duty",
+          "body": "With freight of $2,100 and insurance of $140, merchandise plus transport is $38,240. Adding $4.44 specific duty and $124.70 MPF produces $38,369.14, which demonstrates why a small duty line still belongs in a full cost picture."
+        },
+        {
+          "title": "Special column is not the general result",
+          "body": "The USITC row lists special-program symbols beside a separate non-general rate of 12¢/kg. Never substitute a preference rate merely because a supplier names a partner country; qualification, required documentation and the correct special indicator must be established for the actual entry."
+        }
+      ],
       "table": {
-        "caption": "Example one, from inputs to landed cost",
-        "columns": ["Line", "Computed on", "Amount"],
-        "rows": [
-          { "cells": ["Import duty at the 3.2% general rate", "$12,000", "$384.00"] },
-          { "cells": ["Merchandise processing fee, 0.3464% — above the $33.31 minimum, below the $634.62 maximum", "$12,000", "$41.57"] },
-          { "cells": ["Harbor maintenance fee, 0.125%", "$12,000", "$15.00"] },
-          { "cells": ["International freight (input)", "—", "$900.00"] },
-          { "cells": ["Insurance (input)", "—", "$120.00"] },
-          { "cells": ["Total landed cost", "", "$1,460.57"] },
-          { "cells": ["Per-unit landed cost (40 units)", "", "$36.51"] }
+        "caption": "Specific-rate scenario for 1,200 kg, customs value $36,000",
+        "columns": [
+          "Line",
+          "Calculation",
+          "Result"
         ],
-        "lastCheckedAt": "2026-12-21"
+        "rows": [
+          {
+            "cells": [
+              "General specific duty",
+              "1,200 kg × $0.0037/kg",
+              "$4.44"
+            ],
+            "status": "working",
+            "recordKey": "specific-general-duty",
+            "evidenceRefs": [
+              "ev_391"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://hts.usitc.gov/search?query=3503005550"
+          },
+          {
+            "cells": [
+              "Formal-entry MPF",
+              "$36,000 × 0.003464, rounded for display",
+              "$124.70"
+            ],
+            "status": "working",
+            "recordKey": "specific-mpf",
+            "evidenceRefs": [
+              "ev_413"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://www.cbp.gov/trade/basic-import-export/user-fee-table"
+          },
+          {
+            "cells": [
+              "Scenario landed total",
+              "$36,000 + $2,100 + $140 + $4.44 + $124.70",
+              "$38,369.14"
+            ],
+            "status": "working",
+            "recordKey": "specific-landed-total",
+            "evidenceRefs": [
+              "ev_391",
+              "ev_413"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://hts.usitc.gov/search?query=3503005550"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
       }
     },
     {
-      "id": "example-two",
-      "title": "Example two: stacked measures and date-dependent rates",
-      "body": "HTS code 6110.20.1000 · country of origin China · entry date 2026-12-21 · customs value $18,500 · international freight $1,400 · insurance $260 · quantity 60 units. The base MFN rate and the stacked measure are both read from the published snapshot as of the entry date, each row carrying its own revision and effective date. The fee rows are substituted step by step, not estimated.",
+      "id": "missing-code",
+      "title": "When the HTS code is missing",
+      "body": "Suppose an invoice carries only the fragment 8507, or a test entry uses 9999.99.9999, which is not a verified US statistical reporting number. Neither input identifies a complete US duty treatment. CBP explains that the full HTS classification supplies the specific US rate, beyond the internationally harmonized heading.",
+      "items": [
+        {
+          "title": "Keep the result visibly incomplete",
+          "body": "An unresolved code leaves the base duty line unknown. The honest estimate identifies that gap and shows known shipment costs separately instead of presenting a finished landed total or quietly substituting 0% to make the result look complete."
+        },
+        {
+          "title": "Do not promote a six-digit heading",
+          "body": "A six-digit international HS subheading narrows the product family, but US statistical suffixes can distinguish duty treatment or reporting detail. Use the [HTS Code Duty Rate lookup guidance](/hts-code-duty-rate/) only after the full candidate code and product description are supported."
+        },
+        {
+          "title": "Manual rates carry named assumptions",
+          "body": "If you enter a manual ad valorem rate of 6.5% to test sensitivity, the output must label $2,925 on a $45,000 customs value as user-supplied scenario arithmetic. That manual figure neither validates the code nor proves a trade remedy, exclusion or special program is absent."
+        },
+        {
+          "title": "Separate unknown measures from tested ones",
+          "body": "An unknown Chapter 99 applicability, antidumping exposure or preference claim stays an open item. Adding zero to the estimate is a positive factual assertion that nothing applies; the calculator should reserve zero for a verified zero rate or an explicitly scoped teaching scenario."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Find the product-level description",
+          "body": "Record material, function and use from technical specifications rather than choosing the shortest commercial name on a supplier invoice."
+        },
+        {
+          "title": "Confirm a full candidate in the schedule",
+          "body": "Check the code's indentation, notes and unit of quantity in the applicable HTS revision, then keep any manual sensitivity case labelled separately from the verified classification result."
+        }
+      ]
+    },
+    {
+      "id": "date-change",
+      "title": "Entry date and HTS revisions",
+      "body": "USITC published [2026 HTS Revision 11 with release date July 1, 2026](https://www.usitc.gov/2026_hts_revision_11). A code that resolves in the prior revision therefore cannot be carried into a July 1 estimate without checking the July schedule. Release date identifies a schedule version; CBP rules identify the relevant customs event.",
+      "items": [
+        {
+          "title": "The scenario straddles July 1",
+          "body": "A buyer prepares two identical budgets: one dated June 30, 2026 and one dated July 1, 2026. In this test, a candidate code exists in the June snapshot but returns no match in the July snapshot."
+        },
+        {
+          "title": "The July estimate reports a lookup failure",
+          "body": "It does not copy June's duty rate forward. The result retains the entered code, names the requested entry date and asks for a revised classification before calculating general duty; freight and insurance remain known inputs."
+        },
+        {
+          "title": "Vessel departure is not entry for consumption",
+          "body": "CBP's [IEEPA guidance on time of entry](https://www.cbp.gov/trade/programs-administration/trade-remedies/IEEPA-FAQ) explains that rates generally apply at entry for consumption or withdrawal from warehouse, subject to specific provisions. Booking, bill-of-lading and arrival dates can differ from that controlling event."
+        },
+        {
+          "title": "A new revision is more than a filename",
+          "body": "Revision metadata supplies effective dates and change context, while legal notes or separate presidential actions may affect treatment. Read the [official USITC revision record](https://www.usitc.gov/2026_hts_revision_11) alongside the schedule row rather than assuming every change appears inside the ten digits."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Lock the customs event date",
+          "body": "Use the expected entry date for planning and label it as planned when goods have not yet been entered; replace it with the documented entry date for a historical reconstruction."
+        },
+        {
+          "title": "Re-resolve the code and measures together",
+          "body": "Open the snapshot effective for that date, confirm the full code and its notes, and then review whether country-of-origin measures or Chapter 99 provisions changed on the same boundary."
+        }
+      ]
+    },
+    {
+      "id": "rounding-case",
+      "title": "Rounding after calculation",
+      "body": "Rounding each small intermediate figure can make lines disagree with the shipment total. Take 3 units at $33.33 customs value each: total customs value is $99.99. With a manual illustrative rate of 5%, exact general duty is $4.9995, which displays as $5.00.",
+      "items": [
+        {
+          "title": "The per-unit display creates a one-cent gap",
+          "body": "Exact duty per unit is $1.6665, which rounds to $1.67. Three displayed unit duties add to $5.01, one cent above the rounded shipment line of $5.00. Neither figure signals a different tariff rate."
+        },
+        {
+          "title": "Multiply unrounded money before rounding",
+          "body": "The consistent order is quantity × unit customs value, then rate multiplication at full precision, then one currency rounding for the shipment duty line. Dividing that rounded shipment duty by 3 produces the displayed unit average of $1.67 without redefining the total."
+        },
+        {
+          "title": "Percentages need decimal form once",
+          "body": "A 5% entry means 0.05, not 5 or 0.005. For specific rates, 0.37¢ means $0.0037 because one cent is $0.01; converting both percent and cents in the same screen without labels invites a hundredfold error."
+        },
+        {
+          "title": "Estimate precision is not customs precision",
+          "body": "A displayed cent is clean presentation, not a guarantee that CBP assessment, broker rounding conventions, currency conversion or fee rules produce an identical accounting entry. Treat $4.9995 and $5.00 as the same model result shown at different precision."
+        }
+      ],
       "table": {
-        "caption": "Example two, from inputs to landed cost",
-        "columns": ["Line", "Computed on", "Amount"],
-        "rows": [
-          { "cells": ["MFN rate line + stacked Section 301 measure, shown as two rows in the calculator", "$18,500", "$1,387.50"] },
-          { "cells": ["Merchandise processing fee: 0.3464% of $18,500 = $64.08, between the $33.31 floor and the $634.62 ceiling, so the ad valorem amount stands", "$18,500", "$64.08"] },
-          { "cells": ["Harbor maintenance fee, 0.125%", "$18,500", "$23.13"] },
-          { "cells": ["International freight (input)", "—", "$1,400.00"] },
-          { "cells": ["Insurance (input)", "—", "$260.00"] },
-          { "cells": ["Total landed cost", "", "$3,134.71"] },
-          { "cells": ["Per-unit landed cost (60 units)", "", "$52.25"] }
+        "caption": "Precision comparison for 3 units and a 5% illustrative rate",
+        "columns": [
+          "Quantity shown",
+          "Duty calculation",
+          "Displayed amount"
         ],
-        "lastCheckedAt": "2026-12-21"
-      },
-      "items": [
-        {
-          "title": "Why the duty stack is two rows, not one",
-          "body": "The calculator renders the MFN rate line and the additional measure as separate rows on the same customs value, so the stacking stays visible and each row keeps its own source link. Together they price $1,387.50 of duty on the $18,500 shipment."
-        },
-        {
-          "title": "The fee minimum and maximum, substituted",
-          "body": "The MPF is not always the percentage: it is the percentage bounded by a per-entry floor and ceiling. At 0.3464% this entry would pay $64.08, which sits between the $33.31 minimum and the $634.62 maximum, so the ad valorem amount stands unchanged. Had the value been small enough for the floor or large enough for the ceiling, the bounded amount would have replaced the percentage."
-        }
-      ]
+        "rows": [
+          {
+            "cells": [
+              "Whole shipment",
+              "$99.99 × 0.05 = $4.9995",
+              "$5.00"
+            ],
+            "status": "working",
+            "recordKey": "round-shipment-duty",
+            "evidenceRefs": [
+              "ev_412"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://www.cbp.gov/trade/programs-administration/determining-duty-rates"
+          },
+          {
+            "cells": [
+              "One unit",
+              "$33.33 × 0.05 = $1.6665",
+              "$1.67"
+            ],
+            "status": "working",
+            "recordKey": "round-unit-duty",
+            "evidenceRefs": [
+              "ev_412"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://www.cbp.gov/trade/programs-administration/determining-duty-rates"
+          },
+          {
+            "cells": [
+              "Three displayed unit amounts",
+              "3 × $1.67 (display reconciliation only)",
+              "$5.01"
+            ],
+            "status": "working",
+            "recordKey": "round-three-unit-display",
+            "evidenceRefs": [
+              "ev_412"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://www.cbp.gov/trade/programs-administration/determining-duty-rates"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
     },
     {
-      "id": "what-changes",
-      "title": "What changes when one input changes",
-      "body": "Two inputs move these figures most, and each in its own direction.",
+      "id": "supplier-comparison",
+      "title": "Compare two suppliers on landed cost",
+      "body": "A supplier comparison changes invoice value, freight and insurance together, so unit price alone can reverse rank after duty and fees. Compare Supplier A at $22,000 merchandise against Supplier B at $20,800 for the same 1,000 identical units, using one stated manual rate and entry date for both.",
       "items": [
         {
-          "title": "The entry date",
-          "body": "Rate layers take and lose effect on dates, and the date decides which snapshot the rows are read from. If example two were entered on a date before the measure's effective date, the duty rows would reload without the additional layer: the total would fall by $1,387.50 to $1,747.21, and the per-unit cost to $29.12. The estimate always names the entry date it priced."
+          "title": "Transport shifts B's apparent advantage",
+          "body": "A carries $1,400 freight plus $100 insurance; B carries $2,600 freight plus $140 insurance. B is $1,200 cheaper on merchandise but $1,240 dearer on international transport, leaving only a narrow cost difference before duty."
         },
         {
-          "title": "The quantity",
-          "body": "Quantity alone does not change the shipment total — duty, fees, freight and insurance price the shipment, not the unit count. The same $3,134.71 spread over 120 units instead of 60 gives $26.12 per unit. When a larger quantity also means a larger shipment value, every ad valorem charge grows with it, and the per-unit picture then depends on the rate line, not the unit count."
+          "title": "The same assumed 6.5% rate applies",
+          "body": "For this isolated comparison only, assume 6.5% general ad valorem duty and no extra measures. A's duty is $1,430; B's duty on the smaller customs value is $1,352. In a real comparison, differing origin or classification can make equal rates invalid."
         },
         {
-          "title": "Which figure to quote",
-          "body": "The shipment total tells you what cash leaves at entry; the per-unit figure tells you whether your retail price still covers it. Quote the per-unit number on a margin sheet and keep the line-by-line table beside it, so any later change — a rate revision, a different freight quote — can be re-run against the same rows."
+          "title": "Fees follow each customs value",
+          "body": "At the cited 0.3464% formal-entry MPF rate, A's fee is $76.21 and B's is $72.05, each within the published dollar limits. Adding goods, transport, duty and fees gives A $25,006.21 and B $24,964.05."
+        },
+        {
+          "title": "A narrow winner needs sensitivity checks",
+          "body": "B's scenario landed cost averages $24.96 per unit against A's $25.01, a total lead of only $42.16. A freight movement above $42.16, or an unmodelled origin measure affecting one origin, erases that lead; rerun both suppliers before deciding."
         }
-      ]
-    },
-    {
-      "id": "rerun",
-      "title": "Rerun either example with these exact inputs",
-      "body": "Both input lists above are complete, and the calculator takes them directly — no prefilling, no saved session, nothing to undo. Open the [main calculator](/) and type the eight fields from either example; the result reproduces the same rows and the same total.",
-      "items": [
-        {
-          "title": "What you will see",
-          "body": "The same table as above: one row per charge with the amount, the snapshot version and effective date beside the rate rows, and the total landed cost at the foot. Rounding is applied per row before the total is summed, exactly as printed here."
-        },
-        {
-          "title": "If you have the product but not the code",
-          "body": "Search the product description on the [HTS lookup page](/hts/) to find the 10-digit code first, or read the code-rate page at [/hts-code-duty-rate/](/hts-code-duty-rate/) for how a code maps to its rate line. The [worked examples](/examples/) on this page then supply the inputs to price it."
-        }
-      ]
-    },
-    {
-      "id": "faq",
-      "title": "Frequently asked questions about these examples",
-      "items": [
-        {
-          "title": "Why does the entry date change which rates load?",
-          "body": "Because the layers around the rate line are dated: a trade measure takes effect and can change on specific dates, so the same code can carry different total layers on different entry dates. Both examples price 2026-12-21, and the estimate names that date beside the snapshot version."
-        },
-        {
-          "title": "What does this estimate not cover?",
-          "body": "It is an estimate for planning and quoting, not legal or customs advice, and it does not classify your product for you. A line the snapshot cannot confirm is shown as incomplete rather than silently counted as zero. Where a figure here and the official schedule ever disagree, the official schedule governs."
-        },
-        {
-          "title": "Can I rerun the examples and get the same numbers?",
-          "body": "Yes. Every input is stated above, the rates come from the published snapshot for the stated entry date, and the rounding is applied per row before the total is summed — so re-entering the same fields in the [calculator](/) reproduces the same totals to the cent."
-        }
-      ]
+      ],
+      "table": {
+        "caption": "Two-supplier scenario for 1,000 units and an assumed 6.5% general rate",
+        "columns": [
+          "Supplier",
+          "Freight + insurance",
+          "General duty",
+          "MPF",
+          "Landed total"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "A",
+              "$1,500.00",
+              "$1,430.00",
+              "$76.21",
+              "$25,006.21"
+            ],
+            "status": "working",
+            "recordKey": "compare-supplier-a",
+            "evidenceRefs": [
+              "ev_412",
+              "ev_413"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://www.cbp.gov/trade/basic-import-export/user-fee-table"
+          },
+          {
+            "cells": [
+              "B",
+              "$2,740.00",
+              "$1,352.00",
+              "$72.05",
+              "$24,964.05"
+            ],
+            "status": "working",
+            "recordKey": "compare-supplier-b",
+            "evidenceRefs": [
+              "ev_412",
+              "ev_413"
+            ],
+            "observedAt": "2026-12-24",
+            "sourceUrl": "https://www.cbp.gov/trade/basic-import-export/user-fee-table"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
     }
-  ]
+  ],
+  "faq": [
+    {
+      "question": "Can I use a six-digit HS code from a foreign supplier invoice for a US import estimate?",
+      "answer": "A six-digit code is only the start. Those digits come from the international Harmonized System, while US duty uses the full US HTS line, so confirm the product's material and use and look up the complete code before relying on any simulated percentage."
+    },
+    {
+      "question": "Does a special free rate apply automatically when goods ship from a preference country?",
+      "answer": "It does not. Shipping from a preference country is not the same as qualifying origin. Eligibility rests on the program's origin rules, the line's special provision, required documentation and the claim indicator at entry; column-two abbreviations show programs, not proof."
+    },
+    {
+      "question": "Who is responsible for checking an estimate against the filed entry?",
+      "answer": "The importer of record is legally responsible for entry information and reasonable care; this page is general information, not legal advice. A broker may prepare the filing, but reconcile the estimate with the entry summary before trusting it for a posting or cost record."
+    },
+    {
+      "question": "Which post on [the step-by-step import duty guide](/import-duty-calculation/) should I review if freight keeps appearing wrong?",
+      "answer": "Work through the valuation inputs first, then the rate and free lines. A separate treatment of international transport shows why a CIF-style total distorts the base when freight sits inside it."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://tariff-calculator.net/examples/#article",
+        "headline": "Tariff Calculator Examples: Worked US Import Duty Estimates",
+        "description": "Original worked examples for US import duty and landed cost arithmetic: specific duties, incomplete codes, revision dates, rounding and supplier comparison.",
+        "mainEntityOfPage": "https://tariff-calculator.net/examples/",
+        "author": {
+          "@type": "Organization",
+          "name": "Tariff Calculator"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tariff Calculator"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://tariff-calculator.net/examples/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I use a six-digit HS code from a foreign supplier invoice for a US import estimate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A six-digit code is only the start. Those digits come from the international Harmonized System, while US duty uses the full US HTS line, so confirm the product's material and use and look up the complete code before relying on any simulated percentage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a special free rate apply automatically when goods ship from a preference country?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It does not. Shipping from a preference country is not the same as qualifying origin. Eligibility rests on the program's origin rules, the line's special provision, required documentation and the claim indicator at entry; column-two abbreviations show programs, not proof."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who is responsible for checking an estimate against the filed entry?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The importer of record is legally responsible for entry information and reasonable care; this page is general information, not legal advice. A broker may prepare the filing, but reconcile the estimate with the entry summary before trusting it for a posting or cost record."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which post on the step-by-step import duty guide should I review if freight keeps appearing wrong?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Work through the valuation inputs first, then the rate and free lines. A separate treatment of international transport shows why a CIF-style total distorts the base when freight sits inside it."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

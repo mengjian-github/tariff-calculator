@@ -1,122 +1,371 @@
 {
-  "title": "Tariff Calculator — US Import Duty & Landed Cost Estimate",
-  "description": "Free US import duty calculator: enter your HTS code, entry date and costs to see each duty rate, fee and per-unit landed cost itemized.",
-  "h1": "Tariff Calculator — US Import Duty & Landed Cost Estimate",
-  "heroText": "Enter your US HTS code, entry date, customs value, freight and insurance, and this free tariff calculator itemizes each duty rate and fee on its own line, shows the per-unit landed cost, and compares two suppliers side by side. It runs entirely in your browser, so nothing you type is uploaded or stored, and every rate it applies comes from a versioned official tariff snapshot you can check.",
+  "title": "Tariff Calculator — US Import Duty & Landed Cost",
+  "description": "Free US import duty and landed cost estimator. Itemize every rate, separate freight from duty, price two suppliers. Runs in your browser, no sign-up.",
+  "h1": "Tariff Calculator",
+  "heroText": "Enter where your goods ship from, the 10-digit US HTS code, the entry date, customs value, quantity, freight and insurance, and see the duty and landed cost itemized line by line. Every rate shows where it comes from. Nothing is assumed at zero. The calculator is free, needs no account, and runs entirely in your browser, so your shipment details never leave your device.",
   "ctas": [
     {
-      "label": "Estimate landed cost",
-      "href": "/",
+      "label": "Calculate import duty",
+      "href": "#tool",
       "primary": true
     },
     {
-      "label": "Look up an HTS code",
-      "href": "/hts/",
+      "label": "See worked examples",
+      "href": "/examples/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "Calculate duty and landed cost",
-      "body": "Give the entry date, the 10-digit HTS code, the customs value, the freight and insurance you paid, and the quantity you are buying. The estimate arrives as one line per rate, so the duty layer, the merchandise processing fee and the harbor maintenance fee stay separate from each other. Use is free with no account; [the plans](/pricing/) for saved work, CSV exports and batches are listed on the pricing page, and the [HTS lookup](/hts/) finds a code when you do not have one.",
+      "id": "tool-support",
+      "title": "Rates with their source and date",
+      "body": "Each duty line carries the tariff schedule it was read from, including the revision and its effective date. That is what turns a number into a figure you can defend in a quotation. Customs value and freight are read the way a broker reads them: freight and insurance are declared apart from the goods, so the estimate keeps them apart.",
       "items": [
         {
-          "title": "Per-unit landed cost",
-          "body": "Your total landed cost is divided by the quantity you entered, giving the cost of one unit including duty, fees, freight and insurance."
+          "title": "Trade-measure lines stand alone",
+          "body": "Where a Section 232 or Section 301 measure hits your origin and code, it appears as its own line, never folded into the base rate. You can see exactly what the trade policy adds to your cost."
         },
         {
-          "title": "Two suppliers, one screen",
-          "body": "Enter a second supplier's price and terms and the calculator puts both estimates side by side on the same entry date."
+          "title": "Editable manual rates",
+          "body": "When a code carries a special rate or an exclusion the snapshot does not resolve, the tool says so. You can enter a rate by hand, and the assumption is written on the result, not hidden."
         },
         {
-          "title": "No account needed",
-          "body": "The calculation runs in your browser with no sign-up, and nothing you type leaves your device."
+          "title": "Freight stays separate",
+          "body": "Customs value and freight are read the way a broker reads them: freight and insurance are declared apart from the goods, so the estimate keeps them apart and never lets duty land on your shipping cost."
+        },
+        {
+          "title": "Search the schedule yourself",
+          "body": "The [HTS lookup](/hts/) narrows the tariff schedule by chapter and heading, and the [duty rate page](/hts-code-duty-rate/) shows what one specific code carries before you enter a value."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What each result line shows",
+        "columns": [
+          "Result line",
+          "What it tells you",
+          "Where the number comes from"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "MFN duty",
+              "The base rate the code carries for most origins",
+              "The USITC HTS release loaded in the tool, with revision and effective date"
+            ],
+            "status": "working",
+            "recordKey": "line-mfn",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Trade-measure duty",
+              "Extra duty where a Section 232 or Section 301 measure hits your origin and code",
+              "The same release, shown as its own line, never folded into the base rate"
+            ],
+            "status": "working",
+            "recordKey": "line-measures",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Customs fees",
+              "User-fee lines such as merchandise processing fee where the entry value triggers them",
+              "Fee thresholds in the loaded snapshot, applied at the entry date you set"
+            ],
+            "status": "working",
+            "recordKey": "line-fees",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Freight and insurance",
+              "Shipping and insurance kept separate from duty",
+              "Your own figures, added after duty, never taxed by it"
+            ],
+            "status": "working",
+            "recordKey": "line-freight",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Per-unit landed cost",
+              "Total cost per unit for the quantity you entered",
+              "All lines above divided by quantity"
+            ],
+            "status": "working",
+            "recordKey": "line-perunit",
+            "observedAt": "2026-12-24"
+          }
+        ]
+      }
     },
     {
       "id": "how-it-works",
       "title": "How the estimate is built",
-      "body": "Every line of the result names the rate that produced it, where that rate comes from, and the date it took effect, so you can check any figure against the official schedule yourself.",
+      "body": "The calculation follows the same order an entry does, and every step names its inputs. Four steps, each shown separately on the result; the [import duty calculation guide](/import-duty-calculation/) writes out the full method, including rounding and which charges stay out of the estimate.",
       "steps": [
         {
           "title": "Set the entry date",
-          "body": "Rates change through the year, so the entry date selects which tariff snapshot revision the calculation reads."
+          "body": "Rates change. The entry date picks which revision of the schedule applies, so a shipment entered this month is not priced with last quarter's rates. Change the date and the tool reloads the release in force on that day."
         },
         {
-          "title": "Enter the code and value",
-          "body": "The customs value and the 10-digit HTS code determine the duty lines that apply to your shipment."
+          "title": "Apply the duty rate",
+          "body": "The 10-digit code and the origin together decide the import duty: the base rate for your code, plus any trade-measure line such as Section 232 steel and aluminum duties that your origin and code trigger."
         },
         {
-          "title": "Add freight, insurance and quantity",
-          "body": "Freight and insurance join the duty to form landed cost, and quantity turns it into a per-unit figure."
+          "title": "Add customs fees",
+          "body": "Entry-level customs fees, such as the merchandise processing fee, are calculated from the declared value and listed as their own lines, separate from duty. Where a fee has a minimum or maximum amount, the estimate says which side of the threshold your entry falls on."
         },
         {
-          "title": "Read each layer separately",
-          "body": "Duty, the merchandise processing fee at 0.3464% of customs value with a per-entry floor and ceiling set each October by [CBP's fiscal year 2026 fee notice](https://info.expeditors.com/newsflash/cbp-announces-fee-changes-for-fiscal-year-2026), and the 0.125% [harbor maintenance fee](https://www.tariffstool.com/glossary/harbor-maintenance-fee) on vessel cargo are shown on separate lines, never summed into one mystery number."
+          "title": "Split the landed cost",
+          "body": "Freight and insurance join last. You see duty, fees, shipping and the per-unit total as distinct figures, ready to compare against a second supplier."
         }
       ]
     },
     {
       "id": "limitations",
-      "title": "What this estimate does not cover",
-      "body": "Some figures cannot be known from a customs value and a code alone, and the calculator says so instead of filling the gap with a guess.",
+      "title": "What this estimate is and is not",
+      "body": "It is a quotation estimate, not a customs entry, and it never replaces a licensed broker's judgment. The tool states its assumptions on every result instead of filling gaps with a confident zero.",
       "items": [
         {
-          "title": "Special rates stay flagged",
-          "body": "If a trade agreement, exclusion or trade measure could change your rate and the snapshot does not confirm it for your entry, the line is marked incomplete rather than calculated at zero."
+          "title": "Unknown rates stay visible",
+          "body": "If a special rate, exclusion or trade measure cannot be resolved from the loaded schedule, the line is flagged and left for you, rather than priced at zero."
         },
         {
-          "title": "An estimate, not a ruling",
-          "body": "The output is a planning estimate for your order. Classification and duty liability are decided by US Customs and Border Protection on your entry, and nothing here is legal advice."
+          "title": "No legal advice",
+          "body": "The result helps you price goods. It is not a binding ruling, not a substitute for a licensed customs broker, and it does not decide classification for you."
+        },
+        {
+          "title": "Classification is yours to confirm",
+          "body": "The tool prices a code you give it; it does not pick the code. If you are not sure of the ten digits, narrow the schedule down in the [HTS lookup](/hts/) and read the heading notes before you commit, or confirm the classification with a broker."
+        },
+        {
+          "title": "The value side matters too",
+          "body": "Customs value is not always the invoice price: additions such as assists, packing and certain royalties can raise the dutiable value. Enter the value you will declare, and the estimate follows it; the tool does not second-guess your valuation."
+        },
+        {
+          "title": "Check it against real cases",
+          "body": "The [worked examples](/examples/) page shows full inputs and results for typical shipments, so you can verify the arithmetic before you rely on it."
+        }
+      ]
+    },
+    {
+      "id": "start-now",
+      "title": "Price your next shipment",
+      "body": "One estimate, every line accounted for."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, line by line",
+      "body": "This example uses round numbers so the arithmetic is easy to check. The duty rate shown is illustrative; the tool fills in the real rate from the loaded schedule for your code, origin and entry date.",
+      "items": [
+        {
+          "title": "Verify the arithmetic by hand",
+          "body": "Multiply the customs value by the rate on the line: $10,000 at 8 percent gives $800. Add the fee lines, then freight and insurance, then divide by 250 units. If your hand total and the tool's differ by a cent, the method page explains the rounding order."
+        },
+        {
+          "title": "Change one input, watch one line",
+          "body": "Raise the entry value to $11,000 and only the duty and fee lines move; freight stays at $320. That isolation is what makes the result auditable: every line names the input it came from, so a figure in a quotation can be traced back to its cause."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Enter the shipment",
+          "body": "250 ceramic mugs from a supplier outside the United States. Customs value $10,000, freight $320, insurance $40, entry date set to today. The tool finds the code and reads the rate: say it carries a general rate of 8 percent."
+        },
+        {
+          "title": "Duty is calculated first",
+          "body": "Import duty is 8 percent of the $10,000 customs value: $800. The line shows the rate, the value it was applied to and the schedule revision it came from, so the figure can be checked against the tariff schedule directly."
+        },
+        {
+          "title": "Fees are added as their own lines",
+          "body": "Merchandise processing fees and any other entry-level customs fees are calculated from the declared value and listed apart from duty. If the entry value falls under a fee's minimum or over its maximum, the line says so instead of silently charging the flat amount."
+        },
+        {
+          "title": "Freight and insurance close the total",
+          "body": "$320 of freight and $40 of insurance join after duty: the landed cost is $10,000 plus $800 duty plus the fee lines plus $360 shipping and insurance. Divided by 250 mugs, the per-unit landed cost shows to the cent, ready to put in a quotation."
+        },
+        {
+          "title": "Now try a second supplier",
+          "body": "Another supplier quotes the same mugs at $9,600 from a different origin. Enter both shipments and the comparison shows each cost line side by side. A cheaper goods value can lose the race if the second origin triggers a trade-measure duty the first does not; the comparison makes that visible before you commit."
+        }
+      ]
+    },
+    {
+      "id": "trade-measures",
+      "title": "Trade measures, shown not guessed",
+      "body": "Most duty comes from the base rate in chapters 1 through 97 of the schedule. A second layer comes from measures that single out particular articles and origins, and this is where an estimate most often goes quietly wrong. The tariff schedule itself, published by the US International Trade Commission, is the authority behind every line: the tool loads versioned snapshots of [the schedule](https://hts.usitc.gov) and names the release it used.",
+      "items": [
+        {
+          "title": "Section 232",
+          "body": "Section 232 measures add duties to certain steel and aluminum articles and to products made from them. Whether a measure reaches your goods depends on the code and the origin, so the tool checks both and shows the extra duty as a named line when it applies."
+        },
+        {
+          "title": "Section 301",
+          "body": "Section 301 measures apply additional duties to lists of goods by origin. A shipment from a listed origin can carry several times the base rate; one from elsewhere carries none. The estimate never assumes a measure away because it is inconvenient."
+        },
+        {
+          "title": "Exclusions and special rates",
+          "body": "Special rate columns, quota and exclusions change what a code actually costs. When the loaded schedule does not settle the question for your code, the tool flags the line as unresolved rather than pricing it at zero, and you can enter the rate you have confirmed by hand, with the assumption recorded on the result."
+        },
+        {
+          "title": "Measures come and go",
+          "body": "Proclamations add, suspend and restore measures on their own effective dates, which is why the entry date matters as much as the code. A rate that was right on one date can be wrong a week later, and the result names the date it was built on."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When a result looks off",
+      "body": "Estimates go wrong in a few predictable ways. Each one has a visible signal in the result, so you can catch it before the number reaches a customer.",
+      "items": [
+        {
+          "title": "The rate differs from a broker's quote",
+          "body": "Check the entry date and the code first. A broker may be using a ruling or a exclusion that changes the rate; the tool shows which release and rate it used, so the difference is explainable rather than mysterious."
+        },
+        {
+          "title": "A line is flagged unresolved",
+          "body": "That is the tool being honest, not broken. It means the loaded snapshot does not settle that rate for your code and origin. Look the rate up on the [duty rate page](/hts-code-duty-rate/), enter it manually and the result records your assumption."
+        },
+        {
+          "title": "Per-unit cost seems high",
+          "body": "Small shipments carry fixed fee minimums and freight that does not shrink with the goods. Check the fee lines and the freight share of the landed cost; on low-value entries these often outweigh duty."
+        },
+        {
+          "title": "Rounding",
+          "body": "Rates apply to the customs value you enter, and money rounds to the cent at the total, not at each intermediate step. The method page states the exact rounding order."
+        }
+      ]
+    },
+    {
+      "id": "who-for",
+      "title": "Who this is for",
+      "body": "The calculator is built for the person who prices goods into the United States and answers for the number: small importers placing their own purchase orders, online sellers quoting landed cost to their customers, and sourcing teams comparing suppliers before they commit a deposit.",
+      "items": [
+        {
+          "title": "Before you quote a customer",
+          "body": "A landed cost that hides a trade-measure duty turns a profitable order into a loss. Run the estimate with the real code, origin and entry date, and put the itemized figures straight into your quotation."
+        },
+        {
+          "title": "Before you wire a deposit",
+          "body": "Compare the same goods from two suppliers with all lines shown. The comparison separates goods value from duty from shipping, so you buy on total landed cost, not on the invoice price alone."
+        },
+        {
+          "title": "For your first shipment",
+          "body": "If you are importing for the first time, the estimate also shows you what the paperwork asks for: the code, the declared value, the entry date and the freight breakdown. Learning those inputs on a free calculator costs nothing, and [contact](/contact/) is open if a result puzzles you."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Is this tariff calculator free to use?",
-      "answer": "Yes. The calculator is free, needs no account, and runs in your browser. Nothing you enter about your shipment is uploaded or stored."
+      "question": "Is the result an official duty amount?",
+      "answer": "No. It is an itemized estimate built from the HTS release the tool loads, with the revision and effective date shown on every line. The authoritative source is the [US International Trade Commission's tariff schedule](https://hts.usitc.gov), and [U.S. Customs and Border Protection](https://help.cbp.gov/) determines the duty owed on an actual entry. Use the estimate to quote and to sanity-check a broker's figure."
     },
     {
-      "question": "Where do the duty rates come from",
-      "answer": "Rates come from versioned snapshots of the official US Harmonized Tariff Schedule published by the [US International Trade Commission](https://hts.usitc.gov/), each with its revision number, effective dates and a link back to the source page."
+      "question": "Do I need an account to calculate duty?",
+      "answer": "No. The calculator on this page runs without sign-in and processes everything in your browser, so your shipment details are not uploaded. Other tools in this market work the same way — [HTS Hero's calculator](https://htshero.com/pricing-calculator) is free with no sign-up too, as of 14 Nov 2026. An account is only needed to save calculations and comparisons."
     },
     {
-      "question": "What is landed cost",
-      "answer": "Landed cost is the customs value plus duty, entry fees, freight and insurance. Divided by your quantity, it gives the cost of one unit delivered to your door."
+      "question": "Can I compare two suppliers?",
+      "answer": "Yes. Enter the same goods from two origins and the tool shows both landed costs side by side: duty, trade-measure lines, customs fees, freight, insurance and the per-unit total, so the difference between suppliers is a number, not a guess. Saved comparisons are part of the paid plans; comparing two results on screen is free."
     },
     {
-      "question": "What if my HTS code is wrong",
-      "answer": "A wrong code changes the duty rate entirely. If you do not know your 10-digit code, the HTS lookup page searches the official schedule and shows the current rate for each match."
+      "question": "What does the paid plan add?",
+      "answer": "Pro is $7 a month (or $70 a year): no cap on calculations, 50 saved calculations, 20 saved comparisons and 20 tracked codes with rate-change alerts. Studio is $19 a month (or $190 a year) with 300, 100 and 100 respectively. The free calculator keeps full calculation with no cap and no sign-in."
     },
     {
-      "question": "Does this replace a customs broker",
-      "answer": "No. It gives you a figure to plan and quote with before you order. Filing the entry and the final duty determination remain with your broker and US Customs and Border Protection."
+      "question": "How current is the rate data?",
+      "answer": "The tool loads versioned snapshots of the US tariff schedule and shows each rate's revision and effective date next to the number. When USITC publishes a new revision, the snapshot is updated and versioned, so an estimate made earlier can be reproduced exactly with the release it used."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Tariff Calculator — US Import Duty & Landed Cost Estimate",
-    "url": "https://tariff-calculator.net/",
-    "mainEntity": {
-      "@type": "SoftwareApplication",
-      "name": "Tariff Calculator",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Tariff Calculator",
+        "url": "https://tariff-calculator.net/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "description": "Free US import duty and landed cost estimator that itemizes every rate line with its source, revision and effective date, separates freight from duty, and compares two suppliers.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "7.00",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro annual",
+            "price": "70.00",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19.00",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio annual",
+            "price": "190.00",
+            "priceCurrency": "USD"
+          }
+        ]
       },
-      "description": "Free US import duty and landed cost calculator that itemizes each rate from versioned official tariff snapshots."
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Tariff Calculator",
-      "url": "https://tariff-calculator.net/"
-    }
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the result an official duty amount?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is an itemized estimate built from the HTS release the tool loads, with the revision and effective date shown on every line. The authoritative source is the US International Trade Commission's tariff schedule, and U.S. Customs and Border Protection determines the duty owed on an actual entry."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to calculate duty?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The calculator runs without sign-in and processes everything in your browser, so shipment details are not uploaded. An account is only needed to save calculations and comparisons."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I compare two suppliers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Enter the same goods from two origins and the tool shows both landed costs side by side: duty, trade-measure lines, customs fees, freight, insurance and the per-unit total."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the paid plan add?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pro is $7 a month (or $70 a year): no cap on calculations, 50 saved calculations, 20 saved comparisons and 20 tracked codes. Studio is $19 a month (or $190 a year) with 300, 100 and 100. The free calculator keeps full calculation with no cap and no sign-in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How current is the rate data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool loads versioned snapshots of the US tariff schedule and shows each rate's revision and effective date next to the number, so an earlier estimate can be reproduced exactly with the release it used."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

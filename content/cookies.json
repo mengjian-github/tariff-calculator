@@ -1,25 +1,88 @@
 {
   "title": "Cookie Policy — Tariff Calculator",
-  "description": "Cookie Policy for Tariff Calculator: data practices, commitments, and how to reach the operator.",
+  "description": "How Tariff Calculator uses cookies and local browser processing, what stays on your device, and how to manage cookies in your browser.",
   "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Tariff Calculator. Practices change only after this page is updated.",
-  "ctas": [],
+  "heroText": "Tariff Calculator does not use advertising or analytics cookies to follow you around the web. The calculator runs locally in your browser, and only cookies needed for optional account sign-in or secure checkout may be set when you use those features.",
+  "ctas": [
+    {
+      "label": "Contact us about cookies",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated here before they are set."
+      "id": "local-calculations",
+      "title": "Local calculations",
+      "body": "Using the free calculator anonymously does not require a tracking cookie. Your entries and the estimate produced from them are handled on your device, consistent with our [Privacy Policy](/privacy/).",
+      "items": [
+        {
+          "title": "Inputs stay local",
+          "body": "Figures you enter, such as customs value, freight, or insurance, are used in your browser to produce the estimate rather than sent to an advertising network."
+        },
+        {
+          "title": "Rates and per-unit figures",
+          "body": "Checking a Section 301 addition or comparing per unit cost uses the calculator in your browser; it does not place a cookie on your device to record that result."
+        },
+        {
+          "title": "No cross-site ad profile",
+          "body": "We do not use cookies to build a profile of the products, suppliers, or HTS codes you look up."
+        }
+      ]
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "necessary-cookies",
+      "title": "Necessary cookies",
+      "body": "Some optional features need a small amount of browser state to work securely. Blocking strictly necessary cookies can prevent those features from working while leaving anonymous calculations available.",
+      "items": [
+        {
+          "title": "Account session",
+          "body": "If you sign in with Google to use a paid plan, session and security cookies help keep you signed in and protect your account from unauthorized requests."
+        },
+        {
+          "title": "Checkout security",
+          "body": "Our payment provider may set its own security and fraud-prevention cookies on its checkout pages so it can process a subscription safely."
+        },
+        {
+          "title": "No account needed for estimates",
+          "body": "You can estimate duty without signing in, so session cookies are never a condition of using the basic calculator."
+        }
+      ]
+    },
+    {
+      "id": "browser-storage-and-controls",
+      "title": "Managing cookies",
+      "body": "You can review, block, or delete cookies in your browser settings, including third-party cookies. Browser tools control cookies; they do not change the underlying HTS dataset or duty rules.",
+      "steps": [
+        {
+          "title": "Check stored cookies",
+          "body": "Open your browser's privacy or site-data settings and look for entries from tariff-calculator.net or your payment provider's checkout domain."
+        },
+        {
+          "title": "Clear or block selectively",
+          "body": "Remove site data or block non-essential cookies first. If you block all cookies, sign out and sign back in only after allowing session cookies again."
+        },
+        {
+          "title": "Use private browsing",
+          "body": "A private window limits persistence after it closes, though cookies created during that window can still apply until you close it."
+        }
+      ]
+    },
+    {
+      "id": "changes-and-contact",
+      "title": "Policy updates and questions",
+      "body": "If our use of cookies changes, we will update this policy before the new practice takes effect. For questions about cookies or local data handling, write to us through our [contact form](/contact/), or review the [Terms of Service](/terms/) for the wider site terms."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "dateModified": "2026-12-21"
+    "url": "https://tariff-calculator.net/cookies/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Tariff Calculator",
+      "url": "https://tariff-calculator.net/"
+    }
   }
 }
