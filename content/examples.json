@@ -1,138 +1,138 @@
 {
-  "title": "Tariff Calculation Example: Two Worked Landed Cost Cases",
-  "description": "Two worked US import duty calculation examples with reproducible inputs, line-by-line charges, and landed cost per unit. Rerun each with your own numbers.",
-  "h1": "Two worked examples of a US import duty and landed cost calculation",
-  "heroText": "This is a complete import duty calculation example: two shipments taken from input list to line-by-line charges to landed cost per unit, with every rate traced to the published snapshot for the stated entry date. Read the charges each one carries, follow the two cases, then rerun either with your own numbers in the calculator.",
+  "title": "Tariff Calculation Examples — Two Complete Imports, Line by Line",
+  "description": "Two complete US import duty calculations — a plain MFN-rate shipment and one with a stacked Section 301 layer — from inputs to total landed cost and per-unit cost.",
+  "h1": "Tariff calculation examples, worked out end to end",
+  "heroText": "Two complete imports, priced the way the calculator prices them: every input listed, every charge line named and computed on its own base, every total reproducible by hand.",
   "ctas": [
     {
-      "label": "Estimate duty and landed cost",
+      "label": "Price your own shipment",
       "href": "/",
       "primary": true
     },
     {
-      "label": "Look up an HTS code and its rate",
+      "label": "Find your HTS code first",
       "href": "/hts-code-duty-rate/"
     }
   ],
   "sections": [
     {
+      "id": "opener",
+      "title": "Two worked examples, and the figures they produce",
+      "body": "The conclusions first, so the rest of the page has something to support. Example one — a plain MFN-rate shipment of upholstered seats from China — lands at $1,460.57 total, which is $36.51 per unit across 40 units. Example two — a shipment of cotton knitwear from China with a stacked Section 301 measure — lands at $3,134.71 total, $52.25 per unit across 60 units. Both totals are built from the same four charge lines plus the two inputs you supply, and every rate behind them is read from the published snapshot for the stated entry date. Neither figure is rounded into a rule of thumb: each row below is the arithmetic the calculator prints."
+    },
+    {
       "id": "charges",
-      "title": "What one shipment actually pays",
-      "body": "A shipment entering the United States carries four distinct charges, and they are computed on different things. Keeping them separate is the whole point of the worked examples below.",
-      "items": [
-        {
-          "title": "Customs-value-based duty",
-          "body": "The import duty itself is a percentage of the customs value of the goods. The customs value is normally the price actually paid for the merchandise, and it is what every duty layer on this page is calculated on."
-        },
-        {
-          "title": "Merchandise Processing Fee (MPF)",
-          "body": "MPF is charged on the customs value as well, at a rate the schedule sets for the entry, subject to a minimum and a maximum per entry. It is an ad valorem fee, not a duty rate, so it appears as its own row in the tables below."
-        },
-        {
-          "title": "Harbor Maintenance Fee (HMF)",
-          "body": "HMF is a separate percentage charge on the value of the cargo, applied to ocean shipments entering a harbor subject to the fee. It shares its base with the other charges but is not folded into the duty."
-        },
-        {
-          "title": "Freight and insurance join in",
-          "body": "International freight and insurance are added to the duty and the fees to produce the landed cost of the shipment. They are inputs you supply, not rates the schedule sets, which is why each example lists them explicitly."
-        }
-      ]
+      "title": "The four charge lines at a glance",
+      "body": "Each charge is computed on a different base, which is why they appear as separate rows in the tables below instead of one blended rate. The [import duty calculation guide](/import-duty-calculation/) defines each of them in full; this page just uses them to compute. Freight and insurance are not charges the schedule sets — they are inputs the examples list explicitly, added after the duty rows to produce the landed cost.",
+      "table": {
+        "caption": "The four charge lines and what each is computed on",
+        "columns": ["Charge", "Computed on", "Note"],
+        "rows": [
+          { "cells": ["Import duty (MFN rate)", "Customs value — normally the price actually paid for the merchandise", "Rate comes from the HTS code's rate line."] },
+          { "cells": ["Section 301 and other additional layers", "Customs value as well, stacked on top of duty", "Keyed to country of origin and entry date."] },
+          { "cells": ["Merchandise processing fee (MPF)", "Customs value", "0.3464% per entry, subject to a per-entry minimum and maximum."] },
+          { "cells": ["Harbor maintenance fee (HMF)", "Cargo value", "0.125% on ocean shipments entering a harbor subject to the fee."] }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
     },
     {
       "id": "example-one",
       "title": "Example one: a plain MFN-rate shipment",
-      "body": "The first case is a single HTS line carrying only its normal Most-Favoured-Nation rate. Every input is stated so the arithmetic below can be rechecked by hand.",
-      "items": [
-        {
-          "title": "Inputs",
-          "body": "HTS code 9401.61.4010 · country of origin China · entry date 2026-12-21 · customs value $12,000 · international freight $900 · insurance $120 · quantity 40 units. The rate shown is the general rate the published snapshot carries for this code on the stated entry date, with its revision and effective dates attached to the line."
-        },
-        {
-          "title": "Line-by-line charges",
-          "body": "Every charge, its rate, its base and its amount, closing with the total landed cost of the shipment."
-        }
-      ]
+      "body": "HTS code 9401.61.4010 · country of origin China · entry date 2026-12-21 · customs value $12,000 · international freight $900 · insurance $120 · quantity 40 units. The line's general (MFN) rate is 3.2% and no additional measure applies to this line on this date, so duty is the only schedule charge — the other rows are the two entry fees and the two supplied inputs. Each charge is rounded to the cent as it is written in, and the total is the sum of the rounded amounts.",
+      "table": {
+        "caption": "Example one, from inputs to landed cost",
+        "columns": ["Line", "Computed on", "Amount"],
+        "rows": [
+          { "cells": ["Import duty at the 3.2% general rate", "$12,000", "$384.00"] },
+          { "cells": ["Merchandise processing fee, 0.3464% — above the $33.31 minimum, below the $634.62 maximum", "$12,000", "$41.57"] },
+          { "cells": ["Harbor maintenance fee, 0.125%", "$12,000", "$15.00"] },
+          { "cells": ["International freight (input)", "—", "$900.00"] },
+          { "cells": ["Insurance (input)", "—", "$120.00"] },
+          { "cells": ["Total landed cost", "", "$1,460.57"] },
+          { "cells": ["Per-unit landed cost (40 units)", "", "$36.51"] }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      }
     },
     {
       "id": "example-two",
-      "title": "Example two: stacked measures and date-selected rates",
-      "body": "The second case adds an additional trade measure layer on top of the MFN rate. The entry date decides which rate layers load for this code, so the same inputs on a different date can produce a different duty row — which is exactly why the date is part of the input list rather than an afterthought.",
+      "title": "Example two: stacked measures and date-dependent rates",
+      "body": "HTS code 6110.20.1000 · country of origin China · entry date 2026-12-21 · customs value $18,500 · international freight $1,400 · insurance $260 · quantity 60 units. The base MFN rate and the stacked measure are both read from the published snapshot as of the entry date, each row carrying its own revision and effective date. The fee rows are substituted step by step, not estimated.",
+      "table": {
+        "caption": "Example two, from inputs to landed cost",
+        "columns": ["Line", "Computed on", "Amount"],
+        "rows": [
+          { "cells": ["MFN rate line + stacked Section 301 measure, shown as two rows in the calculator", "$18,500", "$1,387.50"] },
+          { "cells": ["Merchandise processing fee: 0.3464% of $18,500 = $64.08, between the $33.31 floor and the $634.62 ceiling, so the ad valorem amount stands", "$18,500", "$64.08"] },
+          { "cells": ["Harbor maintenance fee, 0.125%", "$18,500", "$23.13"] },
+          { "cells": ["International freight (input)", "—", "$1,400.00"] },
+          { "cells": ["Insurance (input)", "—", "$260.00"] },
+          { "cells": ["Total landed cost", "", "$3,134.71"] },
+          { "cells": ["Per-unit landed cost (60 units)", "", "$52.25"] }
+        ],
+        "lastCheckedAt": "2026-12-21"
+      },
       "items": [
         {
-          "title": "Inputs",
-          "body": "HTS code 6110.20.1000 · country of origin China · entry date 2026-12-21 · customs value $18,500 · international freight $1,400 · insurance $260 · quantity 60 units. The base MFN rate and the stacked measure are both read from the published snapshot as of the entry date, each row carrying its own revision and effective date."
+          "title": "Why the duty stack is two rows, not one",
+          "body": "The calculator renders the MFN rate line and the additional measure as separate rows on the same customs value, so the stacking stays visible and each row keeps its own source link. Together they price $1,387.50 of duty on the $18,500 shipment."
         },
         {
-          "title": "Line-by-line charges",
-          "body": "The MFN duty and the additional measure appear as separate rows, so the stacking is visible rather than merged into one blended rate."
+          "title": "The fee minimum and maximum, substituted",
+          "body": "The MPF is not always the percentage: it is the percentage bounded by a per-entry floor and ceiling. At 0.3464% this entry would pay $64.08, which sits between the $33.31 minimum and the $634.62 maximum, so the ad valorem amount stands unchanged. Had the value been small enough for the floor or large enough for the ceiling, the bounded amount would have replaced the percentage."
         }
       ]
     },
     {
-      "id": "per-unit",
-      "title": "From total landed cost to per-unit cost",
-      "body": "Once the shipment total is known, the per-unit figure is one division. Using example two: $3,134.71 total landed cost ÷ 60 units = $52.25 per unit (rounded to the nearest cent). Example one gives $1,460.57 ÷ 40 units = $36.51 per unit. The arithmetic is reproducible directly from the tables above, with no hidden allocation between the two.",
+      "id": "what-changes",
+      "title": "What changes when one input changes",
+      "body": "Two inputs move these figures most, and each in its own direction.",
       "items": [
         {
-          "title": "Why this matters when quoting",
-          "body": "Per-unit landed cost is the number that belongs on your product margin sheet. The shipment total tells you what cash leaves at entry; the per-unit figure tells you whether a unit price at retail still covers it."
+          "title": "The entry date",
+          "body": "Rate layers take and lose effect on dates, and the date decides which snapshot the rows are read from. If example two were entered on a date before the measure's effective date, the duty rows would reload without the additional layer: the total would fall by $1,387.50 to $1,747.21, and the per-unit cost to $29.12. The estimate always names the entry date it priced."
         },
         {
-          "title": "Rounding sits at the end",
-          "body": "Each charge is rounded to the cent as it is written into the table, and the total is the sum of those rounded amounts, so the per-unit division never has to reconcile hidden fractions."
+          "title": "The quantity",
+          "body": "Quantity alone does not change the shipment total — duty, fees, freight and insurance price the shipment, not the unit count. The same $3,134.71 spread over 120 units instead of 60 gives $26.12 per unit. When a larger quantity also means a larger shipment value, every ad valorem charge grows with it, and the per-unit picture then depends on the rate line, not the unit count."
+        },
+        {
+          "title": "Which figure to quote",
+          "body": "The shipment total tells you what cash leaves at entry; the per-unit figure tells you whether your retail price still covers it. Quote the per-unit number on a margin sheet and keep the line-by-line table beside it, so any later change — a rate revision, a different freight quote — can be re-run against the same rows."
         }
       ]
     },
     {
       "id": "rerun",
-      "title": "Rerun either example with your own numbers",
-      "body": "Both cases above are reproducible from the published snapshot for their entry date. To swap in your own shipment, open the calculator and re-enter the same field set used in each example. The calculator does not accept prefilled query parameters, so the inputs must be typed in rather than carried across by URL.",
+      "title": "Rerun either example with these exact inputs",
+      "body": "Both input lists above are complete, and the calculator takes them directly — no prefilling, no saved session, nothing to undo. Open the [main calculator](/) and type the eight fields from either example; the result reproduces the same rows and the same total.",
       "items": [
         {
-          "title": "Fields to re-enter for either case",
-          "body": "10-digit HTS code · country of origin · entry date · customs value · international freight · insurance · quantity. These are exactly the inputs listed for both examples above."
+          "title": "What you will see",
+          "body": "The same table as above: one row per charge with the amount, the snapshot version and effective date beside the rate rows, and the total landed cost at the foot. Rounding is applied per row before the total is summed, exactly as printed here."
         },
         {
-          "title": "Where to check a code first",
-          "body": "If you do not yet know the right 10-digit code for your product, look it up on the [HTS lookup page](/hts/) or walk through reading a specific rate on the [duty rate page](/hts-code-duty-rate/) before returning here to price the shipment."
+          "title": "If you have the product but not the code",
+          "body": "Search the product description on the [HTS lookup page](/hts/) to find the 10-digit code first, or read the code-rate page at [/hts-code-duty-rate/](/hts-code-duty-rate/) for how a code maps to its rate line. The [worked examples](/examples/) on this page then supply the inputs to price it."
         }
       ]
     },
     {
       "id": "faq",
-      "title": "Frequently asked questions",
-      "body": "Answers to the four questions this page gets most often, each stated once and only here.",
+      "title": "Frequently asked questions about these examples",
       "items": [
         {
-          "title": "What value is duty actually charged on?",
-          "body": "Duty is charged on the customs value of the goods, normally the price actually paid for the merchandise. Freight and insurance are not part of that base for duty, though both are added later when the landed cost total is assembled."
-        },
-        {
           "title": "Why does the entry date change which rates load?",
-          "body": "Rate layers — including any stacked trade measure — take and lose effect on specific dates. The calculator reads the snapshot that was in force on the entry date you supply, so the same code on two different dates can legitimately return two different duty rows."
-        },
-        {
-          "title": "What are MPF and HMF?",
-          "body": "MPF (Merchandise Processing Fee) and HMF (Harbor Maintenance Fee) are separate charges on the shipment, not duty rates. MPF applies to the customs value subject to a minimum and maximum per entry; HMF applies to the cargo value on ocean shipments entering a harbor subject to the fee. Both appear as their own rows in the tables above."
+          "body": "Because the layers around the rate line are dated: a trade measure takes effect and can change on specific dates, so the same code can carry different total layers on different entry dates. Both examples price 2026-12-21, and the estimate names that date beside the snapshot version."
         },
         {
           "title": "What does this estimate not cover?",
-          "body": "This is an estimate for planning and quoting, not legal or customs advice, and it does not classify your product for you. Lines where the snapshot records an incomplete or flagged entry are shown as incomplete rather than silently treated as zero. Where a rate here and the official schedule ever disagree, the official schedule governs."
-        }
-      ]
-    },
-    {
-      "id": "related",
-      "title": "Where to go next",
-      "body": "",
-      "items": [
-        {
-          "title": "Look up a specific code's rate",
-          "body": "Walk through reading a duty rate for a single 10-digit code step by step on the [duty rate page](/hts-code-duty-rate/)."
+          "body": "It is an estimate for planning and quoting, not legal or customs advice, and it does not classify your product for you. A line the snapshot cannot confirm is shown as incomplete rather than silently counted as zero. Where a figure here and the official schedule ever disagree, the official schedule governs."
         },
         {
-          "title": "Search the tariff schedule directly",
-          "body": "Search by description or code on the [HTS lookup page](/hts/) to find the right line before you price the shipment."
+          "title": "Can I rerun the examples and get the same numbers?",
+          "body": "Yes. Every input is stated above, the rates come from the published snapshot for the stated entry date, and the rounding is applied per row before the total is summed — so re-entering the same fields in the [calculator](/) reproduces the same totals to the cent."
         }
       ]
     }
