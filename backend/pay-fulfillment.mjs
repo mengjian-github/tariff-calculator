@@ -214,6 +214,20 @@ export async function payFulfillment(event, env, opts = {}) {
   return { status: 200, reason: "already_fulfilled", order: order.id };
 }
 
+// The shared fulfillment entry point: the relay's callback and, after its own
+// Stripe-Signature check, the webhook's. Takes an ALREADY VERIFIED Stripe
+// event — no Stripe-Signature or OWNER_RELAY_SECRET check happens here. Every
+// event goes through payFulfillment, so webhook and relay dedupe by the same
+// (provider, mode, order, kind) key and by the Stripe event id. Returns
+// { received: true } only after payFulfillment's DB writes have committed;
+// false on failure, never a silent success.
+export async function fulfillStripeEvent(event, env) {
+  if (!event || typeof event !== "object" || !event.type) return false;
+  const result = await payFulfillment(event, env, { provider: "stripe" });
+  if (!result || result.status >= 500) return false;
+  return { received: true, ...result };
+}
+
 // A redirect return only reports a session's state; it never grants.
 export async function verifyCheckoutResult(session, env) {
   if (!session) return { status: 400, reason: "session_missing" };
