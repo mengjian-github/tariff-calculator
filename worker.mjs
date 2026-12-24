@@ -22,6 +22,9 @@
 // The site's own backend: sign-in sessions, contact storage, payments.
 // Everything runs on the site's Worker against its own D1 (binding DB).
 import { handleApi } from "./backend/routes.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { fulfillStripeEvent } from "./backend/pay-fulfillment.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -210,6 +213,16 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // Platform sign-in and payment relay, mounted before the site's own API
+    // and static fallback. /api/auth/me, /api/auth/logout and /api/pay/webhook
+    // fall through to handleApi below.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return relayResponse;
     if (new URL(request.url).pathname.startsWith("/api/")) return handleApi(request, env, ctx);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
