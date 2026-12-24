@@ -223,6 +223,14 @@ export default {
       fulfill: (event, e) => fulfillStripeEvent(event, e),
     });
     if (relayResponse) return relayResponse;
+    // Sign-in readiness for the header's account area. When the platform's
+    // sign-in bridge is not bound yet, handleShipsiteAuth answers nothing and
+    // the plain-API 404 disagreed with the page, which always asks for this
+    // route on load (tool-smoke, 2026-12-24). Answer the honest readiness
+    // ourselves; the platform route still wins once its broker pair is bound.
+    if (new URL(request.url).pathname === "/api/auth/config") {
+      return new Response(JSON.stringify({ sign_in_ready: false }), { status: 200, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+    }
     if (new URL(request.url).pathname.startsWith("/api/")) return handleApi(request, env, ctx);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);

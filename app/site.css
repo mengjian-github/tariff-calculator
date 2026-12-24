@@ -88,6 +88,13 @@ code, kbd, samp, .tt {
 .ss-footer a { color: #D6E3E4; }
 .ss-footer a:hover { color: #ffffff; }
 .ss-footer-small { color: #A3BEC2; }
+/* The kit's bare Footer (app/not-found.tsx) sits on the same dark ground:
+   paint its headings and links like the site's own footer (QA text-invisible,
+   2026-12-24: ink #12272e on #14333e read at 1.16:1). */
+body > footer { background: var(--brand-ink); color: #F4F9F8; }
+body > footer :where(h2, h3, h4) { color: #F4F9F8; }
+body > footer a { color: #D6E3E4; }
+body > footer a:hover { color: #ffffff; }
 
 /* ---------- the tool ---------- */
 .home-hero .ss-tool { background: var(--surface); color: var(--ink); }
