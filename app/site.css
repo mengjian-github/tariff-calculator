@@ -78,6 +78,15 @@ code, kbd, samp, .tt {
 .ss-section { padding-block: 56px; }
 .ss-section + .ss-section { padding-top: 0; }
 .ss-section-band { padding-block: 64px; background: var(--surface-alt); }
+/* .ss-section-band paints a box but is not the kit's .ss-band, so frame.css's
+   "adjacent section" rule zeroes its top padding and the heading touches the
+   box edge. Keep the box's own top padding. */
+.ss-section.ss-section-band { padding-block-start: 64px; }
+/* On a phone the ss-lines hero grid starts at the gutter (8px); pull its
+   children onto the 24px content edge every other block of the page shares. */
+@media (max-width: 480px) {
+  .ss-hero.ss-lines > * { margin-inline: 16px; }
+}
 .ss-body { max-width: 72ch; line-height: 1.65; }
 .ss-body p + p { margin-top: 1em; }
 .ss-title { text-wrap: balance; }
