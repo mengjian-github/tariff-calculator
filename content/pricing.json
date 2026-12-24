@@ -105,7 +105,7 @@
     },
     {
       "question": "How does the first-3-months price work?",
-      "answer": "Once plans open for purchase, the introductory price applies to the first three billing cycles of a monthly Pro subscription — $14.50 /mo for those first 3 months. After the third cycle the subscription renews at the regular monthly price of $29 /mo. No code is needed; the discounted total is shown before you pay. Plans are not open for purchase today, so no order can be placed and no charge will be made."
+      "answer": "Once plans open for purchase, the introductory price applies to the first three billing cycles of a monthly Pro subscription — $14.50 /mo for those first 3 months. After the third cycle the subscription renews at the regular monthly price of $29 /mo. No code is needed; the full price and any discount are shown before the payment step, so nothing is charged before you see the total. Plans are not open for purchase today, so no order can be placed and no charge will be made."
     },
     {
       "question": "Can I switch between monthly and yearly billing?",
