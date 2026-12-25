@@ -171,7 +171,7 @@
     {
       "id": "snapshot",
       "title": "Snapshot and notice",
-      "body": "Rates, fee rates and caps on this page are read from the published snapshot for the entry date you supply; the snapshot version and last-updated date are shown with the data. Any third-party figure cited here keeps its published source and date alongside it, and figures whose source and date cannot be stated are omitted rather than approximated. This estimate is not a customs ruling and not legal advice."
+      "body": "Rates, fee rates and caps on this page are read from the published snapshot for the entry date you supply; the snapshot version and last-updated date are shown with the data. Any third-party figure cited here keeps its published source and date alongside it, and figures whose source and date cannot be stated are omitted rather than approximated. This estimate is not a customs ruling and not legal advice. To run this math on your own numbers, open the [landed cost calculator](/landed-cost-calculator/)."
     }
   ]
 }

@@ -114,7 +114,7 @@
     {
       "id": "hts-codes-directory",
       "title": "HTS Lookup",
-      "body": "An hts lookup is only half the job: classification answers what the code is, while screening, licensing and audit tools answer what else the shipment must clear. This hts lookup page sits in a wider field, so the table below lists the trade-compliance services importers also use, with what they cost as of December 2026.",
+      "body": "An hts lookup is only half the job: classification answers what the code is, while screening, licensing and audit tools answer what else the shipment must clear. This hts lookup page sits in a wider field, so the table below lists the trade-compliance services importers also use, with what they cost as of December 2026. Next step: take the code to the [landed cost calculator](/landed-cost-calculator/) and see duty, fees and freight itemized into a total cost per unit.",
       "table": {
         "columns": [
           "Name",

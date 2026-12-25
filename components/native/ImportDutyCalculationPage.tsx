@@ -34,6 +34,12 @@ export default function ImportDutyCalculationPage({ content, config }: NativeRou
 
         <ContentSections sections={content.sections} />
 
+        <section className="ss-section ss-related" aria-label="Related pages">
+          <p>
+            The <a href="/landed-cost-calculator/">landed cost calculator</a> runs this math for you — duty, fees, freight and insurance itemized into a total and a per-unit cost. For the rate itself, see <a href="/hts-code-duty-rate/">HTS code duty rates</a> or <a href="/hts/">search the HTS</a>.
+          </p>
+        </section>
+
         {primary ? (
           <Closing
             id="run"

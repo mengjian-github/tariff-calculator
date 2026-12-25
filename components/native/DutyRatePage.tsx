@@ -41,6 +41,12 @@ export default function DutyRatePage({ content, config }: NativeRouteProps) {
           </section>
         ) : null}
 
+        <section className="ss-section ss-related" aria-label="Related pages">
+          <p>
+            Have the rate? The <a href="/landed-cost-calculator/">landed cost calculator</a> adds freight, insurance and fees to it and shows the total cost per unit — and the <a href="/import-duty-calculation/">import duty calculation guide</a> walks through each layer of the math.
+          </p>
+        </section>
+
         <div className="ss-endtool">
           <p className="ss-endtool-line">Enter your code above and read its rate line.</p>
           <a className="ss-primary ss-endtool-link" href={primaryCta?.href ?? "#tool"}>
