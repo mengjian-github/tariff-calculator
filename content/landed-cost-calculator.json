@@ -1,0 +1,211 @@
+{
+  "title": "Landed Cost Calculator — Total US Import Cost per Unit",
+  "description": "Landed cost calculator: itemize customs value, duty, MPF and HMF, freight and insurance, get cost per unit and compare two suppliers.",
+  "h1": "Landed Cost Calculator — Total US Import Cost per Unit",
+  "heroText": "Enter the entry date, origin, 10-digit HTS code, customs value, freight, insurance and quantity, and the calculator itemizes every cost layer to a landed cost per unit — each duty line carrying its snapshot version, effective date and official source link, and anything the snapshot cannot confirm flagged incomplete rather than counted as zero.",
+  "ctas": [
+    {
+      "label": "Run the landed cost calculation",
+      "href": "/landed-cost-calculator/#tool",
+      "primary": true
+    },
+    {
+      "label": "Search the tariff schedule",
+      "href": "/hts/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Landed cost calculator — itemize the full cost stack",
+      "body": "This page's calculator is preset for one job: turn a shipment into a landed cost per unit. Fill in the entry date, country of origin, 10-digit HTS code, customs value, freight, insurance and quantity, then press **Calculate landed cost**. The result breaks the total into its layers instead of handing you one figure. Duty is computed on the customs value — that is the duty base. The merchandise processing fee and harbor maintenance fee are added as their own lines, and freight and insurance are itemized outside the duty base as well, because they do not enter the customs value of the goods. Advanced items — additional trade-measure layers, special-rate claims, manual rate override — sit collapsed behind **More options** so the first screen stays to the seven fields the job needs. The [main tariff calculator](/) runs the same engine with the standard field set, the [HTS lookup](/hts/) finds the code when you have the product rather than the number, and the [import duty calculation guide](/import-duty-calculation/) spells out each fee layer in full.",
+      "items": [
+        {
+          "title": "Entry date",
+          "body": "Prices the result against the snapshot in force on that date, so two results dated differently can be compared honestly."
+        },
+        {
+          "title": "Country of origin",
+          "body": "Drives which trade-measure layers are looked up. Where the snapshot cannot confirm a layer for this origin and date, the result flags it as incomplete — never as zero."
+        },
+        {
+          "title": "Customs value, freight, insurance, quantity",
+          "body": "Customs value is the duty base. Freight and insurance sit outside it and are itemized as their own cost lines. Quantity divides the shipment total into a per-unit figure."
+        }
+      ]
+    },
+    {
+      "id": "cost-stack",
+      "title": "What enters the duty base, and what sits outside it",
+      "body": "The split is the whole point of a landed cost figure. Three of your inputs form the customs value — the number duty is charged on. The rest are costs you still pay, but on different bases. The calculator shows both groups so you can hand a freight forwarder's quote and a broker's duty figure to the same page and see where they meet.",
+      "items": [
+        {
+          "title": "Inside the duty base",
+          "body": "Customs value. This is the merchandise value duty is computed from. Every duty layer — the base rate and any additional trade-measure layer the snapshot confirms — is a percentage of it."
+        },
+        {
+          "title": "Outside the duty base",
+          "body": "Merchandise processing fee, harbor maintenance fee, freight and insurance. Each is a separate line with its own basis, added after duty rather than folded into it."
+        },
+        {
+          "title": "The line you actually compare",
+          "body": "Total landed cost per unit: customs value + duty + MPF + HMF + freight + insurance, divided by quantity."
+        }
+      ]
+    },
+    {
+      "id": "rate-provenance",
+      "title": "Every duty line shows where its rate came from",
+      "body": "A rate without a date is a rumor. Each duty line in the result carries three things: the rate applied, the version of the official HTS snapshot it was read from, and that snapshot's effective date, plus a link that opens the official source entry so you can read the printed line yourself. If you override a rate under **More options**, the result labels that line as a manual-rate assumption rather than a snapshot figure — the calculator never presents a number you typed as if the schedule printed it. To find the correct 10-digit code before you commit to a rate, the [HTS code duty rate page](/hts-code-duty-rate/) shows the rate line for a code with the same provenance treatment.",
+      "items": [
+        {
+          "title": "Snapshot lines",
+          "body": "Read from the versioned HTS snapshot, each carrying version, effective date and a source link."
+        },
+        {
+          "title": "Manual-rate assumptions",
+          "body": "Any rate you type yourself is labelled as such in the output, so the estimate stays honest about what it knows and what you asserted."
+        },
+        {
+          "title": "Unconfirmed layers",
+          "body": "Trade-measure layers the snapshot cannot confirm for your origin and entry date are flagged incomplete, never filled with zero."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example you can follow line by line",
+      "body": "Below the calculator, the editable worked example ships with one set of assumptions loaded, and every figure in it is arithmetic you can redo by hand. Read the example top to bottom: each line shows the input it came from, the operation applied, and the result, so a discrepancy with your own spreadsheet points at a specific line rather than at a total. Change any input in the example and the line-by-line arithmetic updates with it — the point is that the example is the tool's output under named assumptions, not a number printed in prose.",
+      "items": [
+        {
+          "title": "Named assumptions",
+          "body": "Entry date, HTS code, customs value, freight, insurance and quantity are stated at the top of the example, so the arithmetic that follows has a declared starting point."
+        },
+        {
+          "title": "Line-by-line arithmetic",
+          "body": "Duty, MPF, HMF, freight, insurance and the total each show their own operation and result before the per-unit division appears."
+        },
+        {
+          "title": "Recompute it yourself",
+          "body": "Every line is derived from the inputs above it, so the example doubles as a check on the calculator: if your hand calculation and the tool disagree, one of the two has an input wrong, and the line that differs tells you which."
+        }
+      ]
+    },
+    {
+      "id": "supplier-comparison",
+      "title": "Two suppliers, one entry date, side by side",
+      "body": "The result screen holds two supplier columns on the same entry date, so the difference between them is a landed-cost difference rather than a duty difference dressed up as one. Each column runs the identical stack — customs value, duty, MPF, HMF, freight, insurance — and divides by its own quantity, and the difference line states the gap in landed cost per unit. This is the free default output, not an upgrade: comparing two quotes on the same date is the reason the page exists.",
+      "items": [
+        {
+          "title": "Same date, same stack",
+          "body": "Both suppliers are priced against the same entry date and the same snapshot, so nothing about the comparison rests on two different rate environments."
+        },
+        {
+          "title": "Difference stated",
+          "body": "The output names the gap between the two suppliers in landed cost per unit, not just the two totals."
+        },
+        {
+          "title": "Where the gap comes from",
+          "body": "Because each layer is itemized, a supplier that looks cheaper on customs value but dearer on freight shows that in the stack rather than in the headline."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this estimate does not confirm",
+      "body": "The calculator is a research estimate, not a customs ruling, and it says so where it matters. Several things it cannot settle for you: unknown exclusions that may apply to your merchandise, special rates your shipment may or may not qualify for, and Chapter 99, Section 301 and Section 232 measures whose applicability for your origin and entry date the snapshot cannot confirm. Where a layer is unconfirmed it is flagged as incomplete in the output — the estimate would rather show a hole than a zero that looks like a fact. Treat the result as input to a conversation with your broker, not as the answer a broker would give.",
+      "items": [
+        {
+          "title": "Unknown exclusions",
+          "body": "Exclusions you may be entitled to are not assumed. The estimate prices the line as printed and flags what it cannot see."
+        },
+        {
+          "title": "Special rates",
+          "body": "A reduced rate applies only if your shipment qualifies and you claim it at entry. The calculator lists the special rates the snapshot records; eligibility is your call."
+        },
+        {
+          "title": "Chapter 99, Section 301, Section 232",
+          "body": "Where the snapshot cannot confirm these measures for your origin and entry date, the result marks the estimate incomplete rather than pricing them at zero."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When the number looks wrong",
+      "body": "Most disagreements between this estimate and a broker's figure resolve to one of four causes, and each has a tell in the output.",
+      "items": [
+        {
+          "title": "The rate line differs from your quote",
+          "body": "Check the snapshot version and effective date printed beside the duty line, and the entry date you entered. A rate that changed between your quote and your entry will show up as two different dated lines, not as a mystery."
+        },
+        {
+          "title": "The total is higher than expected",
+          "body": "Look for an unconfirmed-layer flag in the output. An incomplete estimate is not a wrong one — it means a measure the snapshot could not confirm for your origin and date has been left visible rather than priced."
+        },
+        {
+          "title": "Per-unit figures don't match your unit cost",
+          "body": "Confirm the quantity field divides the whole stack, not just the customs value. Freight and insurance are shipment costs, so they divide across the same quantity as duty does."
+        },
+        {
+          "title": "You overrode a rate and the output changed character",
+          "body": "A manual-rate line is labelled as an assumption. If the figure now disagrees with the schedule, the override — not the snapshot — is the source of the difference."
+        }
+      ]
+    },
+    {
+      "id": "decision-criteria",
+      "title": "How to decide whether this figure is enough for you",
+      "body": "Use the estimate as-is when you need a comparable number fast: two quotes on the same date, a pre-order sanity check, a margin question before you commit. Escalate to your broker when the output shows an unconfirmed layer, when a special rate or exclusion might apply to your merchandise, or when the entry is large enough that an unconfirmed Chapter 99 or Section 301 measure would change the decision. The dividing line is simple: the calculator answers what the snapshot can confirm for your origin and entry date, and flags what it cannot — so an output with flags on it is a prompt for a question, not a number to order against.",
+      "items": [
+        {
+          "title": "Enough on its own",
+          "body": "Comparable landed cost per unit across suppliers, on one entry date, with each layer itemized."
+        },
+        {
+          "title": "Ask a broker",
+          "body": "Any unconfirmed-layer flag, a claimed special rate, or an exclusion you believe applies."
+        },
+        {
+          "title": "Never treat as final",
+          "body": "A customs ruling is a legal determination. This output is an estimate built from a dated snapshot, and the official schedule governs if the two disagree."
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "Keep working the same number",
+      "body": "When the estimate raises a question about a code rather than a cost, the [HTS lookup](/hts/) searches the schedule by product or code and returns the 10-digit line you can bring back here. When you want the fee layers themselves — customs value, rate, MPF and HMF caps, additional duty layers and the dates behind them — the [import duty calculation guide](/import-duty-calculation/) walks the formula, and the [tariff calculation examples page](/examples/) carries two complete reproducible examples. The main [tariff calculator](/) runs this same engine with the standard field set. When you have a fresh quote in hand and want it priced against a date, return to the calculator above.",
+      "items": []
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the difference between the duty base and landed cost?",
+      "answer": "The duty base is the customs value — the merchandise figure every duty layer is a percentage of. Landed cost is that customs value plus duty, MPF, HMF, freight and insurance, divided by quantity. Duty is one layer inside landed cost; the fee and freight layers sit outside the duty base but inside the landed total."
+    },
+    {
+      "question": "Are MPF and HMF part of the duty base?",
+      "answer": "No. Merchandise processing fee and harbor maintenance fee are separate charges with their own bases, added after duty rather than computed as a percentage of the customs value. The calculator shows them as their own lines so you can reconcile them against a broker's breakdown."
+    },
+    {
+      "question": "How are freight and insurance treated?",
+      "answer": "Both sit outside the duty base and are itemized as their own cost lines, because they do not enter the customs value of the goods in this estimate. They still count toward landed cost per unit, where they divide across the same quantity as duty does."
+    },
+    {
+      "question": "How does the calculator arrive at cost per unit?",
+      "answer": "It sums customs value, duty, MPF, HMF, freight and insurance into a shipment total, then divides by the quantity you entered. Quantity divides the whole stack, not just the customs value, so shipment-level costs are spread across the units."
+    },
+    {
+      "question": "Why does the entry date change the result?",
+      "answer": "Rate layers are dated: trade measures take effect and change on specific dates, and the calculator reads the snapshot in force on the entry date you enter. Two results dated differently are therefore two different rate environments, and each names the date it priced."
+    },
+    {
+      "question": "What happens when a rate changes between snapshot revisions?",
+      "answer": "The duty line names the snapshot version and its effective date, so you can see which revision priced the figure. If the official schedule later differs, the schedule governs — the estimate is built from a dated snapshot, not a live reading."
+    },
+    {
+      "question": "How does the two-supplier comparison work?",
+      "answer": "Both suppliers are priced on the same entry date against the same snapshot, each running the identical cost stack and dividing by its own quantity. The output states the difference between them in landed cost per unit, with each layer itemized so you can see where the gap comes from."
+    }
+  ]
+}

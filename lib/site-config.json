@@ -270,6 +270,17 @@
       "navLabel": "Import duty calculation",
       "lastModified": "2026-12-23",
       "canonical": "/import-duty-calculation/"
+    },
+    {
+      "path": "/landed-cost-calculator/",
+      "contentKey": "landed-cost-calculator",
+      "role": "tool_variant",
+      "title": "Landed Cost Calculator — Total US Import Cost per Unit",
+      "description": "Landed cost calculator: itemize customs value, duty, MPF and HMF, freight and insurance, get cost per unit and compare two suppliers.",
+      "index": true,
+      "navLabel": "Landed cost",
+      "lastModified": "2026-12-25",
+      "canonical": "/landed-cost-calculator/"
     }
   ],
   "nav": [
@@ -296,6 +307,10 @@
     {
       "label": "Import duty calculation",
       "href": "/import-duty-calculation/"
+    },
+    {
+      "label": "Landed cost",
+      "href": "/landed-cost-calculator/"
     }
   ],
   "navGroups": [],
@@ -1670,6 +1685,10 @@
         {
           "label": "Import duty calculation",
           "href": "/import-duty-calculation/"
+        },
+        {
+          "label": "Landed cost calculator",
+          "href": "/landed-cost-calculator/"
         },
         {
           "label": "Pricing",

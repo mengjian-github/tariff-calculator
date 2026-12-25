@@ -26,12 +26,40 @@
       "body": "A US HTS number narrows step by step, and each step cuts the field of candidate rate lines. The first two digits name the chapter of the schedule, digits three to four the heading inside it, digits five to six the international subheading that most trading partners share, and the final four digits pin down the US statistical suffix — the rate line, the only level the printed duty rate attaches to. Read the ladder on a real code:",
       "table": {
         "caption": "How each part of 9401.61.4010 locates the rate line",
-        "columns": ["Digits", "What they name", "In 9401.61.4010"],
+        "columns": [
+          "Digits",
+          "What they name",
+          "In 9401.61.4010"
+        ],
         "rows": [
-          { "cells": ["2", "Chapter of the schedule", "94 — furniture, bedding and lamps"] },
-          { "cells": ["4", "Heading inside the chapter", "9401 — seats"] },
-          { "cells": ["6", "International subheading", "9401.61 — upholstered seats with wooden frames"] },
-          { "cells": ["10", "US rate line (statistical suffix)", "9401.61.4010 — the line the duty rate is printed on"] }
+          {
+            "cells": [
+              "2",
+              "Chapter of the schedule",
+              "94 — furniture, bedding and lamps"
+            ]
+          },
+          {
+            "cells": [
+              "4",
+              "Heading inside the chapter",
+              "9401 — seats"
+            ]
+          },
+          {
+            "cells": [
+              "6",
+              "International subheading",
+              "9401.61 — upholstered seats with wooden frames"
+            ]
+          },
+          {
+            "cells": [
+              "10",
+              "US rate line (statistical suffix)",
+              "9401.61.4010 — the line the duty rate is printed on"
+            ]
+          }
         ],
         "lastCheckedAt": "2026-12-21"
       }
@@ -74,7 +102,7 @@
     {
       "id": "to-total",
       "title": "From a duty rate to total duty",
-      "body": "The rate on the line prices the merchandise, but it is not yet the bill: three further layers sit around it, and each is priced on its own base. Merchandise processing fee: an entry-level fee charged on the customs value of most formal entries, whatever the code's rate. Harbor maintenance fee: a separate percentage charge on cargo value, applied to ocean shipments entering a harbor subject to the fee. Additional layers: trade measures such as Section 301, keyed to country of origin and entry date — shown with its own source link when the snapshot confirms it, flagged as unconfirmed when it cannot, never folded silently into zero. For the formula and every fee layer spelled out — customs value, MFN rate, MPF and HMF caps, additional duty layers, and the date snapshots behind them — read the [import duty calculation guide](/import-duty-calculation/). To price the full landed cost with freight and insurance split out and two suppliers compared side by side, open the [main tariff calculator](/). This is an estimate for research, not legal or customs advice: the snapshot's last-updated date is shown with the results, and if a figure here and the official schedule ever disagree, the official schedule governs."
+      "body": "The rate on the line prices the merchandise, but it is not yet the bill: three further layers sit around it, and each is priced on its own base. Merchandise processing fee: an entry-level fee charged on the customs value of most formal entries, whatever the code's rate. Harbor maintenance fee: a separate percentage charge on cargo value, applied to ocean shipments entering a harbor subject to the fee. Additional layers: trade measures such as Section 301, keyed to country of origin and entry date — shown with its own source link when the snapshot confirms it, flagged as unconfirmed when it cannot, never folded silently into zero. For the formula and every fee layer spelled out — customs value, MFN rate, MPF and HMF caps, additional duty layers, and the date snapshots behind them — read the [import duty calculation guide](/import-duty-calculation/). To price the full landed cost with freight and insurance split out and two suppliers compared side by side, open the [main tariff calculator](/). This is an estimate for research, not legal or customs advice: the snapshot's last-updated date is shown with the results, and if a figure here and the official schedule ever disagree, the official schedule governs. Ready for the total rather than the rate alone? The [landed cost calculator](/landed-cost-calculator/) adds freight, insurance and fees and shows the cost per unit."
     }
   ],
   "faq": [

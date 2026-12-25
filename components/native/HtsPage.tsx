@@ -29,8 +29,7 @@ export default function HtsPage({ content, config }: NativeRouteProps) {
 
         <section className="ss-section ss-related" aria-label="Related pages">
           <p>
-            Found the code? <a href="/hts-code-duty-rate/">Look up its duty rate</a> — the
-            calculator on that page shows the rate line with its snapshot version and source.
+            Found the code? <a href="/hts-code-duty-rate/">Look up its duty rate</a> — the calculator on that page shows the rate line with its snapshot version and source — or take it to the <a href="/landed-cost-calculator/">landed cost calculator</a> to see the duty, fees and freight itemized into a total cost per unit.
           </p>
         </section>
 
