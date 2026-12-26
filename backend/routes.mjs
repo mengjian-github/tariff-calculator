@@ -444,8 +444,15 @@ async function siteEvents(request, env) {
       if (typeof value === "string" || typeof value === "boolean" ||
           (typeof value === "number" && Number.isFinite(value))) props[field] = value;
     }
+    // The build that rendered the page (the shipsite-version meta tag) is
+    // attribution, not an identifier: it is kept in every mode so a
+    // production page view can be tied to its release. Only a valid
+    // ver_… marker is stored; anything else the caller sent is dropped.
+    if (typeof props.site_version_id === "string" &&
+        /^ver_[a-zA-Z0-9_.-]{1,124}$/.test(props.site_version_id)) {
+      props.site_version_id = props.site_version_id;
+    } else delete props.site_version_id;
     if (!linking) {
-      delete props.site_version_id;
       for (const field of Object.keys(props)) {
         if (/^(sid|shipsite_sid|session_?id|attempt_?id|ref|sfr|shipsite_ref)$/i.test(field)) delete props[field];
       }
