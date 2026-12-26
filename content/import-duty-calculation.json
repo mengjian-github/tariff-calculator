@@ -79,7 +79,7 @@
     {
       "id": "worked-example",
       "title": "A worked example, input to checked output",
-      "body": "Take a shipment through the formula end to end, using the field set the calculator accepts: 10-digit HTS code, country of origin, entry date, customs value, international freight, insurance, quantity. The second worked case on the [examples page](/examples/) is the same procedure with its tables printed in full — stacked measure, separate duty rows, per-unit division — so it is the better place to check the arithmetic line by line. The sequence here is what you verify against it:",
+      "body": "Take a shipment through the formula end to end, using the field set the calculator accepts: 10-digit HTS code, country of origin, entry date, customs value, international freight, insurance, quantity. Both shipments on the [tariff calculation examples page](/examples/) run this same procedure with the tables printed in full — stacked measure, separate duty rows, per-unit division — so they are the better place to check the arithmetic line by line. The sequence here is what you verify against them:",
       "items": [
         {
           "title": "1. Fix the rate",

@@ -61,7 +61,7 @@
     {
       "id": "limitations",
       "title": "What this estimate does not cover",
-      "body": "Some figures cannot be known from a customs value and a code alone, and the calculator says so instead of filling the gap with a guess.",
+      "body": "Some figures cannot be known from a customs value and a code alone, and the calculator says so instead of filling the gap with a guess. What a complete run does produce is shown in the [tariff calculation examples](/examples/): two shipments priced end to end, every duty, fee, freight and insurance line printed with its base, its rate and its source.",
       "items": [
         {
           "title": "Special rates stay flagged",
