@@ -192,6 +192,8 @@ const primary = {
   contactSubmit: "Send the message",
   contactSending: "Sending…",
   contactMissing: "Add an email and a message",
+  feedbackInviteLink: "Send feedback on this result",
+  feedbackInviteText: "Worked as expected, or something looked off? Feedback is optional and anonymous to us — and the tool stays free either way.",
   contactSent: "Message stored. We will reply to {email}.",
   contactErrorTitle: "The message was not sent",
   contactErrorGeneric: "Check the fields and try again, or write to the address below.",

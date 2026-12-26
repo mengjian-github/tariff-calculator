@@ -120,7 +120,7 @@ export function PricingTiers({ t }: { t: UiStrings }) {
       <ul className="tier-points">
         <li>Full HTS snapshot search and duty breakdowns</li>
       </ul>
-      <p className="tier-cta tier-cta-soon">Plans open soon — nothing to buy today</p>
+      <p className="tier-cta tier-cta-soon">Plans are not open for purchase yet — once checkout opens, the prices and terms shown here apply. Nothing to buy and no card charged today.</p>
     </div>
   );
 }
