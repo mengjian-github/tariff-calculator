@@ -178,6 +178,12 @@ export function HtsTool({ t }: { t: UiStrings }) {
         </aside>
       ) : null}
     </ToolFrame>
+    {state === "success" ? (
+      <p className="ss-smallprint hts-feedback">
+        <a href="/contact/">{t.feedbackInviteLink}</a>
+        <span> — {t.feedbackInviteText}</span>
+      </p>
+    ) : null}
     </div>
   );
 }

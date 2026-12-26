@@ -75,6 +75,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
   // MutationObserver to see a transition.
   const usageKey = () =>
     [origin, code, value, quantity, date, freight, insurance, otherInsurance, dutyRate, s301, ad, mpf, compare, otherValue, otherQuantity, otherFreight, otherMpf].join(":");
+  const [realSuccess, setRealSuccess] = useState(false);
   const lastAttemptRef = useRef<string | null>(null);
 
   // Edits supersede any calculation or export awaiting a reply.
@@ -150,6 +151,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
     setError(null);
     setResult(null);
     setToast(null);
+    setRealSuccess(false);
     setPhase("working");
     const attempt = usageKey();
     const firstTry = lastAttemptRef.current !== attempt;
@@ -239,6 +241,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
       setProgress(100);
       setToast(t.dutyToastSaved);
       if (firstTry) track("task_complete", { tool: "duty-estimate" });
+      setRealSuccess(true);
       window.setTimeout(() => {
         if (revision.current === current) resultRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
       }, 60);
@@ -436,6 +439,12 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
         <button className="tt-secondary" type="button" onClick={trySample} disabled={busy}>{t.dutyTry}</button>
         </div>
       </ToolFrame>
+      {realSuccess && result ? (
+        <p className="ss-smallprint duty-feedback">
+          <a href="/contact/">{t.feedbackInviteLink}</a>
+          <span> — {t.feedbackInviteText}</span>
+        </p>
+      ) : null}
       <div role="status" className="ss-toast" data-state={toast ? "visible" : "hidden"} aria-hidden={!toast}>
         {toast}
       </div>
