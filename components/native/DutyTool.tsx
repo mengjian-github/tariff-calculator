@@ -17,7 +17,7 @@ import { Field, Fields, PrimaryAction, ToolFrame } from "@/components/Layout";
 
 type Row = { label: string; value: number; muted?: boolean };
 
-export type Estimate = { landedTotal: number; perUnit: number; units: number; rows: Row[] };
+export type Estimate = { landedTotal: number; perUnit: number; units: number; insuranceCents: number; rows: Row[] };
 
 type HtsRecord = (typeof htsData)["records"][number];
 
@@ -208,7 +208,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
         const perUnit = Number(String(out.value?.value ?? "").replace(/\s+USD$/, ""));
         if (!Number.isFinite(perUnit) || Math.round(perUnit * 100) !== Math.round(total / units)) throw new FixError(t.dutyErrorGeneric);
         const landedTotal = total / 100;
-        return { units, perUnit, landedTotal, rows: [
+        return { units, perUnit, landedTotal, insuranceCents, rows: [
           { label: t.dutyRowCustoms, value: base / 100 },
           { label: t.dutyRowDuty, value: duty / 100, muted: !duty },
           { label: t.dutyRowS301, value: section / 100, muted: !section },
@@ -472,17 +472,21 @@ function manualPct(text: string): number | undefined {
 
 // Serialize the same ordered money rows the visitor can inspect.
 function dutyCsv(quotes: readonly Estimate[]): string {
-  const lines = ["supplier,quantity,customs_usd,duty_usd,section301_usd,antidumping_usd,processing_usd,freight_usd,landed_usd,unit_usd"];
+  const lines = ["supplier,quantity,customs_usd,duty_usd,section301_usd,antidumping_usd,processing_usd,freight_usd,landed_usd,unit_usd,insurance_usd"];
   if (!quotes.length || quotes.length > 2) throw Error("Missing comparison");
   for (const [i, q] of quotes.entries()) {
     const cents = q.rows.map(row => Math.round(row.value * 100));
     const units = q.units;
+    // cents[5] is the merged freight+insurance row; split insurance back out for the CSV.
+    const insuranceCents = q.insuranceCents;
+    if (!Number.isSafeInteger(insuranceCents) || insuranceCents < 0 || insuranceCents > cents[5]) throw Error("Invalid insurance cents");
+    const freightCents = cents[5] - insuranceCents;
     if (cents.length !== 7 || !cents.every(x => Number.isSafeInteger(x) && x >= 0) ||
         !Number.isSafeInteger(units) || units <= 0 ||
         cents.slice(0,-1).reduce((a,b)=>a+b,0) !== cents[6] ||
         Math.round(q.landedTotal * 100) !== cents[6] ||
         Math.round(q.perUnit * 100) !== Math.round(cents[6] / units)) throw Error("Inconsistent estimate");
-    lines.push([i ? "B" : "A", units, ...q.rows.map(row => row.value.toFixed(2)), q.perUnit.toFixed(2)].join(","));
+    lines.push([i ? "B" : "A", units, ...q.rows.slice(0, 5).map(row => row.value.toFixed(2)), (freightCents / 100).toFixed(2), (cents[6] / 100).toFixed(2), q.perUnit.toFixed(2), (insuranceCents / 100).toFixed(2)].join(","));
   }
   return lines.join("\r\n") + "\r\n";
 }
