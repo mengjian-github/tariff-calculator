@@ -71,15 +71,15 @@
       "items": [
         {
           "title": "General (MFN) rate",
-          "body": "The default rate on the line, applying to goods from countries entitled to normal trade relations treatment. This is the rate the calculator reads from the snapshot unless you override it under More options."
+          "body": "The default rate, for goods from countries with normal trade relations treatment — the one the calculator reads from the snapshot."
         },
         {
           "title": "Special rates",
-          "body": "Reduced or free rates under preference programs, claimed at entry with proof of origin. The calculator lists the special rates the snapshot records on the line; whether your shipment qualifies for one is an eligibility call the estimate leaves to you."
+          "body": "Reduced or free rates under preference programs, claimed at entry with proof of origin. The calculator lists them; eligibility is yours to confirm."
         },
         {
           "title": "Column 2 rate",
-          "body": "The rate that applies to countries without normal trade relations treatment. It is high and rarely relevant, but it is part of the printed line, so the estimate keeps it visible rather than hiding it."
+          "body": "For countries without normal trade relations treatment. High and rarely relevant, but the estimate keeps it visible rather than hiding it."
         }
       ]
     },

@@ -71,13 +71,9 @@ function TierCard({ tier, t }: { tier: Tier; t: UiStrings }) {
       </p>
       <p className="tier-then">{tier.struck ? tier.then : null}</p>
       <p className="tier-billed">{tier.billed}</p>
-      <ul className="tier-points">
-        <li>
-          {tier.product.startsWith("business")
-            ? "500 saved calculations · 200 CSV exports /mo · 50 rows per batch"
-            : "100 saved calculations · 50 CSV exports /mo · 10 rows per batch"}
-        </li>
-      </ul>
+      {/* The per-tier quotas (saved calculations, CSV exports, rows per
+          batch) are stated once, in the "Plan limits" comparison table on
+          this page — not repeated on every card. */}
     </article>
   );
 }

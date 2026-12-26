@@ -31,6 +31,14 @@ body {
   background: var(--ground);
 }
 
+/* ---------- type system: rhythm and line breaks ---------- */
+/* Body text breathes: one line height for prose, set here once. Headings
+   and leads break between phrases, prose lines end evenly, and the hero
+   lead gets a measure that fits its words. */
+h1, h2, h3, h4 { line-height: 1.15; text-wrap: balance; }
+p, li { line-height: 1.6; text-wrap: pretty; }
+.page-legal-head { max-inline-size: 880px; }
+
 a { color: var(--brand); }
 a:hover {
   color: var(--brand-deep);

@@ -76,7 +76,7 @@
       "items": [
         {
           "title": "Why the duty stack is two rows, not one",
-          "body": "The calculator renders the MFN rate line and the additional measure as separate rows on the same customs value, so the stacking stays visible and each row keeps its own source link. Together they price $1,387.50 of duty on the $18,500 shipment."
+          "body": "The calculator renders the MFN rate line and the additional measure as separate rows on the same customs value, so the stacking stays visible and each row keeps its own source link; the table above prices the combined duty."
         },
         {
           "title": "The fee minimum and maximum, substituted",
@@ -91,11 +91,11 @@
       "items": [
         {
           "title": "The entry date",
-          "body": "Rate layers take and lose effect on dates, and the date decides which snapshot the rows are read from. If example two were entered on a date before the measure's effective date, the duty rows would reload without the additional layer: the total would fall by $1,387.50 to $1,747.21, and the per-unit cost to $29.12. The estimate always names the entry date it priced."
+          "body": "Rate layers take and lose effect on dates, and the date decides which snapshot the rows are read from. If example two were entered on a date before the measure's effective date, the duty rows would reload without the additional layer: the total would fall to $1,747.21, and the per-unit cost to $29.12. The estimate always names the entry date it priced."
         },
         {
           "title": "The quantity",
-          "body": "Quantity alone does not change the shipment total — duty, fees, freight and insurance price the shipment, not the unit count. The same $3,134.71 spread over 120 units instead of 60 gives $26.12 per unit. When a larger quantity also means a larger shipment value, every ad valorem charge grows with it, and the per-unit picture then depends on the rate line, not the unit count."
+          "body": "Quantity alone does not change the shipment total — duty, fees, freight and insurance price the shipment, not the unit count. Duty, fees, freight and insurance price the shipment, not the unit count: the same 60-unit shipment spread over 120 units halves the per-unit cost to $26.12. When a larger quantity also means a larger shipment value, every ad valorem charge grows with it, and the per-unit picture then depends on the rate line, not the unit count."
         },
         {
           "title": "Which figure to quote",
@@ -132,7 +132,7 @@
         },
         {
           "title": "Can I rerun the examples and get the same numbers?",
-          "body": "Yes. Every input is stated above, the rates come from the published snapshot for the stated entry date, and the rounding is applied per row before the total is summed — so re-entering the same fields in the [calculator](/) reproduces the same totals to the cent."
+          "body": "Yes. Every input is stated above and the rates come from the published snapshot for the stated entry date, so re-entering the same fields in the [calculator](/) reproduces the same totals to the cent."
         }
       ]
     }
