@@ -58,6 +58,11 @@ SHIPSITE_PROJECT_ID = "prj_4bc39ed9-3a9"
 NEXT_PUBLIC_SITE_URL = "https://prj-4bc39ed9-3a9-tariff-calculat.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 PAYMENT_PROVIDER = "stripe"
+PRO_PRICE_ID = "price_1UqLSfGILeKe9UoaQm9ZzhUP"
+PRO_YEARLY_PRICE_ID = "price_1UqLSgGILeKe9Uoa6X8OVcX0"
+BUSINESS_PRICE_ID = "price_1UqLSfGILeKe9UoaiOL29xGt"
+BUSINESS_YEARLY_PRICE_ID = "price_1UqLShGILeKe9Uoa5GXD2rPd"
+PAYMENT_INTRO_PROMO_CODE = "TARIFFINTRO3"
 
 [env.production]
 name = "tariff-calculator-net"
@@ -80,6 +85,11 @@ SHIPSITE_PROJECT_ID = "prj_4bc39ed9-3a9"
 NEXT_PUBLIC_SITE_URL = "https://tariff-calculator.net"
 SHIPSITE_ENVIRONMENT = "production"
 PAYMENT_PROVIDER = "stripe"
+PRO_PRICE_ID = "price_1UqurQGILeKe9UoaSjgO3N3h"
+PRO_YEARLY_PRICE_ID = "price_1UqurRGILeKe9UoaojW93FPs"
+BUSINESS_PRICE_ID = "price_1UqurSGILeKe9UoaADf3H3rv"
+BUSINESS_YEARLY_PRICE_ID = "price_1UqurTGILeKe9UoaShu8D46F"
+PAYMENT_INTRO_PROMO_CODE = "TARIFFINTRO3"
 
 [[env.production.d1_databases]]
 binding = "DB"

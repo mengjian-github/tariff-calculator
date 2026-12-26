@@ -71,17 +71,22 @@ export function projectIdOf(env) {
 }
 
 export function paymentModeOf(env) {
-  const key = String(env?.PAYMENT_SECRET_KEY ?? env?.STRIPE_SECRET_KEY ?? "");
+  // The Worker picks its key by the environment it runs in: the preview
+  // charges with the sandbox key, production with the live key — never by
+  // which key it happens to find.
+  const key = String(
+    env?.SHIPSITE_ENVIRONMENT === "preview" ? env?.PAYMENT_TEST_SECRET_KEY ?? "" : env?.PAYMENT_SECRET_KEY ?? "",
+  );
   if (!key) return "setup";
   return key.startsWith("sk_live_") || key.startsWith("rk_live_") ? "live" : "test";
 }
 
 // An event that carries an explicit live flag must agree with the key the
 // site charges with; an event without one takes the mode from the key.
-function eventIsLive(event) {
+function eventIsLive(event, env) {
   if (event?.livemode === true) return true;
   if (event?.livemode === false) return false;
-  return paymentModeOf(process.env ?? {}) === "live";
+  return paymentModeOf(env) === "live";
 }
 
 function json(statusCode, body) {
@@ -124,7 +129,7 @@ async function locateOrder(event, env) {
   const meta = { ...(data.metadata ?? {}), ...(data.session_metadata ?? {}) };
   const orderId = meta.shipsite_order_id ?? data.client_reference_id ?? data.reference_event_id ?? null;
   if (!orderId) return { reject: "order_id_missing" };
-  const row = await env.DB.prepare("SELECT id, tier, limits, created_at FROM orders WHERE id = ?")
+  const row = await env.DB.prepare("SELECT id, tier, limits, created_at, email, refunded_at FROM orders WHERE id = ?")
     .bind(orderId)
     .first();
   if (!row) return { reject: "order_not_found" };
@@ -148,9 +153,21 @@ async function verifyEvent(event, env) {
   const project = meta.shipsite_project_id ?? data.metadata?.project ?? null;
   if (project !== projectIdOf(env)) return { reject: "project_mismatch" };
 
+  // A refund or cancellation event often carries no customer email; the
+  // saved order's own email identifies the buyer there. A partial refund
+  // amount is not an approved plan price, and nothing is granted on these
+  // kinds, so the amount check applies to payment and renewal events only.
+  const kindEarly = kindOf(event);
   const purchaser =
-    data.customer_details?.email ?? data.customer_email ?? data.customer ?? data.payer_email ?? null;
-  if (!purchaser) return { reject: "purchaser_missing" };
+    data.customer_details?.email ??
+    data.customer_email ??
+    data.customer ??
+    data.payer_email ??
+    order.email ??
+    null;
+  if (!purchaser && kindEarly !== "refund" && kindEarly !== "cancellation") {
+    return { reject: "purchaser_missing" };
+  }
 
   const planId = meta.plan ?? meta.shipsite_tier_id ?? order.tier ?? null;
   const plan = PLAN_CATALOG[planId];
@@ -161,7 +178,10 @@ async function verifyEvent(event, env) {
 
   const amount = data.amount_total ?? data.amount ?? data.amount_paid ?? null;
   const expected = approvedAmounts(planId);
-  if (amount != null && !expected.includes(Number(amount))) return { reject: "amount_mismatch" };
+  const amountChecked = kindEarly !== "refund" && kindEarly !== "cancellation";
+  if (amountChecked && amount != null && !expected.includes(Number(amount))) {
+    return { reject: "amount_mismatch" };
+  }
 
   return { order, plan, purchaser, planId };
 }
@@ -180,15 +200,29 @@ export async function payFulfillment(event, env, opts = {}) {
   const dedup = eventIdFor(provider, mode, order.id, kind);
   const refundId = data.refund_id ?? data.id ?? null;
 
-  // Grant (or revoke) exactly once per (provider, mode, order, kind).
+  // Revoke exactly once per (provider, mode, order, kind). A refund clears
+  // refunded_at so planForEmail stops counting the order as paid; a
+  // cancellation keeps access until the end of the paid period (the FAQ's
+  // promise), so it is recorded without revoking the tier.
   if (kind === "refund" || kind === "cancellation") {
+    if (kind === "refund") {
+      const applied = await env.DB.prepare(
+        "UPDATE orders SET refunded_at = COALESCE(refunded_at, ?) WHERE id = ? AND refunded_at IS NULL"
+      )
+        .bind(Date.now(), order.id)
+        .run();
+      if (applied?.meta?.changes > 0) {
+        return { status: 200, reason: "refund_recorded", order: order.id, refund: refundId };
+      }
+      return { status: 200, reason: "duplicate", order: order.id };
+    }
     const applied = await env.DB.prepare(
-      "UPDATE orders SET stripe_event_id = COALESCE(stripe_event_id, ?) WHERE id = ? AND stripe_event_id IS NULL"
+      "UPDATE orders SET cancelled_at = COALESCE(cancelled_at, ?) WHERE id = ? AND cancelled_at IS NULL"
     )
-      .bind(dedup, order.id)
+      .bind(Date.now(), order.id)
       .run();
     if (applied?.meta?.changes > 0) {
-      return { status: 200, reason: `${kind}_recorded`, order: order.id, refund: refundId };
+      return { status: 200, reason: "cancellation_recorded", order: order.id };
     }
     return { status: 200, reason: "duplicate", order: order.id };
   }

@@ -9,11 +9,11 @@
     {
       "id": "plans",
       "title": "Choose a plan",
-      "body": "Every paid plan adds saved calculations, CSV exports and batch estimates on top of the free tool. Plans are not open for purchase yet — nothing on this page can be ordered today, and no charge will be made. The prices and terms below take effect once plans open for purchase, and the total is shown before any payment.",
+      "body": "Every paid plan adds saved calculations, CSV exports and batch estimates on top of the free tool. Prices and terms are shown here, the total is shown before any payment, and a plan can be bought from its button on this page.",
       "items": [
         {
           "title": "Pro",
-          "body": "For importers who quote a handful of shipments at a time. **$14.50 /mo** ~~$29~~ for the first 3 months, then $29/mo — the terms that apply once plans open for purchase, billed monthly with cancellation any time from then."
+          "body": "For importers who quote a handful of shipments at a time. **$14.50 /mo** ~~$29~~ for the first 3 months, then $29/mo — billed monthly with cancellation any time from then."
         },
         {
           "title": "Pro yearly",
@@ -21,7 +21,7 @@
         },
         {
           "title": "Business",
-          "body": "For brokers and larger catalogs that run bigger batches. **$69 /mo** — the terms that apply once plans open for purchase, billed monthly with cancellation any time from then."
+          "body": "For brokers and larger catalogs that run bigger batches. **$69 /mo** — billed monthly with cancellation any time from then."
         },
         {
           "title": "Business yearly",
@@ -95,7 +95,7 @@
     {
       "id": "trust",
       "title": "Trust",
-      "body": "When plans open for purchase, payments will be processed by Stripe. The site takes no payment today."
+      "body": "Payments are processed by Stripe. The full price and any discount are shown before the payment step, and nothing is charged until you confirm."
     }
   ],
   "faq": [
@@ -105,19 +105,19 @@
     },
     {
       "question": "How does the first-3-months price work?",
-      "answer": "Once plans open for purchase, the introductory price applies to the first three billing cycles of a monthly Pro subscription — $14.50 /mo for those first 3 months. After the third cycle the subscription renews at the regular monthly price of $29 /mo. No code is needed; the full price and any discount are shown before the payment step, so nothing is charged before you see the total."
+      "answer": "The introductory price applies to the first three billing cycles of a monthly Pro subscription — $14.50 /mo for those first 3 months. After the third cycle the subscription renews at the regular monthly price of $29 /mo. No code is needed; the full price and any discount are shown before the payment step, so nothing is charged before you see the total."
     },
     {
       "question": "Can I switch between monthly and yearly billing?",
-      "answer": "Yes — once plans open for purchase, monthly and yearly billing can be switched any time from your account. The switch takes effect at your next renewal and the new billing period is charged at the price shown for it on this page at that time. Upgrading between Pro and Business works the same way. Until plans open, nothing can be bought or switched, and no charge can be made."
+      "answer": "Yes — monthly and yearly billing can be switched any time from your account. The switch takes effect at your next renewal and the new billing period is charged at the price shown for it on this page at that time. Upgrading between Pro and Business works the same way."
     },
     {
       "question": "What happens when I cancel?",
-      "answer": "Once plans open for purchase, you cancel from your account at any time. You keep full access until the end of the period you have already paid for, and nothing is charged after that. Today nothing can be bought or cancelled, because no charge can be made."
+      "answer": "You cancel from your account at any time. You keep full access until the end of the period you have already paid for, and nothing is charged after that."
     },
     {
       "question": "When is a charge refunded?",
-      "answer": "These terms apply to payments made after plans open for purchase — the site charges nothing today, so there is no charge to refund right now. Once plans are open, if a charge was made in error, or a plan does not work as this page describes it, write to us through the [contact page](/contact/) within 14 days of the charge. Refunds go back to the original payment method, as the [refund and cancellation policy](/refund/) details."
+      "answer": "If a charge was made in error, or a plan does not work as this page describes it, write to us through the [contact page](/contact/) within 14 days of the charge. Refunds go back to the original payment method, as the [refund and cancellation policy](/refund/) details."
     }
   ],
   "schema": {

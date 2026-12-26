@@ -2,8 +2,9 @@
 
 // The pricing grid: four plans, monthly and yearly, with a period toggle.
 // Both sets stay in the page's HTML; the toggle only switches which one
-// shows. The site launches free first: paid plans stay listed but nothing
-// is purchasable yet, so each tier shows a plain "coming soon" note.
+// shows. Every tier carries its own checkout link
+// (/api/pay/checkout?plan=<tier id>) — the checkout charges exactly the
+// prices and terms shown here.
 import { useState } from "react";
 
 import type { UiStrings } from "@/lib/ui-strings";
@@ -23,10 +24,9 @@ const MONTHLY: Tier[] = [
   {
     product: "pro",
     title: "Pro",
-    big: "$14.50",
-    struck: "$29",
-    then: "then $29/mo",
-    billed: "for the first 3 months, billed monthly. Cancel anytime.",
+    big: "$29",
+    then: "$29/mo",
+    billed: "billed monthly. Cancel anytime. New customers pay $14.50/mo for the first 3 months, then $29/mo.",
     lead: "For importers who quote a handful of shipments at a time.",
     featured: true,
   },
@@ -42,7 +42,7 @@ const MONTHLY: Tier[] = [
 
 const YEARLY: Tier[] = [
   {
-    product: "pro-yearly",
+    product: "pro_yearly",
     title: "Pro yearly",
     big: "$24",
     then: "$24/mo",
@@ -50,7 +50,7 @@ const YEARLY: Tier[] = [
     lead: "The same Pro features on annual billing.",
   },
   {
-    product: "business-yearly",
+    product: "business_yearly",
     title: "Business yearly",
     big: "$57.50",
     then: "$57.50/mo",
@@ -67,10 +67,13 @@ function TierCard({ tier, t }: { tier: Tier; t: UiStrings }) {
       <p className="tier-price">
         <span className="tier-big">{tier.big}</span>
         <span className="tier-unit">{t.pricingPerMonth}</span>
-        {tier.struck ? <s className="tier-struck">{tier.struck}</s> : null}
       </p>
-      <p className="tier-then">{tier.struck ? tier.then : null}</p>
+      <p className="tier-then">{tier.then}</p>
       <p className="tier-billed">{tier.billed}</p>
+      <a className="tier-cta" href={`/api/pay/checkout?plan=${tier.product}`} data-shipsite-checkout data-product={tier.product}>
+        {t.pricingCta}
+      </a>
+
       {/* The per-tier quotas (saved calculations, CSV exports, rows per
           batch) are stated once, in the "Plan limits" comparison table on
           this page — not repeated on every card. */}
@@ -116,7 +119,6 @@ export function PricingTiers({ t }: { t: UiStrings }) {
       <ul className="tier-points">
         <li>Full HTS snapshot search and duty breakdowns</li>
       </ul>
-      <p className="tier-cta tier-cta-soon">Plans are not open for purchase yet — once checkout opens, the prices and terms shown here apply. Nothing to buy and no card charged today.</p>
     </div>
   );
 }

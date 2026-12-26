@@ -61,6 +61,7 @@ const primary = {
   pricingStartMonthly: "Start",
   pricingChooseYearly: "Choose",
   pricingPeriodLabel: "Billing period",
+  pricingCta: "Get started",
   pricingMonthly: "Monthly",
   pricingYearly: "Yearly",
   // --- the duty calculator (HomePage) ---

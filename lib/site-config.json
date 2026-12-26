@@ -1296,9 +1296,9 @@
       "dataset-query"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1730,13 +1730,6 @@
   "footerNote": "Estimates are informational and are not legal or customs advice. Rates come from versioned snapshots of the official USITC Harmonized Tariff Schedule; confirm duty with US Customs and Border Protection before entry. Tariff Calculator is independent of the USITC and CBP.",
   "contactEmail": "hello@tariff-calculator.net",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-0WYS21GYCD",
     "clarity": "zwjkkf3zxg",

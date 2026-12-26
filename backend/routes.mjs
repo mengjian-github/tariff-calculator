@@ -105,7 +105,10 @@ async function currentSession(request, env) {
 
 async function planForEmail(env, email) {
   if (!email || !env.DB) return "free";
-  const { results } = await env.DB.prepare("SELECT tier FROM orders WHERE id = ? LIMIT 1")
+  const { results } = await env.DB
+    .prepare(
+      "SELECT tier FROM orders WHERE email = ? AND tier != 'free' AND refunded_at IS NULL ORDER BY created_at DESC LIMIT 1"
+    )
     .bind(email)
     .all()
     .catch(() => ({ results: [] }));
@@ -164,20 +167,25 @@ async function payCheckout(request, env, url) {
   // the event to this site's own saved checkout.
   const orderKey = crypto.randomUUID();
   const projectId = projectIdOf(env);
+  // The price id is fixed per environment in wrangler.toml, so production
+  // always charges the live price for the tier and the preview the test one.
+  const priceId = env[`${plan.toUpperCase()}_PRICE_ID`];
+  if (!priceId) return json({ error: "missing_price" }, 500);
+  // The approved intro offer (Pro first 3 months at half price) rides as a
+  // first-time promotion code on the monthly Pro checkout only.
+  const introPromo = plan === "pro" && price.billing_mode === "subscription" ? env.PAYMENT_INTRO_PROMO_CODE : null;
   const body = new URLSearchParams({
     mode: price.billing_mode,
     "line_items[0][quantity]": "1",
-    "line_items[0][price_data][currency]": "usd",
-    "line_items[0][price_data][unit_amount]": String(price.amount),
-    ...(price.billing_mode === "subscription"
-      ? { "line_items[0][price_data][recurring][interval]": price.interval }
-      : {}),
-    "line_items[0][price_data][product_data][name]": `Tariff Calculator ${plan.replace("_", " ")}`,
+    "line_items[0][price]": priceId,
     "client_reference_id": session.email,
     "metadata[plan]": plan,
     "metadata[shipsite_project_id]": projectId,
     "metadata[shipsite_order_id]": orderKey,
     "metadata[shipsite_tier_id]": price.tier,
+    ...(introPromo
+      ? { "discounts[0][promotion_code]": introPromo }
+      : {}),
     // The same tags ride on the subscription / payment intent so fulfillment
     // can match a webhook event even if the session's own metadata is not
     // expanded (the pricing contract's requirement for subscription mode).
@@ -204,6 +212,19 @@ async function payCheckout(request, env, url) {
   });
   if (!response.ok) return json({ error: "checkout_failed" }, 502);
   const created = await response.json();
+  // The opaque order is persisted before the redirect: tier, buyer, provider
+  // session and the approved amount, so the webhook/return can match this
+  // exact checkout and reject conflicting ones.
+  if (env.DB) {
+    await env.DB.prepare(
+      "INSERT INTO orders (id, tier, limits, created_at, email, plan, provider_session, amount, currency) " +
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) " +
+        "ON CONFLICT(id) DO UPDATE SET provider_session = excluded.provider_session, email = excluded.email"
+    )
+      .bind(orderKey, price.tier, JSON.stringify(TIERS[price.tier] ?? TIERS.free), Date.now(), session.email, plan, created.id, price.amount, "usd")
+      .run()
+      .catch(() => {});
+  }
   const headers = new Headers({ "Cache-Control": "no-store" });
   setCookie(headers, BUYER_COOKIE, created.id, 86400 * 7);
   return json({ url: created.url }, 200, headers);
@@ -252,7 +273,11 @@ async function verifyStripeSignature(request, rawBody, secret) {
 
 async function payWebhook(request, env) {
   const rawBody = await request.text();
-  const signed = await verifyStripeSignature(request, rawBody, env.PAYMENT_WEBHOOK_SECRET);
+  // The signing secret follows the environment: the preview verifies sandbox
+  // events with its test secret, production the live one.
+  const webhookSecret =
+    env.SHIPSITE_ENVIRONMENT === "preview" ? env.PAYMENT_TEST_WEBHOOK_SECRET : env.PAYMENT_WEBHOOK_SECRET;
+  const signed = await verifyStripeSignature(request, rawBody, webhookSecret);
   if (!signed) return json({ error: "invalid_signature" }, 400);
   let event;
   try {
@@ -271,7 +296,10 @@ async function payPlan(request, env) {
   let tier = "free";
   const session = await currentSession(request, env);
   if (session?.email && env.DB) {
-    const { results } = await env.DB.prepare("SELECT tier FROM orders WHERE id = ? LIMIT 1")
+    const { results } = await env.DB
+      .prepare(
+        "SELECT tier FROM orders WHERE email = ? AND tier != 'free' AND refunded_at IS NULL ORDER BY created_at DESC LIMIT 1"
+      )
       .bind(session.email)
       .all()
       .catch(() => ({ results: [] }));
@@ -418,7 +446,7 @@ async function payRelay(request, env) {
   return json(out, out.status);
 }
 
-export { payRelay, payStatus, authMe, authLogout };
+export { payRelay, payStatus, authMe, authLogout, payCheckout };
 
 // ---------- measurement ----------
 
