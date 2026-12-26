@@ -162,6 +162,10 @@ code, kbd, samp, .tt {
   }
 }
 /* ---------- the search tool's table (HTS lookup) ---------- */
+/* Content tables keep readable column headers on narrow screens: a header
+   never wraps below two words per line, and the .ss-scroll box scrolls the
+   overflow instead of crushing a column to one word per line. */
+.ss-scroll > table th { min-inline-size: 8.5rem; }
 .hts-table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .hts-table caption { text-align: left; font-size: 14px; color: var(--ink-muted); padding-bottom: 8px; }
 .hts-table th, .hts-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }

@@ -32,7 +32,7 @@
     {
       "id": "sample",
       "title": "See what a paid workflow looks like",
-      "body": "The numbers below are a sample example, computed from the versioned HTS snapshot the site ships (observed 2026-12-21) — not a customer's data. The saved calculation and the batch CSV show exactly what a plan adds on top of the free estimate.",
+      "body": "The numbers below are a sample example, computed from the versioned HTS snapshot the site ships (observed 2026-12-21) — not a customer's data.",
       "table": {
         "caption": "Sample saved calculation — the free tool's example inputs, as a saved result",
         "columns": ["Input", "Value", "Result", "Value"],
@@ -105,7 +105,7 @@
     },
     {
       "question": "How does the first-3-months price work?",
-      "answer": "Once plans open for purchase, the introductory price applies to the first three billing cycles of a monthly Pro subscription — $14.50 /mo for those first 3 months. After the third cycle the subscription renews at the regular monthly price of $29 /mo. No code is needed; the full price and any discount are shown before the payment step, so nothing is charged before you see the total. Plans are not open for purchase today, so no order can be placed and no charge will be made."
+      "answer": "Once plans open for purchase, the introductory price applies to the first three billing cycles of a monthly Pro subscription — $14.50 /mo for those first 3 months. After the third cycle the subscription renews at the regular monthly price of $29 /mo. No code is needed; the full price and any discount are shown before the payment step, so nothing is charged before you see the total."
     },
     {
       "question": "Can I switch between monthly and yearly billing?",
