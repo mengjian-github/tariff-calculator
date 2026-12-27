@@ -28,8 +28,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           <DutyTool t={t} />
         </HeroTool>
 
-        {tool ? (
-          <Section id={tool.id} title={tool.title} lead={tool.body} className="ss-section-band">
+        {tool?.items?.length ? (
+          <Section id="tool-features" title={tool.title} lead={tool.body} className="ss-section-band">
             {tool.items?.length ? (
               <ul className="point-list">
                 {tool.items.map((item, index) => (

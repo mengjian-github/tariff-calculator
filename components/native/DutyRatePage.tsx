@@ -26,7 +26,11 @@ export default function DutyRatePage({ content, config }: NativeRouteProps) {
           <DutyTool t={t} />
         </HeroTool>
 
-        <ContentSections sections={content.sections as PageContent["sections"]} />
+        <ContentSections
+          sections={(content.sections as PageContent["sections"]).map((section) =>
+            section.id === "tool" ? { ...section, id: "tool-explained" } : section,
+          )}
+        />
 
         {content.faq?.length ? (
           <section className="ss-section" id="faq">

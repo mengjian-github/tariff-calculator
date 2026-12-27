@@ -36,7 +36,9 @@ export default function LandedCostPage({ content, config }: NativeRouteProps) {
           <DutyTool t={t} language={config.language} />
         </HeroTool>
 
-        {(content.sections as NonNullable<PageContent["sections"]>).map((section) => (
+        {(content.sections as NonNullable<PageContent["sections"]>)
+          .map((section) => (section.id === "tool" ? { ...section, id: "tool-explained" } : section))
+          .map((section) => (
           <section key={section.id} className="ss-section" id={section.id}>
             <h2>{section.title}</h2>
             {section.body ? <p>{prose(section.body)}</p> : null}
