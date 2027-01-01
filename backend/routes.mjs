@@ -105,11 +105,24 @@ async function currentSession(request, env) {
 
 async function planForEmail(env, email) {
   if (!email || !env.DB) return "free";
-  const { results } = await env.DB.prepare("SELECT tier FROM orders WHERE id = ? LIMIT 1")
+  // A paid order bound to this buyer's email. paid_at is set by the signed
+  // receipt and cleared on refund or cancellation, so unpaid and refunded
+  // orders never grant a plan.
+  const { results } = await env.DB.prepare(
+    "SELECT tier FROM orders WHERE email = ? AND paid_at IS NOT NULL ORDER BY paid_at DESC LIMIT 1"
+  )
     .bind(email)
     .all()
     .catch(() => ({ results: [] }));
-  const tier = results?.[0]?.tier;
+  let tier = results?.[0]?.tier;
+  if (!TIERS[tier]) {
+    // Legacy rows keyed by the buyer's email stay valid.
+    const legacy = await env.DB.prepare("SELECT tier FROM orders WHERE id = ? LIMIT 1")
+      .bind(email)
+      .all()
+      .catch(() => ({ results: [] }));
+    tier = legacy?.results?.[0]?.tier;
+  }
   return TIERS[tier] ? tier : "free";
 }
 
@@ -164,6 +177,25 @@ async function payCheckout(request, env, url) {
   // the event to this site's own saved checkout.
   const orderKey = crypto.randomUUID();
   const projectId = projectIdOf(env);
+  // Save the pending order before redirecting to the provider, bound to the
+  // signed-in buyer and this checkout's opaque order id. The webhook receipt
+  // only fulfills an order that already exists here.
+  const d = await db(env);
+  await d
+    .prepare(
+      "INSERT INTO orders (id, tier, limits, created_at, email, plan, amount, currency) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+    )
+    .bind(
+      orderKey,
+      price.tier,
+      JSON.stringify(TIERS[price.tier]),
+      Date.now(),
+      session.email,
+      plan,
+      price.amount,
+      "usd"
+    )
+    .run();
   const body = new URLSearchParams({
     mode: price.billing_mode,
     "line_items[0][quantity]": "1",
@@ -173,8 +205,9 @@ async function payCheckout(request, env, url) {
       ? { "line_items[0][price_data][recurring][interval]": price.interval }
       : {}),
     "line_items[0][price_data][product_data][name]": `Tariff Calculator ${plan.replace("_", " ")}`,
-    "client_reference_id": session.email,
+    "client_reference_id": orderKey,
     "metadata[plan]": plan,
+    "metadata[buyer_email]": session.email,
     "metadata[shipsite_project_id]": projectId,
     "metadata[shipsite_order_id]": orderKey,
     "metadata[shipsite_tier_id]": price.tier,
@@ -204,6 +237,21 @@ async function payCheckout(request, env, url) {
   });
   if (!response.ok) return json({ error: "checkout_failed" }, 502);
   const created = await response.json();
+  const key = paymentKeyFor(env);
+  const expectedMode = key.startsWith("sk_live_") || key.startsWith("rk_live_") ? "live" : "test";
+  // A hosted checkout session must come back with a session id, the mode the
+  // key bills in, and a trusted HTTPS Stripe checkout URL. Anything else is a
+  // mismatch, never a redirect target.
+  if (
+    typeof created?.id !== "string" || !created.id ||
+    created.mode !== expectedMode ||
+    typeof created.url !== "string" ||
+    !/^https:\/\/checkout\.stripe\.com\//.test(created.url)
+  ) {
+    return json({ error: "checkout_mismatch" }, 502);
+  }
+  // Bind the created provider session to the pending order.
+  await d.prepare("UPDATE orders SET provider_session = ? WHERE id = ?").bind(created.id, orderKey).run();
   const headers = new Headers({ "Cache-Control": "no-store" });
   setCookie(headers, BUYER_COOKIE, created.id, 86400 * 7);
   return json({ url: created.url }, 200, headers);
@@ -268,15 +316,8 @@ async function payWebhook(request, env) {
 }
 
 async function payPlan(request, env) {
-  let tier = "free";
   const session = await currentSession(request, env);
-  if (session?.email && env.DB) {
-    const { results } = await env.DB.prepare("SELECT tier FROM orders WHERE id = ? LIMIT 1")
-      .bind(session.email)
-      .all()
-      .catch(() => ({ results: [] }));
-    if (results?.[0]?.tier) tier = results[0].tier;
-  }
+  const tier = session?.email ? await planForEmail(env, session.email) : "free";
   return json({ tier, limits: TIERS[tier] });
 }
 

@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Calculate duty and landed cost",
-      "body": "Give the entry date, the 10-digit HTS code, the customs value, the freight and insurance you paid, and the quantity you are buying. The estimate arrives as one line per rate, so the duty layer, the merchandise processing fee and the harbor maintenance fee stay separate from each other. Use is free with no account; [the plans](/pricing/) for saved work, CSV exports and batches are listed on the pricing page, and the [HTS lookup](/hts/) finds a code when you do not have one.",
+      "body": "Give the entry date, the 10-digit HTS code, the customs value, the freight and insurance you paid, and the quantity you are buying. The estimate arrives as one line per rate, so the duty layer, the merchandise processing fee and the harbor maintenance fee stay separate from each other. Use is free with no account; [the plans](/pricing/) for saved work, CSV exports and batches are listed on the pricing page, and the [HTS lookup](/hts/) finds a code when you do not have one. For the full cost stack on one shipment, the [landed cost calculator](/landed-cost-calculator/) carries customs value, duty, fees, freight and insurance through to a cost per unit.",
       "items": [
         {
           "title": "Per-unit landed cost",

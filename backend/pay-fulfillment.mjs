@@ -124,7 +124,9 @@ async function locateOrder(event, env) {
   const meta = { ...(data.metadata ?? {}), ...(data.session_metadata ?? {}) };
   const orderId = meta.shipsite_order_id ?? data.client_reference_id ?? data.reference_event_id ?? null;
   if (!orderId) return { reject: "order_id_missing" };
-  const row = await env.DB.prepare("SELECT id, tier, limits, created_at FROM orders WHERE id = ?")
+  const row = await env.DB.prepare(
+    "SELECT id, tier, limits, created_at, email, plan, amount, currency FROM orders WHERE id = ?"
+  )
     .bind(orderId)
     .first();
   if (!row) return { reject: "order_not_found" };
@@ -152,9 +154,23 @@ async function verifyEvent(event, env) {
     data.customer_details?.email ?? data.customer_email ?? data.customer ?? data.payer_email ?? null;
   if (!purchaser) return { reject: "purchaser_missing" };
 
+  // Only an actually paid checkout or invoice grants. Delayed payment methods
+  // deliver checkout.session.completed with payment_status "unpaid"; the
+  // invoice.payment_succeeded event that follows is the one that pays.
+  if (event.type === "checkout.session.completed" && data.payment_status !== "paid") {
+    return { reject: "payment_not_paid" };
+  }
+  if (event.type === "invoice.payment_succeeded" && data.status && data.status !== "paid") {
+    return { reject: "payment_not_paid" };
+  }
+  if (event.type === "invoice.paid" && data.status && data.status !== "paid") {
+    return { reject: "payment_not_paid" };
+  }
+
   const planId = meta.plan ?? meta.shipsite_tier_id ?? order.tier ?? null;
   const plan = PLAN_CATALOG[planId];
   if (!plan) return { reject: "unknown_plan" };
+  if (order.tier && order.tier !== plan.id) return { reject: "plan_mismatch" };
 
   const currency = (data.currency ?? data.amount_currency ?? "").toLowerCase();
   if (currency && currency !== "usd") return { reject: "currency_mismatch" };
@@ -182,11 +198,18 @@ export async function payFulfillment(event, env, opts = {}) {
 
   // Grant (or revoke) exactly once per (provider, mode, order, kind).
   if (kind === "refund" || kind === "cancellation") {
-    const applied = await env.DB.prepare(
-      "UPDATE orders SET stripe_event_id = COALESCE(stripe_event_id, ?) WHERE id = ? AND stripe_event_id IS NULL"
-    )
-      .bind(dedup, order.id)
-      .run();
+    const applied =
+      kind === "refund"
+        ? await env.DB.prepare(
+            "UPDATE orders SET stripe_event_id = COALESCE(stripe_event_id, ?), paid_at = NULL, refunded_at = COALESCE(refunded_at, ?) WHERE id = ? AND stripe_event_id IS NULL"
+          )
+            .bind(dedup, Date.now(), order.id)
+            .run()
+        : await env.DB.prepare(
+            "UPDATE orders SET stripe_event_id = COALESCE(stripe_event_id, ?), paid_at = NULL WHERE id = ? AND stripe_event_id IS NULL"
+          )
+            .bind(dedup, order.id)
+            .run();
     if (applied?.meta?.changes > 0) {
       return { status: 200, reason: `${kind}_recorded`, order: order.id, refund: refundId };
     }
@@ -194,9 +217,9 @@ export async function payFulfillment(event, env, opts = {}) {
   }
 
   const granted = await env.DB.prepare(
-    "UPDATE orders SET stripe_event_id = ? WHERE id = ? AND (stripe_event_id IS NULL OR stripe_event_id = ?)"
+    "UPDATE orders SET stripe_event_id = ?, paid_at = COALESCE(paid_at, ?), email = COALESCE(email, ?) WHERE id = ? AND (stripe_event_id IS NULL OR stripe_event_id = ?)"
   )
-    .bind(dedup, order.id, dedup)
+    .bind(dedup, Date.now(), purchaser, order.id, dedup)
     .run();
   if (granted?.meta?.changes > 0) {
     return {
