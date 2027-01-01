@@ -197,18 +197,27 @@ export async function payFulfillment(event, env, opts = {}) {
   const refundId = data.refund_id ?? data.id ?? null;
 
   // Grant (or revoke) exactly once per (provider, mode, order, kind).
+  const current = await env.DB
+    .prepare("SELECT stripe_event_id FROM orders WHERE id = ?")
+    .bind(order.id)
+    .first()
+    .catch(() => null);
+  if (current?.stripe_event_id === dedup) return { status: 200, reason: "duplicate", order: order.id };
+
   if (kind === "refund" || kind === "cancellation") {
+    // A refund or cancellation after a grant applies: the stored id is the
+    // payment's dedup key, so the match is on "not this refund's key".
     const applied =
       kind === "refund"
         ? await env.DB.prepare(
-            "UPDATE orders SET stripe_event_id = COALESCE(stripe_event_id, ?), paid_at = NULL, refunded_at = COALESCE(refunded_at, ?) WHERE id = ? AND stripe_event_id IS NULL"
+            "UPDATE orders SET stripe_event_id = ?, paid_at = NULL, refunded_at = COALESCE(refunded_at, ?) WHERE id = ? AND (stripe_event_id IS NULL OR stripe_event_id != ?)"
           )
-            .bind(dedup, Date.now(), order.id)
+            .bind(dedup, Date.now(), order.id, dedup)
             .run()
         : await env.DB.prepare(
-            "UPDATE orders SET stripe_event_id = COALESCE(stripe_event_id, ?), paid_at = NULL WHERE id = ? AND stripe_event_id IS NULL"
+            "UPDATE orders SET stripe_event_id = ?, paid_at = NULL WHERE id = ? AND (stripe_event_id IS NULL OR stripe_event_id != ?)"
           )
-            .bind(dedup, order.id)
+            .bind(dedup, order.id, dedup)
             .run();
     if (applied?.meta?.changes > 0) {
       return { status: 200, reason: `${kind}_recorded`, order: order.id, refund: refundId };
@@ -230,10 +239,10 @@ export async function payFulfillment(event, env, opts = {}) {
       purchaser,
     };
   }
-  const current = await env.DB.prepare("SELECT stripe_event_id FROM orders WHERE id = ?")
+  const after = await env.DB.prepare("SELECT stripe_event_id FROM orders WHERE id = ?")
     .bind(order.id)
     .first();
-  if (current?.stripe_event_id === dedup) return { status: 200, reason: "duplicate", order: order.id };
+  if (after?.stripe_event_id === dedup) return { status: 200, reason: "duplicate", order: order.id };
   return { status: 200, reason: "already_fulfilled", order: order.id };
 }
 

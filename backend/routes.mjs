@@ -58,7 +58,12 @@ const readCookie = (request, name) => {
 const paymentKeyFor = (env) =>
   env.SHIPSITE_ENVIRONMENT === "preview" ? env.PAYMENT_TEST_SECRET_KEY : env.PAYMENT_SECRET_KEY;
 
-const paymentsReady = (env) => Boolean(paymentKeyFor(env));
+// Selling is open only when the payment key AND a platform price for every
+// catalog tier are bound: checkout charges the platform's price for the tier,
+// never an amount this Worker guesses.
+const TIER_PRICE_VARS = ["PRO", "PRO_YEARLY", "BUSINESS", "BUSINESS_YEARLY"];
+const paymentsReady = (env) =>
+  Boolean(paymentKeyFor(env)) && TIER_PRICE_VARS.every((id) => Boolean(env[`${id}_PRICE_ID`]));
 
 async function db(env) {
   if (!env.DB) throw new Error("db_not_bound");
@@ -164,8 +169,11 @@ async function authLogout(request, env) {
 
 async function payCheckout(request, env, url) {
   if (!paymentsReady(env)) return json({ error: "payments_not_connected" }, 503);
-  const plan = url.searchParams.get("plan");
-  const price = PRICES[plan];
+  // The pages link checkout with the tiers' hyphenated ids (pro-yearly); the
+  // catalog's ids use underscores. Only an id that normalizes onto a catalog
+  // plan is accepted — anything else is rejected, never guessed.
+  const planId = String(url.searchParams.get("plan") ?? "").trim().replace(/-/g, "_");
+  const price = PRICES[planId];
   if (!price) return json({ error: "unknown_plan" }, 400);
   const session = await currentSession(request, env);
   if (!session?.email) {
@@ -191,22 +199,39 @@ async function payCheckout(request, env, url) {
       JSON.stringify(TIERS[price.tier]),
       Date.now(),
       session.email,
-      plan,
+      planId,
       price.amount,
       "usd"
     )
     .run();
+  // The intro offer is the payment platform's own first-period discount: the
+  // catalog's regular price rides on the checkout and a first-time promotion
+  // code (restricted to a customer's first purchase on Stripe) prices the
+  // first cycles at the page's intro amount. A buyer who has already paid
+  // here — or a plan without an intro — checks out at the regular price.
+  const promoCode = price.introCycles ? env[`${planId.toUpperCase()}_INTRO_PROMO_CODE`] ?? null : null;
+  const firstPurchase = promoCode
+    ? ((await d.prepare("SELECT COUNT(*) AS n FROM orders WHERE email = ? AND stripe_event_id IS NOT NULL").bind(session.email).first())?.n ?? 0) === 0
+    : false;
   const body = new URLSearchParams({
     mode: price.billing_mode,
     "line_items[0][quantity]": "1",
-    "line_items[0][price_data][currency]": "usd",
-    "line_items[0][price_data][unit_amount]": String(price.amount),
-    ...(price.billing_mode === "subscription"
-      ? { "line_items[0][price_data][recurring][interval]": price.interval }
-      : {}),
-    "line_items[0][price_data][product_data][name]": `Tariff Calculator ${plan.replace("_", " ")}`,
+    // The approved price id for this tier (made on the payment platform with
+    // this project's tags) charges the checkout; the inline price_data block
+    // is only the fallback while a tier has no platform price yet.
+    ...(env[`${planId.toUpperCase()}_PRICE_ID`]
+      ? { "line_items[0][price]": env[`${planId.toUpperCase()}_PRICE_ID`] }
+      : {
+          "line_items[0][price_data][currency]": "usd",
+          "line_items[0][price_data][unit_amount]": String(price.amount),
+          ...(price.billing_mode === "subscription"
+            ? { "line_items[0][price_data][recurring][interval]": price.interval }
+            : {}),
+          "line_items[0][price_data][product_data][name]": `Tariff Calculator ${planId.replace("_", " ")}`,
+        }),
+    ...(promoCode && firstPurchase ? { "discounts[0][promotion_code]": promoCode } : {}),
     "client_reference_id": orderKey,
-    "metadata[plan]": plan,
+    "metadata[plan]": planId,
     "metadata[buyer_email]": session.email,
     "metadata[shipsite_project_id]": projectId,
     "metadata[shipsite_order_id]": orderKey,
@@ -216,13 +241,13 @@ async function payCheckout(request, env, url) {
     // expanded (the pricing contract's requirement for subscription mode).
     ...(price.billing_mode === "subscription"
       ? {
-          "subscription_data[metadata][plan]": plan,
+          "subscription_data[metadata][plan]": planId,
           "subscription_data[metadata][shipsite_project_id]": projectId,
           "subscription_data[metadata][shipsite_order_id]": orderKey,
           "subscription_data[metadata][shipsite_tier_id]": price.tier,
         }
       : {
-          "payment_intent_data[metadata][plan]": plan,
+          "payment_intent_data[metadata][plan]": planId,
           "payment_intent_data[metadata][shipsite_project_id]": projectId,
           "payment_intent_data[metadata][shipsite_order_id]": orderKey,
           "payment_intent_data[metadata][shipsite_tier_id]": price.tier,
