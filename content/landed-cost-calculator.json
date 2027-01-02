@@ -1,8 +1,8 @@
 {
   "title": "Landed Cost Calculator — Total US Import Cost per Unit",
-  "description": "Landed cost calculator: itemize customs value, duty, MPF and HMF, freight and insurance, get cost per unit and compare two suppliers.",
+  "description": "Estimate landed cost per unit from customs value, duty, processing fees, freight and insurance. Compare supplier quotes and see which fees are excluded.",
   "h1": "Landed Cost Calculator — Total US Import Cost per Unit",
-  "heroText": "Enter the entry date, origin, 10-digit HTS code, customs value, freight, insurance and quantity, and the landed cost calculator itemizes every cost layer to a landed cost per unit — each duty line carrying its snapshot version, effective date and official source link, and anything the snapshot cannot confirm flagged incomplete rather than counted as zero.",
+  "heroText": "Use the landed cost calculator to compare a shipment total with its unit cost. See duty, the estimated processing fee and the combined freight and insurance amount. Harbor maintenance fees are excluded.",
   "ctas": [
     {
       "label": "Run the landed cost calculation",
@@ -18,129 +18,129 @@
     {
       "id": "tool",
       "title": "Landed cost calculator — itemize the full cost stack",
-      "body": "This page's landed cost calculator is preset for one job: turn a shipment into a landed cost per unit. Fill in the entry date, country of origin, 10-digit HTS code, customs value, freight, insurance and quantity, then press **Calculate landed cost**. The result breaks the total into its layers instead of handing you one figure. Duty is computed on the customs value — that is the duty base. The merchandise processing fee and harbor maintenance fee are added as their own lines, and freight and insurance are itemized outside the duty base as well, because they do not enter the customs value of the goods. Advanced items — additional trade-measure layers, special-rate claims, manual rate override — sit collapsed behind **More options** so the first screen stays to the seven fields the job needs. The [main tariff calculator](/) runs the same engine with the standard field set, the [HTS lookup](/hts/) finds the code when you have the product rather than the number, and the [import duty calculation guide](/import-duty-calculation/) spells out each fee layer in full. Fields label their units and the error or hint for a value appears beside the field it concerns, so a missing digit or a non-numeric amount is marked where you fix it instead of at the top of the page. The landed cost calculator runs wholly inside your browser: nothing you type is uploaded, saved or attached to an account, and you can close the tab and reproduce the same result tomorrow from the same inputs. Free use needs no registration — [the plans](/pricing/) add saved comparisons, CSV downloads and batch runs, while this single shipment stays free. [Our privacy note](/privacy/) records what the site stores and what it never sees.",
+      "body": "Start with the purchase value for the whole shipment. Enter the ten-digit code, origin, entry date, freight and quantity. Use More options to enter insurance and check the rates. The landed cost calculator uses the same general rate as the [main tariff calculator](/) when the code and snapshot match. Use the [HTS lookup](/hts/) to check the product wording. The [import duty calculation guide](/import-duty-calculation/) explains the manual worksheet, which can include an extra fee. For account options see [the plans](/pricing/). [Our privacy note](/privacy/) covers data handling.",
       "items": [
         {
           "title": "Entry date",
-          "body": "Prices the result against the snapshot in force on that date, so two results dated differently can be compared honestly."
+          "body": "The date labels the quote. Keep it beside the date of the snapshot so you can distinguish when the order is expected from when the rate was recorded."
         },
         {
           "title": "Country of origin",
-          "body": "Drives which trade-measure layers are looked up. Where the snapshot cannot confirm a layer for this origin and date, the result flags it as incomplete — never as zero."
+          "body": "The country identifies the shipment. Check the additional rates separately. Typing an origin does not determine which extra measures apply."
         },
         {
           "title": "Customs value, freight, insurance, quantity",
-          "body": "Customs value is the duty base. Freight and insurance sit outside it and are itemized as their own cost lines. Quantity divides the shipment total into a per-unit figure."
+          "body": "Enter the goods value once for the entire order. Keep the freight quote and insurance premium in separate input fields. The result combines them. Divide by pieces, cartons or another unit consistently across quotes."
         }
       ]
     },
     {
       "id": "cost-stack",
       "title": "What enters the duty base, and what sits outside it",
-      "body": "The split is the whole point of a landed cost figure. Three of your inputs form the customs value — the number duty is charged on. The rest are costs you still pay, but on different bases. The landed cost calculator shows both groups so you can hand a freight forwarder's quote and a broker's duty figure to the same page and see where they meet.",
+      "body": "Read the landed cost calculator from the value of the goods down to the unit figure. The first amount is already part of the total. A worksheet of extra costs may leave it out. Identify that difference before changing any rate.",
       "items": [
         {
           "title": "Inside the duty base",
-          "body": "Customs value. This is the merchandise value duty is computed from. Every duty layer — the base rate and any additional trade-measure layer the snapshot confirms — is a percentage of it."
+          "body": "Use the value of the goods for the rate multiplication in this estimate. Keep that reference amount visible so you can recover the dollar value of a percentage without including transport."
         },
         {
           "title": "Outside the duty base",
-          "body": "Merchandise processing fee, harbor maintenance fee, freight and insurance. Each is a separate line with its own basis, added after duty rather than folded into it."
+          "body": "The default processing estimate is 0.3464% of the goods value without an upper or lower limit. Freight and insurance share one result line. HMF stays outside the total."
         },
         {
           "title": "The line you actually compare",
-          "body": "Total landed cost per unit: customs value + duty + MPF + HMF + freight + insurance, divided by quantity."
+          "body": "The calculator adds customs value, duty, the processing fee and the combined freight and insurance amount. It divides that sum by quantity to estimate cost per unit. Harbor maintenance fees are excluded. If your own worksheet includes a harbor fee, keep it on a separate line when reconciling the two totals."
         }
       ]
     },
     {
       "id": "rate-provenance",
       "title": "Every duty line shows where its rate came from",
-      "body": "A rate without a date is a rumor. Each duty line in the result carries three things: the rate applied, the version of the official HTS snapshot it was read from, and that snapshot's effective date, plus a link that opens the official source entry so you can read the printed line yourself. If you override a rate under **More options**, the result labels that line as a manual-rate assumption rather than a snapshot figure — the landed cost calculator never presents a number you typed as if the schedule printed it. To find the correct 10-digit code before you commit to a rate, the [HTS code duty rate page](/hts-code-duty-rate/) shows the rate line for a code with the same provenance treatment.",
+      "body": "Compare the displayed snapshot date with your rate source. In the landed cost calculator the general rate can be changed manually. Write down the default before changing it so a colleague can repeat the comparison. The [HTS code duty rate page](/hts-code-duty-rate/) includes an example of turning a percentage into dollars.",
       "items": [
         {
           "title": "Snapshot lines",
-          "body": "Read from the versioned HTS snapshot, each carrying version, effective date and a source link."
+          "body": "Copy the matching code and the general rate together. A different code can change the starting assumption even if the two products have similar names."
         },
         {
           "title": "Manual-rate assumptions",
-          "body": "Any rate you type yourself is labelled as such in the output, so the estimate stays honest about what it knows and what you asserted."
+          "body": "Record the replacement rate and the reason you chose it. Compare the resulting duty with the value multiplied by the replacement percentage."
         },
         {
           "title": "Unconfirmed layers",
-          "body": "Trade-measure layers the snapshot cannot confirm for your origin and entry date are flagged incomplete, never filled with zero."
+          "body": "Section 301 and antidumping start at zero. List any rate that still needs checking beside the estimate. The starting values alone do not establish the charges on an order."
         }
       ]
     },
     {
       "id": "worked-example",
       "title": "A worked example you can follow line by line",
-      "body": "Below the landed cost calculator, the editable worked example ships with one set of assumptions loaded, and every figure in it is arithmetic you can redo by hand. Read the example top to bottom: each line shows the input it came from, the operation applied, and the result, so a discrepancy with your own spreadsheet points at a specific line rather than at a total. Change any input in the example and the line-by-line arithmetic updates with it — the point is that the example is the tool's output under named assumptions, not a number printed in prose. Money is shown in U.S. dollars and each duty or fee line is rounded to cents before the shipment total is summed and before the per-unit figure is derived, so dividing the total by quantity reconciles with the unit line you see. Quantity is a whole count of units: if a carton mixes two codes or two origins, price each group on its own and add the results, because a single blended average hides which layer caused the gap. To check a figure away from this page, read the printed rate on the official USITC Harmonized Tariff Schedule, confirm current fee caps on U.S. Customs and Border Protection pages, then compare the entry date — the landed cost calculator names the snapshot revision it used so that comparison takes one lookup.",
+      "body": "Choose **Try a sample**, open **More options**, enter $50 for insurance and set quantity to 10. Select **Estimate landed cost**. The sample shows $10,000 in customs value, $0 in duty, a $34.64 processing fee and $300 for freight and insurance together. The $50 is already part of that $300. Adding it again would overstate the shipment total by $50 and the unit cost by $5.",
       "items": [
         {
           "title": "Named assumptions",
-          "body": "Entry date, HTS code, customs value, freight, insurance and quantity are stated at the top of the example, so the arithmetic that follows has a declared starting point."
+          "body": "The sample uses 8471300100. Its $250 freight and $50 insurance combine to $300. Record the shipment quantity of ten beside the total so you can check the final division."
         },
         {
           "title": "Line-by-line arithmetic",
-          "body": "Duty, MPF, HMF, freight, insurance and the total each show their own operation and result before the per-unit division appears."
+          "body": "Add the displayed amounts to get $10,334.64. Dividing by ten gives $1,033.464, displayed as $1,033.46 per unit. Multiplying the displayed unit cost by ten gives $10,334.60. The four-cent difference comes from rounding the unit cost. Use the shipment total when comparing the estimate with your records."
         },
         {
           "title": "Recompute it yourself",
-          "body": "Every line is derived from the inputs above it, so the example doubles as a check on the landed cost calculator: if your hand calculation and the tool disagree, one of the two has an input wrong, and the line that differs tells you which."
+          "body": "Check the same arithmetic in reverse. Subtract $300 and $34.64 from $10,334.64. You recover $10,000. If your own worksheet also includes HMF, set that amount aside before doing the subtraction. This isolates differences in the rows the landed cost calculator actually displays."
         }
       ]
     },
     {
       "id": "supplier-comparison",
       "title": "Two suppliers, one entry date, side by side",
-      "body": "The result screen holds two supplier columns on the same entry date, so the difference between them is a landed-cost difference rather than a duty difference dressed up as one. Each column runs the identical stack — customs value, duty, MPF, HMF, freight, insurance — and divides by its own quantity, and the difference line states the gap in landed cost per unit. This is the free default output, not an upgrade: comparing two quotes on the same date is the reason the page exists.",
+      "body": "Take a copy of each quote. Put the supplier references at the top of two columns in your worksheet. Use the landed cost calculator with the inputs from one quote at a time and transfer the results into the matching column. Use the same units for both. A comparison of cartons against individual pieces will give a misleading difference even when the totals are correct.",
       "items": [
         {
           "title": "Same date, same stack",
-          "body": "Both suppliers are priced against the same entry date and the same snapshot, so nothing about the comparison rests on two different rate environments."
+          "body": "Record the snapshot and the entry label for both quotes. Compare the rates actually used, including any manual override. Matching dates alone cannot establish that two suppliers used identical assumptions."
         },
         {
           "title": "Difference stated",
-          "body": "The output names the gap between the two suppliers in landed cost per unit, not just the two totals."
+          "body": "Subtract the first shipment total from the second. For equal quantities, divide the difference by the common quantity. With unequal quantities, work out each unit cost separately before subtracting."
         },
         {
           "title": "Where the gap comes from",
-          "body": "Because each layer is itemized, a supplier that looks cheaper on customs value but dearer on freight shows that in the stack rather than in the headline."
+          "body": "Suppose the only change from the sample is an extra $80 of freight. The combined line rises to $380, the total reaches $10,414.64 and the difference is $8 on each of ten units. Any larger gap needs another explanation."
         }
       ]
     },
     {
       "id": "limits",
       "title": "What this estimate does not confirm",
-      "body": "The landed cost calculator is a research estimate, not a customs ruling, and it says so where it matters. Several things it cannot settle for you: unknown exclusions that may apply to your merchandise, special rates your shipment may or may not qualify for, and Chapter 99, Section 301 and Section 232 measures whose applicability for your origin and entry date the snapshot cannot confirm. Where a layer is unconfirmed it is flagged as incomplete in the output — the estimate would rather show a hole than a zero that looks like a fact. Treat the result as input to a conversation with your broker, not as the answer a broker would give.",
+      "body": "The landed cost calculator works from the numbers entered and the available snapshot. Put charges that appear only on a supplier invoice into a separate part of the comparison. Record whether you included them when reporting a final figure to another buyer.",
       "items": [
         {
           "title": "Unknown exclusions",
-          "body": "Exclusions you may be entitled to are not assumed. The estimate prices the line as printed and flags what it cannot see."
+          "body": "Record any potential exclusion as an open question until you can document the amount used for your order."
         },
         {
           "title": "Special rates",
-          "body": "A reduced rate applies only if your shipment qualifies and you claim it at entry. The landed cost calculator lists the special rates the snapshot records; eligibility is your call."
+          "body": "If you enter a different rate to study a quote, identify the source of that rate beside the result. Keep the original estimate for comparison."
         },
         {
           "title": "Chapter 99, Section 301, Section 232",
-          "body": "Where the snapshot cannot confirm these measures for your origin and entry date, the result marks the estimate incomplete rather than pricing them at zero."
+          "body": "Do not infer the status of a trade measure from the origin label. Check the amounts entered under More options and keep other items outside the displayed calculation."
         }
       ]
     },
     {
       "id": "troubleshooting",
       "title": "When the number looks wrong",
-      "body": "Most disagreements between this estimate and a broker's figure resolve to one of four causes, and each has a tell in the output. Start with the entry date: a rate revision takes effect on a published date, and an estimate run before it will not carry the later layer. Next confirm the ten-digit code rather than its first six, since the statistical suffix sets the column 1 rate. Then check whether freight or insurance was typed into the customs value; those belong on their own lines. Finally look for an override flag under **More options** — a manual rate or a special-rate claim replaces the snapshot number, and the landed cost calculator labels that line rather than hiding the substitution.",
+      "body": "Find the first row where the two amounts disagree. Start with the purchase value and the matching product code. Compare duty, processing and transport in that order. Finish with the quantity. This separates a change to the order total from a change in the divisor.",
       "items": [
         {
           "title": "The rate line differs from your quote",
-          "body": "Check the snapshot version and effective date printed beside the duty line, and the entry date you entered. A rate that changed between your quote and your entry will show up as two different dated lines, not as a mystery."
+          "body": "Read the code and rate from each record. Compare the snapshot dates, then check for a manual override. An entry date change alone leaves the loaded snapshot in place."
         },
         {
           "title": "The total is higher than expected",
-          "body": "Look for an unconfirmed-layer flag in the output. An incomplete estimate is not a wrong one — it means a measure the snapshot could not confirm for your origin and date has been left visible rather than priced."
+          "body": "Look for insurance added both as part of the carrier quote and as a separate amount. Compare any manual harbor fee with the exclusions in the landed cost calculator. Check whether the other quote applies a minimum processing amount."
         },
         {
           "title": "Per-unit figures don't match your unit cost",
@@ -148,14 +148,14 @@
         },
         {
           "title": "You overrode a rate and the output changed character",
-          "body": "A manual-rate line is labelled as an assumption. If the figure now disagrees with the schedule, the override — not the snapshot — is the source of the difference."
+          "body": "Keep the original percentage beside the override. Multiply the same value by both percentages and compare the difference with the change in duty."
         }
       ]
     },
     {
       "id": "decision-criteria",
       "title": "How to decide whether this figure is enough for you",
-      "body": "Use the estimate as-is when you need a comparable number fast: two quotes on the same date, a pre-order sanity check, a margin question before you commit. Escalate to your broker when the output shows an unconfirmed layer, when a special rate or exclusion might apply to your merchandise, or when the entry is large enough that an unconfirmed Chapter 99 or Section 301 measure would change the decision. The dividing line is simple: the landed cost calculator answers what the snapshot can confirm for your origin and entry date, and flags what it cannot — so an output with flags on it is a prompt for a question, not a number to order against. A quick test before you decide: change the quantity alone and watch the fixed fee and freight shares per unit; if the per-unit gap between two suppliers narrows as volume grows, the landed cost calculator has shown you a freight effect rather than a tariff one.",
+      "body": "For a purchasing comparison, write down the decision the numbers need to support. A buyer facing a minimum order cares about the cash required for the whole shipment. Someone pricing individual products also needs the unit figure. Keep both results from the landed cost calculator with the order quantity.",
       "items": [
         {
           "title": "Enough on its own",
@@ -174,50 +174,80 @@
     {
       "id": "next",
       "title": "Keep working the same number",
-      "body": "When the estimate raises a question about a code rather than a cost, the [HTS lookup](/hts/) searches the schedule by product or code and returns the 10-digit line you can bring back here. When you want the fee layers themselves — customs value, rate, MPF and HMF caps, additional duty layers and the dates behind them — the [import duty calculation guide](/import-duty-calculation/) walks the formula, and the [tariff calculation examples page](/examples/) carries two complete reproducible examples. The main [tariff calculator](/) runs this same engine with the standard field set. When you have a fresh quote in hand and want it priced against a date, return to the landed cost calculator above.",
+      "body": "Check the product wording in the [HTS lookup](/hts/). The [import duty calculation guide](/import-duty-calculation/) explains how manual fees enter a worksheet. When you use the [tariff calculation examples](/examples/), add the goods value to their added cost subtotals and set HMF aside before comparing the figures with the [tariff calculator](/).",
       "items": []
+    },
+    {
+      "id": "review-9",
+      "title": "Compare two quantities without changing the quote",
+      "body": "Take the $10,334.64 total from the landed cost calculator sample. A supplier may pack ten cartons with twelve identical pieces in each carton. At ten cartons the cost is $1,033.46 per carton when rounded. Across 120 individual pieces, the same shipment works out to $86.122 per piece before rounding. Enter the quantity that matches the unit on the competing quote. Retain the carton count and the number of pieces per carton in your record. The total cost should stay the same when you change only the unit used to express the quantity."
+    },
+    {
+      "id": "review-10",
+      "title": "Check a quote that includes insurance",
+      "body": "Imagine the freight invoice reads $300 including a $50 insurance premium. The two entries for the landed cost calculator are $250 for freight and $50 for insurance. A second quote might show $270 freight plus $30 insurance. These quotes have the same transport cost even though the freight prices look different. In your worksheet, copy each amount into its own column and sum them before comparing the final figures. A separate line for the combined amount helps prevent a reader from adding the premium to an inclusive price."
+    },
+    {
+      "id": "review-11",
+      "title": "Reconcile a charge outside the estimate",
+      "body": "Suppose your internal worksheet carries an additional $18 expense on the sample shipment. Keep that expense in a column beside the $10,334.64 from the landed cost calculator. Your worksheet now gives $10,352.64. Dividing by ten gives $1,035.264 before rounding. The difference from the original unit figure is $1.80. This example uses an arbitrary expense to show the method. When you reconcile a real quote, use the amount and description from that quote and mark any charge that still needs confirmation."
+    },
+    {
+      "id": "review-12",
+      "title": "Decide whether a lower price saves money",
+      "body": "A supplier offers to reduce the order price by $100 and increase freight by $80. Comparing the two changes gives an initial saving of $20 before duty and processing. Enter the revised goods value in the landed cost calculator and check both of those lines again. A percentage applied to the new value can produce a different amount. Write down the original total and the revised total. Divide the difference by the quantity only after confirming that the two quotes cover the same number of pieces."
+    },
+    {
+      "id": "review-13",
+      "title": "Find the largest difference first",
+      "body": "Create a row for each amount you can match between the quote and the landed cost calculator. Write the supplier figure on the left and the estimate on the right. Subtract the smaller from the larger and mark which side is higher. Start with the largest difference and trace it back to the underlying invoice. A large overstatement of freight can be partly hidden by a smaller understatement elsewhere. Recheck the residual difference after each correction so you can see which change resolved it."
+    },
+    {
+      "id": "review-14",
+      "title": "Send a comparison that another buyer can reproduce",
+      "body": "Include the goods value, product code, order quantity and packing unit in the first row. Enter the origin and entry date as references and record the snapshot date separately. List the percentages you used and identify any manual entries. Copy the combined transport line from the landed cost calculator beside the two original amounts. Close with the shipment total, cost per unit and any external additions. Keep the original order total visible when you round the unit figure for presentation. A reader can then check your work without having to infer the unrounded amount from a displayed price."
     }
   ],
   "faq": [
     {
       "question": "What is the difference between the duty base and landed cost?",
-      "answer": "The duty base is the customs value — the merchandise figure every duty layer is a percentage of. Landed cost is that customs value plus duty, MPF, HMF, freight and insurance, divided by quantity. Duty is one layer inside landed cost; the fee and freight layers sit outside the duty base but inside the landed total."
+      "answer": "The duty base here is the merchandise value. The shipment total adds duty, processing and transport. The unit figure divides that total by quantity."
     },
     {
       "question": "Are MPF and HMF part of the duty base?",
-      "answer": "No. Merchandise processing fee and harbor maintenance fee are separate charges with their own bases, added after duty rather than computed as a percentage of the customs value. The landed cost calculator shows them as their own lines so you can reconcile them against a broker's breakdown."
+      "answer": "No. The tool estimates MPF separately and excludes HMF. Keep any manual HMF amount in its own worksheet row."
     },
     {
       "question": "How are freight and insurance treated?",
-      "answer": "Both sit outside the duty base and are itemized as their own cost lines, because they do not enter the customs value of the goods in this estimate. They still count toward landed cost per unit, where they divide across the same quantity as duty does."
+      "answer": "Enter freight and insurance separately. The estimate shows their combined value once."
     },
     {
       "question": "How does the landed cost calculator arrive at cost per unit?",
-      "answer": "It sums customs value, duty, MPF, HMF, freight and insurance into a shipment total, then divides by the quantity you entered. Quantity divides the whole stack, not just the customs value, so shipment-level costs are spread across the units."
+      "answer": "The calculator adds customs value, duty, the processing fee and the combined freight and insurance amount. It divides that sum by quantity to estimate cost per unit. Harbor maintenance fees are excluded. If your own worksheet includes a harbor fee, keep it on a separate line when reconciling the two totals."
     },
     {
-      "question": "Why does the entry date change the result?",
-      "answer": "Rate layers are dated: trade measures take effect and change on specific dates, and the landed cost calculator reads the snapshot in force on the entry date you enter. Two results dated differently are therefore two different rate environments, and each names the date it priced."
+      "question": "Does the entry date change the result?",
+      "answer": "Changing the date changes the shipment label. The estimate still uses the loaded snapshot unless you enter an override."
     },
     {
       "question": "What happens when a rate changes between snapshot revisions?",
-      "answer": "The duty line names the snapshot version and its effective date, so you can see which revision priced the figure. If the official schedule later differs, the schedule governs — the estimate is built from a dated snapshot, not a live reading."
+      "answer": "Keep the date and percentage from the earlier quote. Compare them with the current snapshot and repeat the calculation using the recorded inputs."
     },
     {
       "question": "How does the two-supplier comparison work?",
-      "answer": "Both suppliers are priced on the same entry date against the same snapshot, each running the identical cost stack and dividing by its own quantity. The output states the difference between them in landed cost per unit, with each layer itemized so you can see where the gap comes from."
+      "answer": "Record each result with its quote reference. Compare the same units and keep extra charges outside the estimate in separate columns."
     },
     {
       "question": "Is the landed cost calculator free, and does it send my shipment data anywhere?",
-      "answer": "Yes — the landed cost calculator on this page is free and runs entirely in your browser. The code, origin, customs value, freight, insurance and quantity you enter feed only the result drawn on your screen; they are not uploaded, stored or tied to an account. Paid plans cover saved work, CSV exports and batch runs and are not needed for a single calculation."
+      "answer": "You can run a single estimate free in your browser. See [the privacy page](/privacy/) for data handling details."
     },
     {
       "question": "Which units and rounding does the landed cost calculator use?",
-      "answer": "Amounts are entered and displayed in U.S. dollars. Duty and each fee line round to cents before the shipment total is assembled, and the per-unit figure divides that rounded total by a whole number of units, so the two figures agree. Percentage rates apply to the customs value as the duty base, and freight and insurance are added outside that base as separate lines."
+      "answer": "The landed cost calculator displays dollar amounts rounded to cents. The transport figure combines freight and insurance. Dividing the shipment total by quantity can leave a fraction of a cent, so multiplying the rounded unit figure by quantity can differ slightly from the original total."
     },
     {
       "question": "Can I check the landed cost calculator result against a broker's quote?",
-      "answer": "Yes, and the itemized output is built for that. Compare each line rather than the bottom number: duty against the printed schedule rate for the entry date, merchandise processing fee and harbor maintenance fee against their current caps and bases, then freight and insurance against the forwarder's invoice. Any difference that remains points at one layer, usually the entry date or a Chapter 99 measure flagged as unconfirmed, and the [import duty calculation guide](/import-duty-calculation/) shows the formula each line follows."
+      "answer": "Compare duty and the processing amount first. Combine freight and insurance on the quote and keep HMF separate. See the [import duty calculation guide](/import-duty-calculation/) for the manual calculation."
     }
   ]
 }
