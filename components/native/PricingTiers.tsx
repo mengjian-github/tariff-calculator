@@ -72,16 +72,20 @@ function TierCard({ tier, t, salesOpen }: { tier: Tier; t: UiStrings; salesOpen:
       </p>
       <p className="tier-then">{tier.struck ? tier.then : null}</p>
       <p className="tier-billed">{tier.billed}</p>
-      {salesOpen ? (
-        <a
-          className="tier-cta"
-          href={`/api/pay/checkout?plan=${tier.product}`}
-          data-shipsite-checkout
-          data-product={tier.product}
-        >
-          Get {tier.title}
-        </a>
-      ) : null}
+      {/* The checkout link is part of the exported HTML (the readiness
+          check needs it); it stays hidden and inert until the Worker's
+          status answer confirms the payment keys and prices are bound. */}
+      <a
+        className="tier-cta"
+        href={`/api/pay/checkout?plan=${tier.product}`}
+        data-shipsite-checkout
+        data-product={tier.product}
+        hidden={!salesOpen}
+        aria-hidden={!salesOpen || undefined}
+        tabIndex={salesOpen ? undefined : -1}
+      >
+        Get {tier.title}
+      </a>
       {/* The per-tier quotas (saved calculations, CSV exports, rows per
           batch) are stated once, in the "Plan limits" comparison table on
           this page — not repeated on every card. */}
