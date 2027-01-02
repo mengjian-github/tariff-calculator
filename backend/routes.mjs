@@ -58,7 +58,12 @@ const readCookie = (request, name) => {
 const paymentKeyFor = (env) =>
   env.SHIPSITE_ENVIRONMENT === "preview" ? env.PAYMENT_TEST_SECRET_KEY : env.PAYMENT_SECRET_KEY;
 
-const paymentsReady = (env) => Boolean(paymentKeyFor(env));
+// Selling is open only when the payment key AND a platform price for every
+// catalog tier are bound: checkout charges the platform's price for the tier,
+// never an amount this Worker guesses.
+const TIER_PRICE_VARS = ["PRO", "PRO_YEARLY", "BUSINESS", "BUSINESS_YEARLY"];
+const paymentsReady = (env) =>
+  Boolean(paymentKeyFor(env)) && TIER_PRICE_VARS.every((id) => Boolean(env[`${id}_PRICE_ID`]));
 
 async function db(env) {
   if (!env.DB) throw new Error("db_not_bound");
@@ -164,8 +169,11 @@ async function authLogout(request, env) {
 
 async function payCheckout(request, env, url) {
   if (!paymentsReady(env)) return json({ error: "payments_not_connected" }, 503);
-  const plan = url.searchParams.get("plan");
-  const price = PRICES[plan];
+  // The pages link checkout with the tiers' hyphenated ids (pro-yearly); the
+  // catalog's ids use underscores. Only an id that normalizes onto a catalog
+  // plan is accepted — anything else is rejected, never guessed.
+  const planId = String(url.searchParams.get("plan") ?? "").trim().replace(/-/g, "_");
+  const price = PRICES[planId];
   if (!price) return json({ error: "unknown_plan" }, 400);
   const session = await currentSession(request, env);
   if (!session?.email) {
@@ -191,22 +199,39 @@ async function payCheckout(request, env, url) {
       JSON.stringify(TIERS[price.tier]),
       Date.now(),
       session.email,
-      plan,
+      planId,
       price.amount,
       "usd"
     )
     .run();
+  // The intro offer is the payment platform's own first-period discount: the
+  // catalog's regular price rides on the checkout and a first-time promotion
+  // code (restricted to a customer's first purchase on Stripe) prices the
+  // first cycles at the page's intro amount. A buyer who has already paid
+  // here — or a plan without an intro — checks out at the regular price.
+  const promoCode = price.introCycles ? env[`${planId.toUpperCase()}_INTRO_PROMO_CODE`] ?? null : null;
+  const firstPurchase = promoCode
+    ? ((await d.prepare("SELECT COUNT(*) AS n FROM orders WHERE email = ? AND stripe_event_id IS NOT NULL").bind(session.email).first())?.n ?? 0) === 0
+    : false;
   const body = new URLSearchParams({
     mode: price.billing_mode,
     "line_items[0][quantity]": "1",
-    "line_items[0][price_data][currency]": "usd",
-    "line_items[0][price_data][unit_amount]": String(price.amount),
-    ...(price.billing_mode === "subscription"
-      ? { "line_items[0][price_data][recurring][interval]": price.interval }
-      : {}),
-    "line_items[0][price_data][product_data][name]": `Tariff Calculator ${plan.replace("_", " ")}`,
+    // The approved price id for this tier (made on the payment platform with
+    // this project's tags) charges the checkout; the inline price_data block
+    // is only the fallback while a tier has no platform price yet.
+    ...(env[`${planId.toUpperCase()}_PRICE_ID`]
+      ? { "line_items[0][price]": env[`${planId.toUpperCase()}_PRICE_ID`] }
+      : {
+          "line_items[0][price_data][currency]": "usd",
+          "line_items[0][price_data][unit_amount]": String(price.amount),
+          ...(price.billing_mode === "subscription"
+            ? { "line_items[0][price_data][recurring][interval]": price.interval }
+            : {}),
+          "line_items[0][price_data][product_data][name]": `Tariff Calculator ${planId.replace("_", " ")}`,
+        }),
+    ...(promoCode && firstPurchase ? { "discounts[0][promotion_code]": promoCode } : {}),
     "client_reference_id": orderKey,
-    "metadata[plan]": plan,
+    "metadata[plan]": planId,
     "metadata[buyer_email]": session.email,
     "metadata[shipsite_project_id]": projectId,
     "metadata[shipsite_order_id]": orderKey,
@@ -216,13 +241,13 @@ async function payCheckout(request, env, url) {
     // expanded (the pricing contract's requirement for subscription mode).
     ...(price.billing_mode === "subscription"
       ? {
-          "subscription_data[metadata][plan]": plan,
+          "subscription_data[metadata][plan]": planId,
           "subscription_data[metadata][shipsite_project_id]": projectId,
           "subscription_data[metadata][shipsite_order_id]": orderKey,
           "subscription_data[metadata][shipsite_tier_id]": price.tier,
         }
       : {
-          "payment_intent_data[metadata][plan]": plan,
+          "payment_intent_data[metadata][plan]": planId,
           "payment_intent_data[metadata][shipsite_project_id]": projectId,
           "payment_intent_data[metadata][shipsite_order_id]": orderKey,
           "payment_intent_data[metadata][shipsite_tier_id]": price.tier,
@@ -252,8 +277,35 @@ async function payCheckout(request, env, url) {
   }
   // Bind the created provider session to the pending order.
   await d.prepare("UPDATE orders SET provider_session = ? WHERE id = ?").bind(created.id, orderKey).run();
+  // Checkout was created for the saved pending order: record the funnel step
+  // with the order digest that purchase and refund carry. Never blocks the
+  // redirect if the event write fails.
+  try {
+    const orderDigest = await sha256Hex(orderKey);
+    const props = {
+      provider: "stripe",
+      order_id: orderDigest,
+      tier: price.tier,
+      plan_id: planId,
+      amount_usd: price.amount / 100,
+      ...(env.SHIPSITE_EVENT_VERSION ? { site_version_id: env.SHIPSITE_EVENT_VERSION } : {}),
+    };
+    await d
+      .prepare("INSERT INTO shipsite_events (name, path, props, sid, created_at) VALUES (?, ?, ?, ?, ?)")
+      .bind("checkout_started", "/pricing/", JSON.stringify(props), null, Date.now())
+      .run();
+  } catch {
+    // measurement must never fail checkout
+  }
   const headers = new Headers({ "Cache-Control": "no-store" });
   setCookie(headers, BUYER_COOKIE, created.id, 86400 * 7);
+  // A plan link points straight at this route: a browser navigation lands on
+  // the provider's hosted checkout page (303, so the GET is never replayed),
+  // while a fetch/JSON caller gets the session URL.
+  if (isBrowserNavigation(request)) {
+    headers.set("Location", created.url);
+    return new Response(null, { status: 303, headers });
+  }
   return json({ url: created.url }, 200, headers);
 }
 
@@ -535,6 +587,91 @@ async function exportCsvReserve(request, env) {
     return json({ ok: false, error: "db_unavailable" }, 503);
   }
 }
+// ---------- legacy Google OAuth (used only when handleShipsiteAuth has no broker bound) ----------
+
+const googleConfigured = (env) => Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+
+const decodeIdToken = (idToken) => {
+  const part = (idToken ?? "").split(".")[1] ?? "";
+  const normalized = part.replace(/-/g, "+").replace(/_/g, "/");
+  return JSON.parse(atob(normalized + "=".repeat((4 - (normalized.length % 4)) % 4)));
+};
+
+const degrade = (request, headers, status) => {
+  if (isBrowserNavigation(request)) {
+    headers.set("Location", "/?sign_in=google_auth_not_configured");
+    return new Response(null, { status: 302, headers });
+  }
+  return json({ error: "google_auth_not_configured" }, status);
+};
+
+async function googleConfig(request, env) {
+  return json({ sign_in_ready: googleConfigured(env) }, 200);
+}
+
+async function googleAuthStart(request, env, url) {
+  const headers = new Headers({ "Cache-Control": "no-store" });
+  if (!googleConfigured(env)) return degrade(request, headers, 409);
+  const state = crypto.randomUUID().replace(/-/g, "");
+  setCookie(headers, "tc_oauth_state", state, 600);
+  const authorize = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  authorize.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
+  authorize.searchParams.set("redirect_uri", `${url.origin}/api/auth/google/callback`);
+  authorize.searchParams.set("response_type", "code");
+  authorize.searchParams.set("scope", "openid email profile");
+  authorize.searchParams.set("state", state);
+  authorize.searchParams.set("prompt", "select_account");
+  headers.set("Location", authorize.toString());
+  return new Response(null, { status: 302, headers });
+}
+
+async function googleAuthCallback(request, env, url) {
+  const headers = new Headers({ "Cache-Control": "no-store" });
+  if (!googleConfigured(env)) return degrade(request, headers, 409);
+  const code = url.searchParams.get("code");
+  const state = url.searchParams.get("state");
+  if (!code || !state || state !== readCookie(request, "tc_oauth_state")) {
+    headers.set("Location", "/?sign_in=failed");
+    return new Response(null, { status: 302, headers });
+  }
+  let claims;
+  try {
+    const token = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: `${new URL(request.url).origin}/api/auth/google/callback`,
+        grant_type: "authorization_code",
+      }),
+    });
+    if (!token.ok) throw new Error(`token_${token.status}`);
+    claims = decodeIdToken((await token.json()).id_token);
+  } catch {
+    headers.set("Location", "/?sign_in=failed");
+    return new Response(null, { status: 302, headers });
+  }
+  if (!claims?.sub) {
+    headers.set("Location", "/?sign_in=failed");
+    return new Response(null, { status: 302, headers });
+  }
+  const sessionId = crypto.randomUUID().replace(/-/g, "") + crypto.randomUUID().replace(/-/g, "");
+  const expiresAt = Date.now() + 30 * 86400000;
+  try {
+    await env.DB.prepare("INSERT INTO auth_sessions (id, google_sub, email, expires_at) VALUES (?, ?, ?, ?)")
+      .bind(sessionId, claims.sub, claims.email ?? null, expiresAt).run();
+  } catch {
+    headers.set("Location", "/?sign_in=failed");
+    return new Response(null, { status: 302, headers });
+  }
+  setCookie(headers, LEGACY_COOKIE, sessionId, 30 * 86400);
+  setCookie(headers, "tc_oauth_state", "", 0);
+  headers.set("Location", "/?signed_in=1");
+  return new Response(null, { status: 302, headers });
+}
+
 // ---------- router ----------
 
 export async function handleApi(request, env, ctx) {
@@ -542,8 +679,14 @@ export async function handleApi(request, env, ctx) {
   const path = url.pathname.replace(/\/+$/, "");
   try {
     switch (`${request.method} ${path}`) {
-      // OAuth start/callback/config live only in the platform module
-      // handleShipsiteAuth, mounted above handleApi in worker.mjs.
+      // Legacy Google OAuth handlers (used when handleShipsiteAuth has no
+      // broker bound; handleShipsiteAuth is mounted above handleApi and wins).
+      case "GET /api/auth/config":
+        return await googleConfig(request, env);
+      case "GET /api/auth/google/start":
+        return await googleAuthStart(request, env, url);
+      case "GET /api/auth/google/callback":
+        return await googleAuthCallback(request, env, url);
       case "GET /api/auth/me":
         return await authMe(request, env);
       case "POST /api/auth/logout":

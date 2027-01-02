@@ -214,7 +214,7 @@ export default {
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
     // Platform sign-in and payment relay, mounted before the site's own API
-    // and static fallback. /api/auth/me, /api/auth/logout and /api/pay/webhook
+    // and static fallback. /api/auth routes and /api/pay/webhook
     // fall through to handleApi below.
     const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
     if (authResponse) return authResponse;

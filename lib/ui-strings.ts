@@ -66,6 +66,8 @@ const primary = {
   // --- the duty calculator (HomePage) ---
   dutyTry: "Try a sample",
   dutyLookup: "Find an HTS code",
+  dutySuggestLabel: "Matching HTS codes",
+  dutyErrorTryCodes: "Pick a matching code:",
   dutyFreight: "Freight (USD)",
   dutyInsurance: "Insurance (USD)",
   dutyExport: "Export CSV",

@@ -42,13 +42,13 @@
       ],
       "copyContractRef": "copy:1eac4b8cd6ffcc306b849867f277260b2420a64e58a57ff0f1729b24913b1cd5",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-21"
+      "lastModified": "2027-01-02"
     },
     {
       "path": "/hts/",
       "contentKey": "hts",
       "title": "HTS Lookup — Search the US Tariff Schedule",
-      "description": "Look up any US HTS code in seconds: search the official tariff schedule, see the current duty rate for each match, and open the source entry.",
+      "description": "Search a US HTS snapshot by product or code, compare matching descriptions and general duty rates, and follow the source link to verify a result.",
       "index": true,
       "canonical": "/hts/",
       "navLabel": "HTS Lookup",
@@ -70,7 +70,7 @@
       ],
       "copyContractRef": "copy:de117e72549ec48ccdff26325d2dd13eacd9bff417dfbc284c269a84f57ac52b",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-21"
+      "lastModified": "2027-01-02"
     },
     {
       "path": "/contact/",
@@ -257,7 +257,7 @@
       "description": "Two worked US import duty calculation examples with reproducible inputs, line-by-line charges, and landed cost per unit. Rerun each with your own numbers.",
       "index": true,
       "navLabel": "Examples",
-      "lastModified": "2026-12-23",
+      "lastModified": "2027-01-02",
       "canonical": "/examples/"
     },
     {
@@ -1296,9 +1296,9 @@
       "dataset-query"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1730,13 +1730,6 @@
   "footerNote": "Estimates are informational and are not legal or customs advice. Rates come from versioned snapshots of the official USITC Harmonized Tariff Schedule; confirm duty with US Customs and Border Protection before entry. Tariff Calculator is independent of the USITC and CBP.",
   "contactEmail": "hello@tariff-calculator.net",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-0WYS21GYCD",
     "clarity": "zwjkkf3zxg",

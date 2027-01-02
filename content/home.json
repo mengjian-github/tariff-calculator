@@ -2,7 +2,7 @@
   "title": "Tariff Calculator — US Import Duty & Landed Cost Estimate",
   "description": "Free US import duty calculator: enter your HTS code, entry date and costs to see each duty rate, fee and per-unit landed cost itemized.",
   "h1": "Tariff Calculator — US Import Duty & Landed Cost Estimate",
-  "heroText": "Enter your US HTS code, entry date, customs value, freight and insurance, and this free tariff calculator itemizes each duty rate and fee on its own line, shows the per-unit landed cost, and compares two suppliers side by side. It runs entirely in your browser, so nothing you type is uploaded or stored, and every rate it applies comes from a versioned official tariff snapshot you can check.",
+  "heroText": "Use the tariff calculator to estimate the cost of a US import. Enter the ten-digit code, shipment value and transport costs to see the duty estimate, processing fee, shipment total and cost per unit.",
   "ctas": [
     {
       "label": "Estimate landed cost",
@@ -19,7 +19,7 @@
     {
       "id": "tool",
       "title": "Calculate duty and landed cost",
-      "body": "Give the entry date, the 10-digit HTS code, the customs value, the freight and insurance you paid, and the quantity you are buying. The estimate arrives as one line per rate, so the duty layer, the merchandise processing fee and the harbor maintenance fee stay separate from each other. Use is free with no account; [the plans](/pricing/) for saved work, CSV exports and batches are listed on the pricing page, and the [HTS lookup](/hts/) finds a code when you do not have one. For the full cost stack on one shipment, the [landed cost calculator](/landed-cost-calculator/) carries customs value, duty, fees, freight and insurance through to a cost per unit.",
+      "body": "Start with one shipment and a known quantity. The tariff calculator needs the value for the whole shipment. If a quote gives you a price per carton, multiply that price by the number of cartons first. Keep the packing list nearby so that you can choose the unit that matters to you. A buyer ordering ten cartons of twelve pieces may want the cost of a single piece, while a distributor reselling sealed cartons needs a figure for each carton. Both can work from the same total. Find the product line in the [HTS lookup](/hts/) and use the [landed cost calculator](/landed-cost-calculator/) for a worked comparison. See [the plans](/pricing/) for account options.",
       "items": [
         {
           "title": "Per-unit landed cost",
@@ -38,38 +38,86 @@
     {
       "id": "how-it-works",
       "title": "How the estimate is built",
-      "body": "Every line of the result names the rate that produced it, where that rate comes from, and the date it took effect, so you can check any figure against the official schedule yourself.",
+      "body": "Read the duty breakdown before relying on the total. The calculator estimates the merchandise processing fee at 0.3464% of the customs value, without applying a minimum or maximum. It combines freight and insurance on one line and excludes harbor maintenance fees. Open **More options** to check the values used for this estimate.",
       "steps": [
         {
           "title": "Set the entry date",
-          "body": "Rates change through the year, so the entry date selects which tariff snapshot revision the calculation reads."
+          "body": "Enter the date from your shipment record. The tariff calculator uses it and the country of origin as labels. You can put two quotes on a common date for reference, but choosing another day leaves the general rate in the loaded snapshot unchanged. Record the date on that snapshot separately. If you are checking an older quote, ask which rate was used to prepare it and keep that figure alongside the original quote."
         },
         {
           "title": "Enter the code and value",
-          "body": "The customs value and the 10-digit HTS code determine the duty lines that apply to your shipment."
+          "body": "Copy the complete code as text. A sheet that treats it as a number can drop a leading zero. Keep any dots in your reference copy and count the digits separately. The sample uses 8471300100. Remove the last zero and run the estimate. The nine-digit value 847130010 produces a lookup error. Restore the final zero and run the same inputs again. This check isolates a transcription error without changing the shipment value, freight or quantity. When you return to your own order, clear any sample rate you entered and read the description attached to your code before using the amount."
         },
         {
           "title": "Add freight, insurance and quantity",
-          "body": "Freight and insurance join the duty to form landed cost, and quantity turns it into a per-unit figure."
+          "body": "Check which amounts are for the entire order. A freight quote for one pallet needs to be multiplied by the pallet count if the shipment covers several pallets at the same price. Enter insurance once. If the carrier gives you a combined price, ask for a breakdown before adding a separate premium. Compare the combined line in the tariff calculator with the original quote, including any small amounts that would disappear if you rounded each piece first."
         },
         {
           "title": "Read each layer separately",
-          "body": "Duty, the merchandise processing fee at 0.3464% of customs value with a per-entry floor and ceiling set each October by [CBP's fiscal year 2026 fee notice](https://info.expeditors.com/newsflash/cbp-announces-fee-changes-for-fiscal-year-2026), and the 0.125% [harbor maintenance fee](https://www.tariffstool.com/glossary/harbor-maintenance-fee) on vessel cargo are shown on separate lines, never summed into one mystery number."
+          "body": "Read the general rate, then check the additional inputs. Section 301 and antidumping start at zero. A zero here records a starting assumption. Keep a note of any rate still awaiting confirmation, along with the amount you used for the estimate. If a quote includes a separate port charge, put that amount beside the result in your worksheet. This gives you a way to explain a difference without changing the duty rate to force the totals to agree."
         }
       ]
     },
     {
       "id": "limitations",
       "title": "What this estimate does not cover",
-      "body": "Some figures cannot be known from a customs value and a code alone, and the calculator says so instead of filling the gap with a guess. What a complete run does produce is shown in the [tariff calculation examples](/examples/): two shipments priced end to end, every duty, fee, freight and insurance line printed with its base, its rate and its source.",
+      "body": "The [tariff calculation examples](/examples/) include manual fee rows. Read their labels carefully before comparing those subtotals with a run here. The tariff calculator includes the value of the goods in the shipment total. A worksheet listing only the costs of bringing goods in will naturally show a smaller number. To compare the two, start by subtracting the merchandise value from the displayed shipment total. Then set aside any charges that appear in only one record.",
       "items": [
         {
-          "title": "Special rates stay flagged",
-          "body": "If a trade agreement, exclusion or trade measure could change your rate and the snapshot does not confirm it for your entry, the line is marked incomplete rather than calculated at zero."
+          "title": "Check the rate assumptions",
+          "body": "Read the values under More options each time you use a saved quote. An older quote may reflect a manual rate or a separate fee. Record the source of each adjustment and ask the person who prepared the quote to explain any difference that remains."
         },
         {
           "title": "An estimate, not a ruling",
           "body": "The output is a planning estimate for your order. Classification and duty liability are decided by US Customs and Border Protection on your entry, and nothing here is legal advice."
+        },
+        {
+          "title": "Trace a complete sample",
+          "body": "Use Try a sample in the tariff calculator. Leave the sample customs value at $10,000 and the freight at $250. Open More options and set insurance to $50. Use a quantity of ten and select Estimate landed cost. The combined transport line should now be $300. With zero duty and a processing fee of $34.64, the total is $10,334.64. On a copy of the quote, mark off each of those amounts once. If you still have an unused $50 insurance line, check whether you already included it when adding up the transport costs."
+        },
+        {
+          "title": "Explain the last few cents",
+          "body": "On that sample, $10,334.64 divided by ten is $1,033.464. The tariff calculator displays $1,033.46 per unit. Ten times the displayed figure comes to $10,334.60. A purchasing system that multiplies the two-decimal unit cost back out will therefore be four cents short. Keep the shipment total as your reference and carry the unrounded quotient in an adjacent worksheet cell. If you need to allocate the difference, keep the adjustment visible so another reader can trace it back to the original division."
+        },
+        {
+          "title": "Find a duplicate charge",
+          "body": "Suppose a second worksheet shows $10,384.64 for the same ten units. The gap is exactly $50. Look first at the insurance entry and the freight invoice. A formula may include the full $300 transport line and the $50 premium again. Remove the duplicate from a copy of your worksheet and compare the totals. If the difference disappears, the error was in the amount counted. Changing the tariff calculator rate would hide the duplicate and produce a different error on the next order."
+        },
+        {
+          "title": "Compare quantities on equal terms",
+          "body": "Imagine a second supplier offers the same shipment value and freight for twenty smaller units. Holding the remaining sample amounts fixed gives a cost of $516.732 each, or $516.73 when displayed. That looks cheaper until you check the size. If each smaller unit contains half as much material, two of them supply the original quantity. Convert both quotes into the same weight, volume or piece count before comparing. For this calculation use the full shipment totals and divide only once at the end."
+        },
+        {
+          "title": "Measure a change in freight",
+          "body": "Keep a copy of the first result. Suppose the carrier increases freight by $80 while the goods, insurance and rates stay the same. The second transport amount is $380. The new shipment total is $10,414.64, an increase of $8 per unit across ten units. If your second tariff calculator result differs by more than $80, compare the rate fields, merchandise value and quantity with the first run. Change one field at a time until you can identify where the two estimates diverge."
+        },
+        {
+          "title": "Compare a quote with an allowance",
+          "body": "A buyer with a budget of $1,050 for each of ten units has $10,500 available. Subtract the sample total of $10,334.64 to find $165.36 left for other costs. Keep excluded fees in a separate column and deduct each from that balance. If the carrier adds $80, the remaining allowance falls to $85.36. Working with the order total here avoids giving yourself a few extra cents of budget through unit rounding. A negative balance tells you exactly how far the quote sits above the allowance."
+        },
+        {
+          "title": "Make a rate change easy to check",
+          "body": "For a simple arithmetic test, assume a hypothetical extra percentage point on the $10,000 sample value. One percent of that amount is $100. With every other amount fixed, the difference is $10 per unit on a ten-unit order. Record this as a scenario beside the base estimate. The exercise measures how much a rate change would matter to the purchase. It does not establish the rate for that product. Return the field to its original value when you finish the comparison."
+        },
+        {
+          "title": "Keep a record another buyer can repeat",
+          "body": "Write the quote reference, code, description, origin, entry date and snapshot date together. Copy the shipment value, freight, insurance and quantity into separate cells. Record the general rate in the tariff calculator and mark any value you entered yourself. Keep a column for the amounts from your supplier and one for the amounts used here. A difference column makes it easy to see whether a new quote changes the goods price, transport cost or both. Leave a note beside any fee that you added outside the tool."
+        },
+        {
+          "title": "Check the next revision",
+          "body": "When a new quote arrives, duplicate your previous worksheet and retain the original figures. Identify what changed before entering the revised amounts. For a change in goods value, compare the new duty and processing fee as well as the price of the goods. For a change in quantity alone, first check whether the supplier kept the same shipment price. For a change in currency, convert all amounts to the same currency before combining them and keep the conversion date with your notes. Use the tariff calculator again with the complete revised set of inputs."
+        },
+        {
+          "title": "Read the order total alongside the unit cost",
+          "body": "An order can have a lower cost per piece and still require more money up front. Keep both figures beside the supplier’s minimum order quantity. If you only expect to use part of a shipment, try dividing the total by the number of pieces you expect to use. Label this figure as your own purchasing scenario. The displayed unit estimate divides by the quantity you supplied. Keeping the two measures side by side helps explain why two buyers can reach different decisions from the same tariff calculator result."
+        },
+        {
+          "title": "Check a mixed order",
+          "body": "If you receive one freight bill for several product lines, decide how you will allocate it before running a separate tariff calculator estimate for each line. For example, a $300 bill split in proportion to two equal weights gives $150 for each line. Entering $300 twice would overstate the combined order by $300. Write the allocation beside the original bill. Check that the amounts assigned to all rows add back to the carrier total, especially when you round each share to cents."
+        },
+        {
+          "title": "Keep the comparison reproducible",
+          "body": "Before sending the estimate to another person, give them the original quantity, the full code and the three largest amounts from the order. Ask them to recreate the shipment total in the tariff calculator. Compare the transport row first and the rate assumptions second. If a difference remains, check which side includes a separate handling charge or an allowance for costs outside the tool. Name those items explicitly so the reader can reproduce both the on-screen result and your adjusted figure."
         }
       ]
     }

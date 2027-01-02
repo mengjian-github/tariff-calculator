@@ -5,6 +5,7 @@
 // shows. The site launches free first: paid plans stay listed but nothing
 // is purchasable yet, so each tier shows a plain "coming soon" note.
 import { useState } from "react";
+import { useEffect } from "react";
 
 import type { UiStrings } from "@/lib/ui-strings";
 
@@ -59,7 +60,7 @@ const YEARLY: Tier[] = [
   },
 ];
 
-function TierCard({ tier, t }: { tier: Tier; t: UiStrings }) {
+function TierCard({ tier, t, salesOpen }: { tier: Tier; t: UiStrings; salesOpen: boolean }) {
   return (
     <article className={tier.featured ? "tier-card tier-card-featured" : "tier-card"}>
       <h3>{tier.title}</h3>
@@ -71,6 +72,16 @@ function TierCard({ tier, t }: { tier: Tier; t: UiStrings }) {
       </p>
       <p className="tier-then">{tier.struck ? tier.then : null}</p>
       <p className="tier-billed">{tier.billed}</p>
+      {salesOpen ? (
+        <a
+          className="tier-cta"
+          href={`/api/pay/checkout?plan=${tier.product}`}
+          data-shipsite-checkout
+          data-product={tier.product}
+        >
+          Get {tier.title}
+        </a>
+      ) : null}
       {/* The per-tier quotas (saved calculations, CSV exports, rows per
           batch) are stated once, in the "Plan limits" comparison table on
           this page — not repeated on every card. */}
@@ -80,6 +91,19 @@ function TierCard({ tier, t }: { tier: Tier; t: UiStrings }) {
 
 export function PricingTiers({ t }: { t: UiStrings }) {
   const [period, setPeriod] = useState<"monthly" | "yearly">("monthly");
+  // Selling is gated on the Worker's own readiness answer: the checkout links
+  // appear only when the payment keys and the tiers' platform prices are
+  // bound. Until then the grid keeps its not-open-yet state, and nothing
+  // starts a checkout.
+  const [salesOpen, setSalesOpen] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/pay/status", { headers: { accept: "application/json" }, cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body) => { if (alive) setSalesOpen(Boolean(body?.ready)); })
+      .catch(() => undefined);
+    return () => { alive = false; };
+  }, []);
 
   return (
     <div className="pricing-plans">
@@ -103,12 +127,12 @@ export function PricingTiers({ t }: { t: UiStrings }) {
       </div>
       <div className={period === "monthly" ? "tier-grid" : "tier-grid tier-grid-hidden"} data-period="monthly" hidden={period !== "monthly"}>
         {MONTHLY.map((tier) => (
-          <TierCard key={tier.product} tier={tier} t={t} />
+          <TierCard key={tier.product} tier={tier} t={t} salesOpen={salesOpen} />
         ))}
       </div>
       <div className={period === "yearly" ? "tier-grid" : "tier-grid tier-grid-hidden"} data-period="yearly" hidden={period !== "yearly"}>
         {YEARLY.map((tier) => (
-          <TierCard key={tier.product} tier={tier} t={t} />
+          <TierCard key={tier.product} tier={tier} t={t} salesOpen={salesOpen} />
         ))}
       </div>
       {/* The shared feature and the free-first status belong to every plan,
@@ -116,7 +140,9 @@ export function PricingTiers({ t }: { t: UiStrings }) {
       <ul className="tier-points">
         <li>Full HTS snapshot search and duty breakdowns</li>
       </ul>
-      <p className="tier-cta tier-cta-soon">Plans are not open for purchase yet — once checkout opens, the prices and terms shown here apply. Nothing to buy and no card charged today.</p>
+      {salesOpen ? null : (
+        <p className="tier-cta tier-cta-soon">Plans are not open for purchase yet — once checkout opens, the prices and terms shown here apply. Nothing to buy and no card charged today.</p>
+      )}
     </div>
   );
 }

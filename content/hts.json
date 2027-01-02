@@ -1,8 +1,8 @@
 {
   "title": "HTS Lookup — Search the US Tariff Schedule",
-  "description": "Look up any US HTS code in seconds: search the official tariff schedule, see the current duty rate for each match, and open the source entry.",
+  "description": "Search a US HTS snapshot by product or code, compare matching descriptions and general duty rates, and follow the source link to verify a result.",
   "h1": "HTS Lookup — Search the US Tariff Schedule",
-  "heroText": "Type a description or a 10-digit code to search the US Harmonized Tariff Schedule. Each match shows its full code and the duty rate the current snapshot carries for it, with the snapshot's revision number, effective dates and a link to the official entry. Pick a result to send it straight into the duty and landed cost estimate.",
+  "heroText": "Use the HTS lookup to compare a product description with the codes in the site snapshot. Keep the full number and its wording together when you move to the calculator.",
   "ctas": [
     {
       "label": "Search the tariff schedule",
@@ -277,6 +277,66 @@
         ],
         "lastCheckedAt": "2026-12-21T16:42:44.902Z"
       }
+    },
+    {
+      "id": "review-3",
+      "title": "Prepare a product record before searching",
+      "body": "Imagine a buyer has an invoice that says only “model A17.” That identifies a stock item inside the company but tells a reader very little about the product. Start with the supplier specification. Write down the ordinary product name, what it does, what it is made of and how it arrives. Separate a finished article from the parts packed alongside it in your notes. Keep the invoice wording in a second column. When you try an HTS lookup you can now search with a descriptive term and still trace the result back to the original item."
+    },
+    {
+      "id": "review-4",
+      "title": "Compare the words that separate two matches",
+      "body": "Read the descriptions of two possible results side by side. Underline the words that both lines share and circle the words that appear on only one line. Turn the difference into a question the supplier can answer. If one description names a material, ask for the material specification for this exact model. If it mentions a dimension, get the measurement and unit. Leave the corresponding cell empty until the supplier answers. A table of unanswered questions often saves more time than another search using the same broad product name."
+    },
+    {
+      "id": "review-5",
+      "title": "Keep a candidate list small enough to check",
+      "body": "Make one row for each candidate in the HTS lookup. Give it columns for code, wording, evidence in the product record, open question and reason for retaining it. If the same code appears after several searches, keep one row and note the search terms together. If two similar descriptions have different endings, keep both rows until you have compared the complete descriptions. Avoid copying the rate into the decision column. A lower percentage tells you about the arithmetic of a possible estimate and contributes no evidence about the physical product."
+    },
+    {
+      "id": "review-6",
+      "title": "Check the digits during a spreadsheet transfer",
+      "body": "Copy the code into a column formatted as text. Keep the displayed punctuation in a separate reference column. Count the digits in the copy that will go into the calculator, then read them back in pairs. For the sample code the pairs are 84, 71, 30, 01 and 00. A missing zero in the last pair can be hard to see in a long row of figures. Compare the first pair as well as the last because a spreadsheet can remove leading zeros during import. Open the saved file again and check that the text still matches."
+    },
+    {
+      "id": "review-7",
+      "title": "Recognize an incomplete code in the calculator",
+      "body": "The sample uses 8471300100. Remove the last zero and run the estimate. The nine-digit value 847130010 produces a lookup error. Restore the final zero and run the same inputs again. This check isolates a transcription error without changing the shipment value, freight or quantity. Run this exercise in the [main calculator](/). A partial search can help you browse the HTS lookup, while an estimate requires a complete number. If an error remains after you count ten digits, compare the number with your original source. A transposed pair will pass a length check. Read the description associated with the restored number before you continue."
+    },
+    {
+      "id": "review-8",
+      "title": "Keep the snapshot date with the code",
+      "body": "A purchasing worksheet often passes through several people. One person may do the search on Monday and another may prepare the quote on Friday. Copy the snapshot date alongside the HTS lookup result and keep a separate field for the day the search was made. The shipment entry date belongs in a third field. If two colleagues return different rates for what looks like the same code, compare the full numbers and the dates attached to their sources. The entry date you type into the calculator does not switch the installed snapshot."
+    },
+    {
+      "id": "review-9",
+      "title": "Move a result into a test estimate",
+      "body": "Enter the code in the [tariff calculator](/) and start with a single known shipment value. Record the description, rate and value together. Leave freight and insurance unchanged while checking the rate. If you want to compare another candidate, save the first figures in your worksheet, then repeat the exercise for the second number. Label both estimates as candidates until you have resolved the product question. The difference measures the effect on the quote and shows how much attention to give an unresolved assumption."
+    },
+    {
+      "id": "review-10",
+      "title": "Reconcile multiple lines on one invoice",
+      "body": "Suppose the same supplier lists a machine and spare components on separate invoice lines. Give each a separate product record and retain the invoice line number in your HTS lookup notes. A supplier reference that appears twice may describe two sizes or two packing arrangements. Check the specifications before combining them. If the invoice provides a single freight figure for the entire order, keep that amount once in the shipment record. Entering the full freight amount into every line estimate would multiply the transport cost when you add those estimates together."
+    },
+    {
+      "id": "review-11",
+      "title": "Handle a changed supplier description",
+      "body": "Compare the previous specification and the new one before you repeat the search. Mark changes to materials, dimensions and function separately from a change to the brand name or stock number. Write down which description you used for the previous search. When a product remains the same but the wording changes, those notes help a second reader understand why the earlier line was considered. When a specification has changed, keep the previous record and start a dated comparison for the revised item."
+    },
+    {
+      "id": "review-12",
+      "title": "Give the next reader a reproducible result",
+      "body": "A useful handoff starts with the product reference, the ten digits and the complete wording from the HTS lookup. Attach the relevant specification page and identify the feature that separated this result from the nearest alternative. Record the source and snapshot date, then list any question still waiting for an answer. Ask a colleague to locate the same line using the number alone. If the colleague reports a different description, resolve the mismatch before transferring the rate to the order worksheet."
+    },
+    {
+      "id": "review-13",
+      "title": "Work back from a surprising estimate",
+      "body": "If the estimate looks unusually high or low, compare the copied code with the one in your search record. Check the full number before looking at any percentage. Next compare the value for the order with the unit price on the invoice. Finally inspect the rate override and additional fields. A correct search result can still produce an unexpected amount if the previous quote left a manual assumption in the calculation. Repeating the search will not correct that input. Record what changed so the next person can repeat the corrected calculation."
+    },
+    {
+      "id": "review-14",
+      "title": "Use one reference for every variant",
+      "body": "Consider a quote for three versions of the same product. Label the specification pages A, B and C and use those letters beside the matching search records. A table with the supplier model, invoice line, product wording and proposed code lets you spot a result copied into the wrong row. Have the person who prepared the specifications check the descriptive terms before you use the figures. If one version has an unresolved feature, flag only that row. The remaining records can still be reviewed independently. This keeps a single uncertain match from becoming an assumption about every version in the order."
     }
   ],
   "faq": [
@@ -286,7 +346,7 @@
     },
     {
       "question": "How current is this lookup",
-      "answer": "Results come from a snapshot of the official schedule that ships with its revision number and effective dates. The source link on every result opens [the official schedule site](https://hts.usitc.gov/), where you can confirm the rate on the entry itself."
+      "answer": "This HTS lookup uses the snapshot supplied with the site. Check the entry in the [official schedule](https://hts.usitc.gov/) and keep the date of your check with your notes."
     },
     {
       "question": "What does MFN rate mean",
