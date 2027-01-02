@@ -21,7 +21,7 @@ export type Estimate = { landedTotal: number; perUnit: number; units: number; in
 
 type HtsRecord = (typeof htsData)["records"][number];
 
-const digits = (code: string) => code.replace(/[. ]/g, "");
+const digits = (code: string) => code.replace(/[\s.\-]/g, "");
 
 /** Only a standalone percentage or a free rate is suitable for automatic calculation. */
 function adValorem(cell: string | undefined): number | null {
@@ -61,7 +61,7 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ revision: number; quotes: Estimate[]; note: string } | null>(null);
-  const [error, setError] = useState<{ message: string; fix: string } | null>(null);
+  const [error, setError] = useState<{ message: string; fix: string; codes?: string[] } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [phase, setPhase] = useState<"idle" | "working" | "done">("idle");
   const [progress, setProgress] = useState(0);
@@ -162,7 +162,17 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
     if (firstTry) track("task_start", { tool: "duty-estimate" });
     try {
       const record = findRecord(code);
-      if (!record) throw new FixError(t.dutyErrorFixCode);
+      if (!record) {
+        // Normalize dots/spaces, then offer the closest snapshot codes right
+        // in the error so a mistyped or partial code is one click away.
+        const want = digits(code.trim()).replace(/\D/g, "");
+        const prefix = want.length >= 2 ? htsData.records.filter((r) => digits(r.code).startsWith(want)) : [];
+        const pool = (prefix.length ? prefix : want.length >= 4 ? htsData.records.filter((r) => digits(r.code).includes(want)) : []).slice(0, 4);
+        throw new FixError(
+          pool.length ? `${t.dutyErrorFixCode} ${t.dutyErrorTryCodes}` : t.dutyErrorFixCode,
+          pool.map((r) => r.code)
+        );
+      }
       const snapshot = htsData.observedAt;
       const rateCell = record?.general ?? "";
       const autoRate = adValorem(rateCell);
@@ -260,7 +270,11 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
                 : /value|customs/i.test(msg)
                   ? t.dutyErrorFixValue
                   : t.dutyErrorGeneric;
-      setError({ message: err instanceof FixError ? "" : err instanceof Error ? err.message : t.dutyErrorGeneric, fix });
+      setError({
+        message: err instanceof FixError ? "" : err instanceof Error ? err.message : t.dutyErrorGeneric,
+        fix,
+        codes: err instanceof FixError ? err.codes : undefined,
+      });
       setPhase("idle");
       setProgress(0);
       if (firstTry) track("task_error", { tool: "duty-estimate" });
@@ -270,6 +284,11 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
   }
 
   const state = busy ? "working" : error ? "error" : result ? "success" : "idle";
+  const codeDigits = digits(code.trim()).replace(/\D/g, "");
+  const suggestions =
+    codeDigits.length >= 2 && !findRecord(code)
+      ? htsData.records.filter((r) => digits(r.code).startsWith(codeDigits)).slice(0, 6)
+      : [];
 
   return (
     <>
@@ -348,6 +367,16 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
               value={code}
               onChange={(e) => setCode(e.target.value)}
             />
+            {suggestions.length > 0 && (
+              <div className="tt-suggest" role="group" aria-label={t.dutySuggestLabel}>
+                {suggestions.map((r) => (
+                  <button key={r.code} type="button" className="tt-suggest-item"
+                    onClick={() => { clearResult(); setCode(r.code); }}>
+                    <strong>{r.code}</strong> <span>{r.description}</span>
+                  </button>
+                ))}
+              </div>
+            )}
             <a className="ss-field-hint" href="/hts/">{t.dutyLookup}</a>
           </Field>
           <Field label={t.dutyFieldValue} htmlFor="duty-customs">
@@ -417,6 +446,14 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
         {error && (
           <p className="tt-error" role="alert">
             <strong>{t.dutyErrorTitle}</strong> {error.message} {error.fix}
+            {error.codes?.length ? (
+              <span className="tt-suggest tt-suggest-inline">
+                {error.codes.map((c) => (
+                  <button key={c} type="button" className="tt-suggest-item"
+                    onClick={() => { clearResult(); setCode(c); }}>{c}</button>
+                ))}
+              </span>
+            ) : null}
           </p>
         )}
         {phase === "working" && (
@@ -455,9 +492,11 @@ export function DutyTool({ t, language = "en" }: { t: UiStrings; language?: stri
 
 class FixError extends Error {
   fix: string;
-  constructor(fix: string) {
+  codes?: string[];
+  constructor(fix: string, codes?: string[]) {
     super(fix);
     this.fix = fix;
+    this.codes = codes;
   }
 }
 

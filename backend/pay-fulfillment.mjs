@@ -71,7 +71,14 @@ export function projectIdOf(env) {
 }
 
 export function paymentModeOf(env) {
-  const key = String(env?.PAYMENT_SECRET_KEY ?? env?.STRIPE_SECRET_KEY ?? "");
+  // Pick the key by the environment the Worker runs in, the same key
+  // checkout charges with: preview uses the test key, production the live one.
+  const preview = env?.SHIPSITE_ENVIRONMENT === "preview";
+  const key = String(
+    preview
+      ? env?.PAYMENT_TEST_SECRET_KEY ?? env?.PAYMENT_SECRET_KEY ?? ""
+      : env?.PAYMENT_SECRET_KEY ?? env?.STRIPE_SECRET_KEY ?? ""
+  );
   if (!key) return "setup";
   return key.startsWith("sk_live_") || key.startsWith("rk_live_") ? "live" : "test";
 }
@@ -151,7 +158,12 @@ async function verifyEvent(event, env) {
   if (project !== projectIdOf(env)) return { reject: "project_mismatch" };
 
   const purchaser =
-    data.customer_details?.email ?? data.customer_email ?? data.customer ?? data.payer_email ?? null;
+    data.customer_details?.email ??
+    data.billing_details?.email ??
+    data.customer_email ??
+    data.customer ??
+    data.payer_email ??
+    null;
   if (!purchaser) return { reject: "purchaser_missing" };
 
   // Only an actually paid checkout or invoice grants. Delayed payment methods
@@ -170,16 +182,55 @@ async function verifyEvent(event, env) {
   const planId = meta.plan ?? meta.shipsite_tier_id ?? order.tier ?? null;
   const plan = PLAN_CATALOG[planId];
   if (!plan) return { reject: "unknown_plan" };
-  if (order.tier && order.tier !== plan.id) return { reject: "plan_mismatch" };
+  if (order.tier && order.tier !== plan.tier) return { reject: "plan_mismatch" };
+  if (order.plan && order.plan !== planId) return { reject: "plan_mismatch" };
 
   const currency = (data.currency ?? data.amount_currency ?? "").toLowerCase();
   if (currency && currency !== "usd") return { reject: "currency_mismatch" };
 
   const amount = data.amount_total ?? data.amount ?? data.amount_paid ?? null;
   const expected = approvedAmounts(planId);
-  if (amount != null && !expected.includes(Number(amount))) return { reject: "amount_mismatch" };
+  if (amount == null) {
+    if (event.type === "customer.subscription.deleted") {
+      // Cancellation carries no amount; it only revokes an existing grant.
+    } else {
+      return { reject: "amount_missing" };
+    }
+  } else if (!expected.includes(Number(amount))) {
+    return { reject: "amount_mismatch" };
+  }
 
   return { order, plan, purchaser, planId };
+}
+
+const digestHex = async (text) =>
+  [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)))]
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+
+// Server-side funnel events for the site's own shipsite_events table. The
+// order id is written as its SHA-256 digest so the same digest joins
+// checkout_started, purchase and refund rows. Never blocks fulfillment.
+async function recordOrderEvent(env, name, order, props) {
+  try {
+    if (!env?.DB) return;
+    const digest = await digestHex(String(order.id));
+    const body = {
+      provider: "stripe",
+      order_id: digest,
+      tier: order.tier ?? null,
+      plan_id: order.plan ?? null,
+      ...props,
+      ...(env.SHIPSITE_EVENT_VERSION ? { site_version_id: env.SHIPSITE_EVENT_VERSION } : {}),
+    };
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (name, path, props, sid, created_at) VALUES (?, ?, ?, ?, ?)"
+    )
+      .bind(name, "/pricing/", JSON.stringify(body), null, Date.now())
+      .run();
+  } catch {
+    // measurement must never fail a payment
+  }
 }
 
 // The one fulfillment path. Returns { status, reason } and never throws on a
@@ -220,6 +271,12 @@ export async function payFulfillment(event, env, opts = {}) {
             .bind(dedup, order.id, dedup)
             .run();
     if (applied?.meta?.changes > 0) {
+      if (kind === "refund") {
+        await recordOrderEvent(env, "refund", order, {
+          amount_usd: order.amount != null ? Number(order.amount) / 100 : null,
+          refund: refundId ?? null,
+        });
+      }
       return { status: 200, reason: `${kind}_recorded`, order: order.id, refund: refundId };
     }
     return { status: 200, reason: "duplicate", order: order.id };
@@ -231,6 +288,12 @@ export async function payFulfillment(event, env, opts = {}) {
     .bind(dedup, Date.now(), purchaser, order.id, dedup)
     .run();
   if (granted?.meta?.changes > 0) {
+    const paid = data.amount_total ?? data.amount ?? data.amount_paid ?? order.amount ?? null;
+    await recordOrderEvent(env, "purchase", order, {
+      amount_usd: paid != null ? Number(paid) / 100 : null,
+      plan_id: plan.id,
+      offer: data.amount_total != null && Number(data.amount_total) === plan.amount && plan.regularAmount ? "intro" : null,
+    });
     return {
       status: 200,
       reason: kind === "renewal" ? "renewal_recorded" : "granted",

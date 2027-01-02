@@ -277,8 +277,35 @@ async function payCheckout(request, env, url) {
   }
   // Bind the created provider session to the pending order.
   await d.prepare("UPDATE orders SET provider_session = ? WHERE id = ?").bind(created.id, orderKey).run();
+  // Checkout was created for the saved pending order: record the funnel step
+  // with the order digest that purchase and refund carry. Never blocks the
+  // redirect if the event write fails.
+  try {
+    const orderDigest = await sha256Hex(orderKey);
+    const props = {
+      provider: "stripe",
+      order_id: orderDigest,
+      tier: price.tier,
+      plan_id: planId,
+      amount_usd: price.amount / 100,
+      ...(env.SHIPSITE_EVENT_VERSION ? { site_version_id: env.SHIPSITE_EVENT_VERSION } : {}),
+    };
+    await d
+      .prepare("INSERT INTO shipsite_events (name, path, props, sid, created_at) VALUES (?, ?, ?, ?, ?)")
+      .bind("checkout_started", "/pricing/", JSON.stringify(props), null, Date.now())
+      .run();
+  } catch {
+    // measurement must never fail checkout
+  }
   const headers = new Headers({ "Cache-Control": "no-store" });
   setCookie(headers, BUYER_COOKIE, created.id, 86400 * 7);
+  // A plan link points straight at this route: a browser navigation lands on
+  // the provider's hosted checkout page (303, so the GET is never replayed),
+  // while a fetch/JSON caller gets the session URL.
+  if (isBrowserNavigation(request)) {
+    headers.set("Location", created.url);
+    return new Response(null, { status: 303, headers });
+  }
   return json({ url: created.url }, 200, headers);
 }
 

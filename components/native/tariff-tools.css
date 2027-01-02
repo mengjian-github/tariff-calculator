@@ -50,6 +50,11 @@
 .duty-frame .tt-secondary:disabled {opacity:.65;cursor:wait}
 .duty-frame .tt-secondary:hover {text-decoration:underline;text-underline-offset:.2em}
 .duty-frame .tt-result-note {overflow-wrap:anywhere}
+.duty-frame .tt-suggest {display:grid;gap:.375rem;min-width:0}
+.duty-frame .tt-suggest-inline {display:flex;flex-wrap:wrap;gap:.5rem;margin-block-start:.5rem}
+.duty-frame .tt-suggest-item {display:flex;gap:.5rem;align-items:baseline;flex-wrap:wrap;min-height:44px;padding:.5rem .75rem;border:1px solid currentColor;border-radius:.5rem;background:transparent;color:inherit;font:inherit;text-align:left;line-height:1.35;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.duty-frame .tt-suggest-item:hover {text-decoration:underline;text-underline-offset:.18em}
+.duty-frame .tt-suggest-item strong {font-variant-numeric:tabular-nums;white-space:nowrap}
 .duty-frame .ss-data caption {text-align:left;margin-block:.25rem .625rem}
 .duty-frame .ss-data :is(td,th) {padding-block:.45rem;line-height:1.4}
 .duty-frame .ss-data th {font-weight:500}
