@@ -1,8 +1,8 @@
 {
   "title": "Import Duty Calculation: Formula and Fee Layers",
-  "description": "How to calculate US import duty: the formula, customs value, MFN rate, MPF and HMF caps, additional duty layers, and how to check each figure.",
+  "description": "Follow an import duty calculation from customs value to total cost. Compare a manual worksheet with the calculator and see which fees it excludes.",
   "h1": "Import Duty Calculation: US Duty Formula and Fee Layers",
-  "heroText": "The full import duty calculation in one line: customs value × duty rates for each duty layer, plus the Merchandise Processing Fee, plus the Harbor Maintenance Fee where it applies, plus any additional duty layer the snapshot confirms for your entry date and origin — that sum, together with freight and insurance, is the landed cost of the shipment. Every term above is defined below before it is used, and every figure is checkable against the published snapshot. Run the formula yourself in the calculator, or follow the steps first.",
+  "heroText": "Follow an import duty calculation from the customs value through the duty and fee rows. Compare a manual worksheet with the calculator, then check how transport and quantity affect the unit figure.",
   "ctas": [
     {
       "label": "Estimate duty and landed cost",
@@ -18,7 +18,7 @@
     {
       "id": "formula",
       "title": "The formula, stated once",
-      "body": "Here is the calculation in full. Landed cost = (customs value × the sum of duty rates for every duty layer that applies to this code, origin and entry date) + MPF + HMF, where it applies, + freight + insurance. Each layer is computed on the same customs value, and each fee is its own row rather than folded into the duty rate. The terms, defined before use:",
+      "body": "For a manual import duty calculation, start with the value of the goods and add duty, the processing fee, any applicable manual HMF amount, freight and insurance. The sum gives a worksheet total for the shipment. The estimate on this site excludes HMF. Mark that row before comparing totals. Use the following terms to keep the two calculations distinct.",
       "items": [
         {
           "title": "Customs value",
@@ -26,11 +26,11 @@
         },
         {
           "title": "Duty layer",
-          "body": "A single rate applied to the customs value. A shipment can carry more than one: the base MFN rate, plus additional layers such as a Section 301 measure where the snapshot confirms one for your origin and date."
+          "body": "In the manual calculation, multiply the customs value by each percentage you are using. Record the source of every additional rate."
         },
         {
           "title": "MPF (Merchandise Processing Fee)",
-          "body": "An ad valorem fee on the customs value, subject to a per-entry minimum and maximum."
+          "body": "Keep any manual minimum or maximum on your worksheet. The calculator estimates this amount as a straight percentage."
         },
         {
           "title": "HMF (Harbor Maintenance Fee)",
@@ -50,12 +50,12 @@
     {
       "id": "mfn-rate",
       "title": "How the base rate is fixed",
-      "body": "The MFN base rate is not a number you pick. The 10-digit HTS code and the country of origin together select it: the code fixes the product line, and the origin fixes which rate column on that line applies — general, special, or a column reserved for a specific country. Both must be right; a correct code with the wrong origin returns a rate for the wrong country. If you do not yet know the 10-digit code for your product, find it on the [HTS lookup page](/hts/), then read that line's rate column by column on the [duty rate page](/hts-code-duty-rate/) before you price the shipment. One more thing the rate carries: a dated snapshot. The rate shown belongs to the snapshot that was in force on your entry date, with its revision and effective dates attached to the line — the same code on a different date can legitimately return a different rate."
+      "body": "Use the [HTS lookup page](/hts/) to check the full code. Read the rate columns on the [duty rate page](/hts-code-duty-rate/) before copying a rate to your worksheet. The calculator starts with the snapshot general rate. The origin and entry date describe the shipment and leave that rate unchanged. If a quote uses a different percentage, record the difference and its source before overriding the displayed value."
     },
     {
       "id": "fee-layers",
       "title": "MPF and HMF as an algorithm",
-      "body": "Treat the two fees as rules to run, not numbers to remember. Each has a published rate and a published cap for the snapshot in force, and the snapshot carries them — the calculator reads them from there rather than hard-coding a figure you would have to keep current yourself.",
+      "body": "Keep the manual worksheet and the calculator result in separate columns. The calculator estimates the processing fee at 0.3464% of customs value without a minimum or maximum. It excludes harbor maintenance fees. Record any separate fee you include in the worksheet before comparing the totals.",
       "items": [
         {
           "title": "MPF, step by step",
@@ -63,31 +63,31 @@
         },
         {
           "title": "HMF, step by step",
-          "body": "HMF applies only to eligible ocean shipments entering a harbor subject to the fee. If the shipment is not eligible, no HMF row appears — it is omitted, not set to zero as a line that was considered and rejected. Where it applies, it is a percentage of the cargo value at the published rate, with its own cap."
+          "body": "For the worksheet, check the port, vessel, cargo value and any exemptions under [19 CFR 24.24](https://www.law.cornell.edu/cfr/text/19/24.24). The general rule for covered cargo uses 0.125% of value. If the fee applies, show your calculation separately. The calculator does not add this charge."
         },
         {
-          "title": "Where the exact rates and caps come from",
-          "body": "Read them from the snapshot for your entry date on the site, each row carrying its source link. This page does not restate figures that the snapshot already states once."
+          "title": "How to document the worksheet assumptions",
+          "body": "The worksheet and the software use different assumptions. Keep the source and date of any bound you use in a manual calculation. The default processing fee in the calculator uses 0.3464% without applying either bound."
         }
       ]
     },
     {
       "id": "additional-layers",
       "title": "Why additional duty layers depend on date and origin",
-      "body": "Section 301 and similar measures are not properties of a code. They attach to a country of origin and take and lose effect on specific dates, so a layer loads only when both the origin and the entry date match what the measure covers. This is why origin and entry date are inputs rather than metadata: the same code, same value, different origin can carry a completely different duty stack. The rule for layers the snapshot cannot confirm: an unconfirmed layer is marked unconfirmed and left out of the arithmetic. It is never filled in as zero, because zero asserts that no duty applies — a claim this page has no basis to make. An unconfirmed layer means the estimate is incomplete, and it is shown as incomplete."
+      "body": "Record the entry date and origin with your import duty calculation. They identify the scenario you checked. Under More options the Section 301 and antidumping fields start at zero. Keep a list of the inputs you have verified separately from those left at their starting values. If the supplier gives a combined duty amount, ask how it was calculated before assigning parts of it to different rows. Changing origin alone leaves the percentages in this tool unchanged."
     },
     {
       "id": "worked-example",
       "title": "A worked example, input to checked output",
-      "body": "Take a shipment through the formula end to end, using the field set the calculator accepts: 10-digit HTS code, country of origin, entry date, customs value, international freight, insurance, quantity. Both shipments on the [tariff calculation examples page](/examples/) run this same procedure with the tables printed in full — stacked measure, separate duty rows, per-unit division — so they are the better place to check the arithmetic line by line. The sequence here is what you verify against them:",
+      "body": "Follow a manual import duty calculation using the [worked tables](/examples/). Their final rows total the costs added to the purchase price. Add the value of the merchandise when you want the full order cost. Keep the manual fee assumptions alongside each example. When comparing a calculation made here, isolate the HMF amount first.",
       "items": [
         {
           "title": "1. Fix the rate",
-          "body": "Read the 10-digit code and origin into the snapshot and take the MFN general rate for your entry date, noting the revision and effective dates on the line."
+          "body": "Keep the code and the source of the assumed rate with your worksheet. Record the entry date and snapshot date separately."
         },
         {
           "title": "2. Assemble the duty layers",
-          "body": "Confirm whether an additional layer loads for that origin and date. If the snapshot confirms it, add its rate to the MFN rate; if it cannot, mark the layer unconfirmed and leave it out."
+          "body": "For a manual comparison keep the percentages on separate rows. Enter only the rates you intend to test. Identify any remaining assumptions beside the total."
         },
         {
           "title": "3. Compute duty",
@@ -99,14 +99,14 @@
         },
         {
           "title": "5. Assemble and check",
-          "body": "Add duty, MPF, HMF, freight and insurance for the landed cost; divide by quantity for the per-unit figure. Then compare every result line in the calculator against steps 1 to 4 — the rates should trace to their snapshot rows, the fee rows should show their caps engaged or not, and no line should exist that you cannot point at a source for."
+          "body": "Add the goods value, duty, processing, transport and any worksheet-only charge. Divide the total by quantity and compare the same set of charges on both sides."
         }
       ]
     },
     {
       "id": "check-it-yourself",
       "title": "Check it yourself in the tool",
-      "body": "The calculator takes origin, HTS code, entry date, customs value, freight, insurance and quantity, and returns each charge as its own line with its rate, its base and its amount — which is what makes step 5 possible. Enter the seven fields, read the result lines top to bottom, and match them against the formula at the top of this page. If a line disagrees with your hand calculation, the input that differs is the one to re-check, and the input order above is the order to check it in.",
+      "body": "Reproduce the import duty calculation using Try a sample. Keep the $10,000 value and $250 freight, enter $50 insurance under More options and set quantity to ten. In the sample, change the entry date from December 21 to December 20, 2026 and run the estimate again. The entry label changes, but the snapshot date remains December 21 and the total stays at $10,334.64. The calculator uses the snapshot general rate unless you override it. Country of origin and entry date are labels. A zero for Section 301 or antidumping duty is a default input, not a determination about your shipment.",
       "items": [
         {
           "title": "Where to start",
@@ -133,7 +133,7 @@
         },
         {
           "title": "Fee caps ignored",
-          "body": "Applying the MPF rate without the minimum and maximum misstates small and large entries in opposite directions. Fix: check that the fee row shows which bound, if either, engaged."
+          "body": "Keep a separate column for any fee limits in your worksheet. The calculator applies the estimated percentage without those limits. Compare the difference in dollars before changing another input."
         },
         {
           "title": "Freight double-counted",
@@ -141,7 +141,7 @@
         },
         {
           "title": "Unknown layers filled with zero",
-          "body": "Writing zero for a layer the snapshot cannot confirm asserts that no duty applies. Fix: treat unconfirmed as incomplete — leave it out of the arithmetic and mark the estimate incomplete."
+          "body": "For each additional rate, write down whether the zero was confirmed or simply left in place. An empty note gives the next reader no way to distinguish the two."
         }
       ]
     },
@@ -156,7 +156,7 @@
         },
         {
           "title": "What if my shipment is not ocean freight?",
-          "body": "HMF applies only to eligible ocean shipments entering a harbor subject to the fee. For other modes the HMF row is omitted entirely rather than appearing with a zero amount."
+          "body": "The calculator leaves HMF out of every result. For a manual comparison, check whether your shipment includes a qualifying vessel movement. If it does not, leave that fee out of the worksheet too."
         },
         {
           "title": "Can I rely on this figure when the shipment actually enters?",
@@ -164,14 +164,34 @@
         },
         {
           "title": "What does an unconfirmed layer mean for my total?",
-          "body": "It means the total is incomplete rather than final. The estimate excludes that layer, marks it unconfirmed, and should be treated as a floor until the layer is confirmed for your origin and entry date."
+          "body": "A rate you have yet to check leaves an open question in the import duty calculation. The tool uses the inputs shown. Record that question beside the estimate so the next person can see exactly what remains to verify."
         }
       ]
     },
     {
       "id": "snapshot",
       "title": "Snapshot and notice",
-      "body": "Rates, fee rates and caps on this page are read from the published snapshot for the entry date you supply; the snapshot version and last-updated date are shown with the data. Any third-party figure cited here keeps its published source and date alongside it, and figures whose source and date cannot be stated are omitted rather than approximated. This estimate is not a customs ruling and not legal advice. To run this math on your own numbers, open the [landed cost calculator](/landed-cost-calculator/)."
+      "body": "Keep the snapshot date next to the HTS code. Add a separate source beside every rate you entered manually. To see how the import duty calculation fits into the complete order, open the [landed cost calculator](/landed-cost-calculator/)."
+    },
+    {
+      "id": "review-10",
+      "title": "Reconcile the sample one operation at a time",
+      "body": "Begin the import duty calculation with $10,000 in goods. At the sample rate the displayed duty is zero. Multiply $10,000 by 0.003464 to recover the $34.64 processing estimate. Combine $250 freight with $50 insurance to get $300. Adding the goods, processing and transport gives $10,334.64. If your worksheet reports $334.64, it shows the added costs only. If it reports $10,384.64, check whether you counted insurance twice. Each difference points to a specific row that you can test without changing the code."
+    },
+    {
+      "id": "review-11",
+      "title": "Check the effect of a single assumption",
+      "body": "For a sensitivity check on the import duty calculation, take a hypothetical one percentage point increase on $10,000. The difference is $100. With ten units the additional amount is $10 per piece. Keep this illustration separate from the sample result. If another person changes the rate and the goods value together, make an intermediate row using the old rate and new price. Compare the difference from the first row and the difference from the final row separately."
+    },
+    {
+      "id": "review-12",
+      "title": "Repeat the check on another invoice",
+      "body": "Start the next import duty calculation with a blank copy of the worksheet. Copy the invoice line, currency, quantity and value before bringing over any percentages. Match each additional charge with a source on the new quote. Keep a blank reference beside anything that still needs an answer. Sum the rounded shipment rows first, then divide by quantity. This preserves a total that a second reader can check against the invoice even when the displayed cost per unit loses a fraction of a cent."
+    },
+    {
+      "id": "review-13",
+      "title": "Recover a missing figure from a quote",
+      "body": "When the quote supplies a total without a transport breakdown, copy the total to a fresh line and subtract the goods value, duty and processing amount. In the sample this leaves $300. You can establish that the transport amount agrees with the original estimate, but the subtraction alone cannot identify the split between freight and insurance. Request the two original amounts before reusing the quote. Apply the same reverse check to the import duty calculation when a supplier sends a revised figure. If the remainder changes while the duty stays fixed, start with the carrier invoice. If the remainder stays the same while the duty changes, check the goods value and percentage first."
     }
   ]
 }
