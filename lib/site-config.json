@@ -5,6 +5,15 @@
   "domain": "tariff-calculator.net",
   "language": "en",
   "locales": [],
+  "analyticsTags": {
+    "ga4": "G-0WYS21GYCD",
+    "clarity": "zwjkkf3zxg",
+    "gtm": "GTM-N59CXXG7",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "tariff-calculator.net"
+    }
+  },
   "routes": [
     {
       "path": "/",

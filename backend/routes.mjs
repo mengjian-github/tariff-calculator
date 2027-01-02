@@ -24,6 +24,7 @@ const TIERS = {
 const PRICES = PLAN_CATALOG;
 
 import { reserveCsvExport } from "./csv-usage.mjs";
+import { recordTrialTask } from "./trial-task.mjs";
 import {
   paymentModeOf,
   projectIdOf,
@@ -529,6 +530,7 @@ async function siteEvents(request, env) {
   const rows = [];
   for (const raw of events.slice(0, 20)) {
     const name = String(raw?.name ?? "");
+    if (name === "trial_task") continue;
     if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) continue;
     const path = String(raw?.path ?? "/").slice(0, 300);
     const props = {};
@@ -579,9 +581,21 @@ async function exportCsvReserve(request, env) {
     // Same entitlement as the authenticated plan endpoint. Neither a client
     // plan string nor a payment creation timestamp determines this grant.
     const plan = await (await payPlan(request, env)).json();
-    if (plan?.limits?.csv_export !== true) return json({ ok: false, error: "not_entitled" }, 403);
+    if (plan?.limits?.csv_export !== true) {
+      // Free accounts have no export allowance: settled as a free-access,
+      // errored job (0 per 30 days), never inferred from plan or price.
+      await recordTrialTask(env, { requestId: body.requestId, access: "free", outcome: "error", costMicros: 0, allowance: 0, hit: false });
+      return json({ ok: false, error: "not_entitled" }, 403);
+    }
     const reservation = await reserveCsvExport(env.DB, session.email, plan.tier, body.requestId);
-    if (reservation.ok !== true) return json(reservation, reservation.status);
+    if (reservation.ok !== true) {
+      // The paid entitlement is reserved, so this job reached its allowance.
+      await recordTrialTask(env, { requestId: body.requestId, access: "paid", outcome: "error", costMicros: 0, allowance: null, hit: reservation.error === "exceeded" });
+      return json(reservation, reservation.status);
+    }
+    // Reserved grant, deduplicated by requestId: one usable delivery, and
+    // the computation itself costs the server nothing (0 USD millionths).
+    await recordTrialTask(env, { requestId: body.requestId, access: "paid", outcome: "ok", costMicros: 0, allowance: null, hit: false });
     return json(reservation, 200);
   } catch {
     return json({ ok: false, error: "db_unavailable" }, 503);
