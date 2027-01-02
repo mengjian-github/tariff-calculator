@@ -2,7 +2,7 @@
   "title": "HTS Code Duty Rate — Look Up the Rate for a Code",
   "description": "How an HTS code maps to a US import duty rate, where to check the current rate, and a worked example you can verify line by line.",
   "h1": "HTS code duty rate: how to find the rate for your code",
-  "heroText": "The duty rate for an HTS code is the rate printed on that code's line in the US tariff schedule. Enter the code below and the calculator shows the rate line from a versioned official snapshot, with the snapshot version, effective date and a link to the official entry beside every figure.",
+  "heroText": "Check an HTS code duty rate against the general rate in the snapshot. Follow the worked arithmetic below to separate the rate on the goods from processing and transport costs.",
   "ctas": [
     {
       "label": "Look up the rate for your code",
@@ -18,7 +18,7 @@
     {
       "id": "tool",
       "title": "Look up the rate for a code",
-      "body": "This page's calculator is preset for one job: enter an HTS code and an entry date, and it renders the rate lines for that code. Each line names the snapshot version it came from, the date that version took effect, and links to the official source entry, so every figure can be checked against the schedule rather than taken on trust. If the snapshot cannot confirm a layer, it is flagged as unconfirmed — never silently counted as zero. When you know the product but not the code, the [HTS lookup](/hts/) search finds it first, and you can bring the 10-digit result straight back here."
+      "body": "Start with the full number from the [HTS lookup](/hts/). Copy the matching description next to it and write down the snapshot date. The estimate starts with the general rate unless you enter a different value. Check the two additional rates under More options. Both start at zero. For an older quote, compare its rate with the rate on screen before comparing dollar amounts."
     },
     {
       "id": "code-structure",
@@ -75,48 +75,103 @@
         },
         {
           "title": "Special rates",
-          "body": "Reduced or free rates under preference programs, claimed at entry with proof of origin. The calculator lists them; eligibility is yours to confirm."
+          "body": "Keep any proposed special rate in a separate column with its source. Check the basis for using it before entering a manual figure. Typing an origin into this estimate leaves the general rate unchanged."
         },
         {
           "title": "Column 2 rate",
-          "body": "For countries without normal trade relations treatment. High and rarely relevant, but the estimate keeps it visible rather than hiding it."
+          "body": "Keep this column separate when reading the schedule. The calculator starts from its snapshot general rate. A rate you enter yourself needs its own reference in the comparison."
         }
       ]
     },
     {
       "id": "worked-example",
       "title": "A worked example, line by line",
-      "body": "Take code 9401.61.4010 — upholstered wooden seats for non-industrial use — entered from China. The snapshot's general rate for this line is 3.2%, so on a shipment value of $1,000 the base duty layer computes to $32.00. The result links that figure to the official rate entry so you can read the line yourself. The same result screen then adds the layers the 3.2% alone does not cover: the merchandise processing fee and harbor maintenance fee as their own lines, and the Section 301 layer for this origin — each either confirmed against the snapshot with its own source link, or flagged as unconfirmed rather than treated as zero. The [tariff calculation examples](/examples/) print that same build for two shipments you can rerun yourself — one plain MFN rate, one with a stacked Section 301 layer and a date change — every row printed with its base and its source.",
+      "body": "For the manual seats example, take code 9401.61.4010 and assume a rate of 3.2%. A shipment value of $1,000 gives $32.00 of duty. Moving the decimal point two places turns 3.2% into the multiplier 0.032. The amount you obtain is the duty component alone. Leave processing, freight, insurance and any manual HMF entry for the next part of your worksheet.",
       "items": [
         {
           "title": "Every layer traceable",
-          "body": "The 3.2% line, the fee lines and the 301 layer each carry the snapshot version, effective date and official source link, so the whole estimate can be verified against the schedule, not just the headline rate."
+          "body": "Keep the general rate beside its source. For each additional percentage you use, record the amount it contributes in dollars. If you have only a combined amount from a quote, ask for the split before assigning a rate to a particular line."
         }
       ]
     },
     {
       "id": "change-date",
       "title": "Change the entry date, check the revision",
-      "body": "Rates take and lose effect on dates, so the entry date is part of the answer, not an afterthought. Enter a different date in the calculator above and the rate lines reload from the snapshot that was in force on that date: a trade-measure layer can appear or disappear, and the effective date printed beside the rate line moves with the revision. The estimate always names the date it priced, so two results priced on two dates can be compared honestly. To read the schedule itself rather than the preset estimate — the same code's line across headings, with the wording that decides the rate — search it on the [HTS lookup page](/hts/)."
+      "body": "In the sample, change the entry date from December 21 to December 20, 2026 and run the estimate again. The entry label changes, but the snapshot date remains December 21 and the total stays at $10,334.64. The calculator uses the snapshot general rate unless you override it. Country of origin and entry date are labels. A zero for Section 301 or antidumping duty is a default input, not a determination about your shipment. To repeat the test, start with Try a sample, set insurance to $50 and quantity to ten, and retain the original freight and value. Keep the first result on paper before changing the date."
     },
     {
       "id": "to-total",
       "title": "From a duty rate to total duty",
-      "body": "The rate on the line prices the merchandise, but it is not yet the bill: three further layers sit around it, and each is priced on its own base. Merchandise processing fee: an entry-level fee charged on the customs value of most formal entries, whatever the code's rate. Harbor maintenance fee: a separate percentage charge on cargo value, applied to ocean shipments entering a harbor subject to the fee. Additional layers: trade measures such as Section 301, keyed to country of origin and entry date — shown with its own source link when the snapshot confirms it, flagged as unconfirmed when it cannot, never folded silently into zero. For the formula and every fee layer spelled out — customs value, MFN rate, MPF and HMF caps, additional duty layers, and the date snapshots behind them — read the [import duty calculation guide](/import-duty-calculation/). To price the full landed cost with freight and insurance split out and two suppliers compared side by side, open the [main tariff calculator](/). This is an estimate for research, not legal or customs advice: the snapshot's last-updated date is shown with the results, and if a figure here and the official schedule ever disagree, the official schedule governs. Ready for the total rather than the rate alone? The [landed cost calculator](/landed-cost-calculator/) adds freight, insurance and fees and shows the cost per unit."
+      "body": "Transfer the duty amount to the [main tariff calculator](/) comparison by matching the underlying value and rate. Put the processing fee beside the duty amount. The default estimate uses 0.3464% without applying a minimum or maximum. Freight and insurance appear together and HMF stays outside the total. Use the [landed cost calculator](/landed-cost-calculator/) to compare that total with the cost per unit."
+    },
+    {
+      "id": "review-6",
+      "title": "Check a code before adjusting the percentage",
+      "body": "The sample uses 8471300100. Remove the last zero and run the estimate. The nine-digit value 847130010 produces a lookup error. Restore the final zero and run the same inputs again. This check isolates a transcription error without changing the shipment value, freight or quantity. If the description looks unfamiliar, go back to the original product record. A number copied from a different line of the same invoice may contain ten digits and still describe another item. Pair each code with an invoice line number. That way a colleague checking the rate can tell which product the value belongs to."
+    },
+    {
+      "id": "review-7",
+      "title": "Read a rate as an amount per hundred",
+      "body": "A useful check on an HTS code duty rate is to write down what it means for each hundred dollars of goods. The worked assumption of 3.2% means $3.20 per hundred. A thousand dollars contains ten hundreds, so ten times $3.20 gives $32. This method makes a misplaced decimal easier to spot. A result of $320 on the same $1,000 would imply $32 for each hundred dollars. Go back to the percentage and check how the spreadsheet stores it."
+    },
+    {
+      "id": "review-8",
+      "title": "Scale the same example to an order",
+      "body": "The larger seats example in the [worked tables](/examples/) uses $12,000. That is twelve times the smaller example, so at the same assumed rate you should obtain twelve times $32, or $384. You can run the check in reverse. Divide $384 by $12,000 to recover 0.032. Multiply by one hundred to read the result as a percentage. If the invoice contains forty identical units, the duty component works out to $9.60 per unit. This amount leaves out the cost of the goods themselves."
+    },
+    {
+      "id": "review-9",
+      "title": "Compare two quoted percentages",
+      "body": "Suppose a second worksheet uses a hypothetical 3.7% on the same $12,000. The difference is half a percentage point. Multiply $12,000 by 0.005 to find a difference of $60 across the shipment, or $1.50 per unit across forty units. You can check the result by calculating both dollar amounts independently. The second calculation gives $444. Subtracting $384 leaves $60. If two proposals differ by more than that, the change in the general rate alone cannot explain the full gap."
+    },
+    {
+      "id": "review-10",
+      "title": "Separate a price change from a rate change",
+      "body": "A supplier may revise the goods price on the same day that a buyer updates a rate. Make an intermediate calculation using the new price and the old percentage. For example, at 3.2% a value of $12,500 produces $400, an increase of $16 over the first order. Now apply the hypothetical 3.7% to $12,500. The result is $462.50. Of the $78.50 difference from $384, the first $16 comes from the higher price at the original rate. The remaining $62.50 comes from changing the rate on the revised amount."
+    },
+    {
+      "id": "review-11",
+      "title": "Avoid a misleading implied rate",
+      "body": "Take the first manual example and divide its added costs of $1,460.57 by the goods value of $12,000. The result is just over twelve percent. That ratio includes freight, insurance and manual fee rows. Calling it the HTS code duty rate would make the quote look much more expensive on duty alone. Use the duty amount of $384 as the numerator for the general rate check. Keep the ratio of all additional costs to goods value in a separate column if you use it for purchasing comparisons."
+    },
+    {
+      "id": "review-12",
+      "title": "Check a combined duty figure",
+      "body": "The knitwear example gives $1,387.50 on $18,500 of goods. Dividing the first number by the second gives 0.075, or 7.5% combined for the example. Many pairs of percentages could give that same result. A single dollar figure cannot identify which part came from the general rate and which came from another measure. Keep the combined value on one line until you have a breakdown. Entering that combined rate as the general rate and then adding a second percentage would count part of the amount twice."
+    },
+    {
+      "id": "review-13",
+      "title": "Identify where an override entered the estimate",
+      "body": "Write down the value shown when you first load the code. Record the number entered under More options in a separate column. Use the original value and each percentage to calculate two dollar amounts. Compare the displayed duty with each one. If they differ only by a cent, check how many decimal places were copied from the source. If the difference is large, check whether an additional percentage or a different shipment value was included in the other calculation."
+    },
+    {
+      "id": "review-14",
+      "title": "Keep a rate comparison useful next month",
+      "body": "Save the full code, wording, snapshot date and quote date on one row. Place the general rate, any override and the reason for it next to the dollar amount. Include the currency and the number of units in the same record. On the next order, duplicate the row before changing anything. A reader can then identify whether the new quote uses a different product line, a revised goods value or a different percentage. Preserve the earlier row even when the new estimate replaces it for purchasing purposes."
+    },
+    {
+      "id": "review-15",
+      "title": "Trace a change in the number of pieces",
+      "body": "Consider a shipment of forty pieces with a total value of $12,000. The implied goods value is $300 per piece. A reorder of fifty at that same unit price has a value of $15,000. At the illustrative 3.2% the duty amount rises to $480. Divide by fifty and you recover $9.60 per piece. The duty amount for the shipment has gone up while the duty per piece stays unchanged. Compare this with splitting the original purchase into fifty smaller packages while leaving its total value at $12,000. The duty would remain $384, but the amount per package would now be $7.68. Always record what one counted unit represents."
+    },
+    {
+      "id": "review-16",
+      "title": "Prepare a question for the person who quoted the rate",
+      "body": "Give the supplier the complete code and the description you used. State the value of the order and the amount of duty you calculated. Ask which amount they multiplied, which percentage they used and whether the figure they sent includes any separate charge. For a useful reply, include the quote reference and the date shown beside your source. When the answer arrives, reproduce the multiplication in a fresh row. Compare the amounts before adding any transport or processing figures. This keeps the question focused on the rate and gives you a documented way to explain the revised quote to a colleague."
     }
   ],
   "faq": [
     {
       "question": "Why does the calculator need the entry date when the rate is on the code's line?",
-      "answer": "Because the layers around the line are dated: trade measures such as Section 301 take effect and change on specific dates, so the same code can carry different total layers depending on when the goods are entered. The estimate names the entry date it priced alongside the snapshot version."
+      "answer": "The entry date labels your shipment. Check the snapshot date separately. Changing the entry date does not retrieve an older rate."
     },
     {
       "question": "What happens if the snapshot has no rate for my code?",
-      "answer": "The estimate says so. Anything the snapshot cannot confirm — a rate, a fee or a trade-measure layer — is flagged as unconfirmed in the result, never counted as zero."
+      "answer": "Check each digit against the source and verify the product description before trying a manual rate. Keep the source of an override with your quote."
     },
     {
       "question": "Which of the three columns on the line will my shipment actually pay?",
-      "answer": "In most cases the general (MFN) column, because most origins hold normal trade relations treatment. A special rate applies only if your shipment qualifies under the program printed in the special column and you claim it at entry; the column 2 rate applies only to origins without normal trade relations treatment."
+      "answer": "The tool starts with the general rate in its snapshot. Read the full entry and check the basis for any other percentage before using an override. The origin field alone does not select a column."
     }
   ]
 }
